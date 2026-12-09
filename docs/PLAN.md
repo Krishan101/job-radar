@@ -108,6 +108,7 @@ docs/PLAN.md  docs/CHECKLIST.md  docs/TESTS.md
 
 ```yaml
 timezone: America/New_York
+start_date: 2026-12-08
 fuzzy_window_days: 7
 exclude_title_keywords: []   # optional, e.g. ["senior", "staff", "principal"]
 
@@ -190,7 +191,7 @@ Rows whose title matches `exclude_title_keywords` (word boundary, case-insensiti
 ```markdown
 # Jobs: Wed, 2026-12-09
 
-**312 new** | Internships 140 | Full-time 172 | Updated 2:47 PM ET
+**312 new** | Internships 140 | Full-time 172 | Latest added 2:07 PM ET
 [Index](../README.md) | [Previous day](2026-12-08.md)
 
 ## Internships (140)
@@ -207,7 +208,8 @@ Rows whose title matches `exclude_title_keywords` (word boundary, case-insensiti
 ...
 ```
 
-- **Added**: time the bot first saw the job (ET). This is when it appeared in a source repo, not when the company posted it. Rows sorted newest first, then company A-Z.
+- Header shows "Latest added", not "Updated": an "Updated" time would change the file every run and cause a commit every 15 minutes.
+- **Added**: time the bot first saw the job (ET), or `-` for backfilled jobs whose source gives only a date. This is when it appeared in a source repo, not when the company posted it. Rows sorted newest first, then company A-Z.
 - **Location**: first location, then `+N` if there are more. Long `, United States` suffixes trimmed.
 - **Role**: cleaned title, markdown-escaped.
 - Empty sections omitted. Pages over 1,000 rows split into `-part2.md` (guard only).
@@ -222,7 +224,7 @@ New internship and new-grad postings, collected every 15 minutes. One page per d
 |---|---|---|---|
 | [2026-12-09](jobs/2026-12-09.md) | 312 | 140 | 172 |
 ```
-Newest first, with a link to `jobs/backlog.md` and the source list.
+Newest first, with the count of tracked older listings and the source list.
 
 ---
 
@@ -257,12 +259,17 @@ Newest first, with a link to `jobs/backlog.md` and the source list.
 - **C4** Job gone and back within 7 days -> not re-logged; native key or URL match suppresses it at any time.
 - **C5** Same company + title, different cities -> two jobs.
 - **C6** State growth ~3-6 MB/month in monthly shards.
-- **C7** Seed run: everything currently listed -> `day: "backlog"` -> `jobs/backlog.md`.
+- **C7** First run (seed), starting from `start_date` (2026-12-08):
+  - Every current listing is recorded, so none can show up as "new" later.
+  - Listings whose source posted date is on/after `start_date` go on that day's page. Simplify/vanshb03 give an exact timestamp (Added shows the time); jobright gives a date ("Dec 08") and speedyapply an age ("1d") (Added shows `-`).
+  - speedyapply ages are relative to when their file was generated, so they are measured from the file's last commit time (GitHub API, first run only). If that lookup fails, speedyapply-only rows are not placed.
+  - Older listings get `day: "backlog"`: tracked, not rendered. The index shows their count.
+  - Live result on 2026-12-09: Dec 8 page 331 jobs, 13,310 older listings tracked.
 
 ### E. Time
 - **E1** Day boundary in America/New_York (`zoneinfo`).
 - **E2** DST via `zoneinfo`, never fixed offsets.
-- **E3** Source posted dates stored raw in `extra`, never used for placement.
+- **E3** Source posted dates stored raw in `extra`; used for placement only on the first run (C7), never afterwards.
 - **E4** Pages fully regenerated from state for each changed day.
 
 ### F. Actions / Git
@@ -315,7 +322,7 @@ A failed run shows a red X in Actions and GitHub emails the repo owner about fai
 | Split | Internship / Full-time only (from source) |
 | Table | Company, Role, Location, Added, Apply |
 | Sort | Newest first |
-| First run | Seed into `jobs/backlog.md` |
+| First run | Backfill day pages from 2026-12-08 using source posted dates; older listings tracked, not shown |
 | `last_seen` | Kept, date-only |
 | International listings | Off |
 

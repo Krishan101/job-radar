@@ -45,16 +45,18 @@ A milestone is done only when its gate passes.
 - [x] **G3** passed 2026-12-09: L4 live seed 15,507 rows -> 13,487 jobs in 4.8s; speedyapply/Simplify merges 592 = independent URL count; forced full re-parse adds 0; 8/8 deliberate code breaks caught by tests; 83 tests green
 
 ## M4. Rendering  ->  G4
-- [ ] Day page: header counts, nav, Internships / Full-time tables
-- [ ] Columns: Company, Role, Location, Added, Apply
-- [ ] Escaping (A8) - R3
-- [ ] Sort, location, time formatting - R5, R6, R7
-- [ ] Changed days only, full regeneration (E4) - R2, R4
-- [ ] Index README + backlog page - R8, R10
-- [ ] Split guard (F4) - R9
-- [ ] Golden-file test - R1
-- [ ] H2 page check after every render - H2a, H2b
-- [ ] **G4**: L5 (you)
+- [x] Day page: header counts, nav, Internships / Full-time tables
+- [x] Columns: Company, Role, Location, Added, Apply
+- [x] Escaping (A8) - R3
+- [x] Sort, location, time formatting - R5, R6, R7
+- [x] Changed days only, full regeneration (E4) - R2, R4
+- [x] Index README; backlog tracked but not rendered - R8, R10, R11
+- [x] Split guard (F4) - R9
+- [x] Golden-file test (reviewed by hand) - R1
+- [x] H2 page check after every render - H2a, H2b
+- [x] First-run backfill from `start_date` with source posted dates (C7) - B1 to B7
+- [x] Live preview rendered and pushed to branch `preview` (Dec 8: 331 jobs; page check passed)
+- [ ] **G4**: L5, you review the `preview` branch on github.com
 
 ## M5. End-to-end locally  ->  G5
 - [ ] CLI: `run`, `run --seed`, `render --all`, `--dry-run`
@@ -73,7 +75,7 @@ A milestone is done only when its gate passes.
 - [ ] Daily audit step in the workflow (H3)
 - [ ] Pip cache
 - [ ] Only `GITHUB_TOKEN` (F8)
-- [ ] Manual seed run, check `jobs/backlog.md`
+- [ ] Manual first run in Actions (GitHub API gives speedyapply commit times); check Dec 8 page
 - [ ] Failure drill: fake repo, run completes (B4)
 - [ ] Failure drill: empty source, state not wiped (A10, G1)
 - [ ] **G6**: L7, L8, L9, 3 pages spot-checked (you)

@@ -73,6 +73,18 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | D14 | Intern source and new-grad source disagree on type | First type kept, logged |
 | D15 | jobright "Microsoft / Software Engineer / Redmond" when 2 such direct-link jobs exist | New job (ambiguous fuzzy match) |
 
+## B. First-run backfill (`test_dedupe.py`, `test_state.py`)
+
+| ID | Case | Expected |
+|---|---|---|
+| B1 | Posted parsing: epoch, `1d` with file base date, `Dec 08`, `Dec 31` seen in January, `Today` | Dec 8 exact / Dec 7 / Dec 8 / previous year / unknown |
+| B2 | Seed: Simplify posted Dec 8 14:07 | Day 2026-12-08, Added 2:07 PM |
+| B3 | Seed: posted Dec 7 | backlog (tracked, not shown) |
+| B4 | Seed: jobright `Dec 09` | Day 2026-12-09, Added `-` |
+| B5 | Seed: speedyapply `0d` with file committed 6:23 PM ET Dec 8, run at 5:30 AM Dec 9 | Day 2026-12-08 (not Dec 9) |
+| B6 | Seed: speedyapply with commit time unknown | Not placed (backlog) |
+| B7 | After seed: posted date ignored | Day = first seen |
+
 ## R. Render (`test_render.py`, golden files)
 
 | ID | Case | Expected |
@@ -86,7 +98,8 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | R7 | Added time | `2:07 PM` in ET, including on a DST day |
 | R8 | Index | Newest first, counts match pages |
 | R9 | 1,001 rows | Split into `-part2.md`, linked |
-| R10 | Backlog | Only `day == "backlog"` jobs |
+| R10 | Backlog jobs | Not rendered; no `backlog.md`; count shown in index |
+| R11 | Date-only Added | Shows `-` |
 
 ## S. State and pipeline (`test_state.py`, `test_main.py`)
 
