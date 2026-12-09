@@ -1,5 +1,16 @@
 # Job Radar
 
-New internship and new-grad tech postings, collected every 15 minutes from 8 community job-board repos and published as one page per day (ET).
+New internship and new-grad tech postings, collected every 15 minutes from 8 community job-board repos. One page per day (US Eastern time); each job appears once, on the day it was first seen.
 
-Under construction. See [docs/PLAN.md](docs/PLAN.md) and [docs/CHECKLIST.md](docs/CHECKLIST.md).
+| Date | New | Internships | Full-time |
+|---|---|---|---|
+| [2026-12-09](jobs/2026-12-09.md) | 8 | 3 | 5 |
+| [2026-12-08](jobs/2026-12-08.md) | 329 | 162 | 167 |
+
+13,282 listings posted before the start date are tracked (so they never show up as new) but not listed.
+
+Pages before the first run's time were backfilled from each source's posted date; Added shows `-` where the source gives only a date.
+
+Sources: SimplifyJobs (Summer2027-Internships, New-Grad-Positions), vanshb03 (Summer2027-Internships, New-Grad-2027), speedyapply (2027-SWE-College-Jobs, 2027-AI-College-Jobs), jobright-ai (2026-Software-Engineer-Internship, 2026-Software-Engineer-New-Grad).
+
+Plan and checklist: [docs/](docs/PLAN.md)
