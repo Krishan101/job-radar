@@ -60,12 +60,12 @@ A milestone is done only when its gate passes.
 - [x] **G4** passed 2026-12-09: preview reviewed and approved (you); layout tweaks applied
 
 ## M5. End-to-end locally  ->  G5
-- [ ] CLI: `run`, `run --seed`, `render --all`, `--dry-run`
-- [ ] Run summary (G3) - S11
-- [ ] No-change run writes nothing (F3) - S10
-- [ ] Pipeline tests - S12, S13
-- [ ] H3 daily audit command writing `AUDIT.md` - H3a, H3b
-- [ ] **G5**: L6
+- [x] CLI: `run`, `run --seed`, `audit`, `render`, `--dry-run`, `--root`; exit codes 0/1/2 - M1 to M5
+- [x] Run summary per source, also to the Actions job summary (G3) - S11
+- [x] No-change run writes nothing (F3) - S10
+- [x] Pipeline tests - S12, S13
+- [x] H3 daily audit command writing `AUDIT.md` - H3a to H3e
+- [x] **G5** passed 2026-12-09: L6 live CLI: seed 13,619 jobs in 7s; runs 2-3 add 0, files identical; audit re-read 15,480 listings, 0 problems; dry run untouched; 6 deliberate breaks caught; 120 tests green
 
 ## M6. Automation and go-live  ->  G6
 - [ ] Workflow: cron `2,17,32,47 * * * *` + `workflow_dispatch`

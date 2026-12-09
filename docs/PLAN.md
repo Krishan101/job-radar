@@ -294,10 +294,28 @@ Newest first, with the count of tracked older listings and the source list.
 Every run reads each source's **full** list (never a delta), so a skipped cron run or a failed source is caught up by the next successful run. On top of that, three automatic checks prove nothing was lost:
 - **H1 Collection check (every run):** every parsed row ends up as exactly one of new / merged / skipped, and every non-skipped row is findable in state by its native key or canonical URL. Mismatch -> run aborted, nothing written.
 - **H2 Page check (every run):** every rendered day page has exactly as many rows as jobs stored for that day, and every job's apply link appears on it. Mismatch -> run fails.
-- **H3 Daily audit:** once a day, re-read all sources from scratch and confirm every current listing is in state and on a page (or skipped for a stated reason). Result written to `AUDIT.md` ("N listings checked, 0 missing", with any missing jobs listed). Missing > 0 -> run fails.
+- **H3 Daily audit (`python -m job_radar audit`):** a full run that re-reads every source from scratch (no 304 shortcuts), so H1 proves every current listing is tracked, then re-renders and H2-checks every day page. Fetch and check use the same downloaded data, so there is no timing gap. A listing that an earlier run somehow missed is added now (self-healing) and reported as a **late catch** (source date older than 1 day). Results go to `AUDIT.md`. Any problem (failed check or failed source) -> exit 1.
 A failed run shows a red X in Actions and GitHub emails the repo owner about failed scheduled runs.
 
 ---
+
+## 9b. Command line
+
+```
+python -m job_radar run --seed     # first run only: a plain `run` never seeds
+python -m job_radar run            # every 15 min; refuses to start without stored data
+python -m job_radar audit          # daily full audit, writes AUDIT.md
+python -m job_radar render         # rebuild every page from data/
+add --dry-run to work on a temporary copy, --root DIR for another checkout
+```
+
+| Exit | Meaning | In Actions |
+|---|---|---|
+| 0 | OK (one failed source still counts as OK, it is retried next run) | green |
+| 1 | Aborted, check failed, every source failed, or audit found problems | red X + email |
+| 2 | Config error | red X + email |
+
+In Actions the run summary is also written to the job summary page.
 
 ## 10. Milestones and review gates
 

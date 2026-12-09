@@ -129,8 +129,21 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | H1b | Normal fixture run | Check passes; new + merged + skipped == rows for every source |
 | H2a | Rendered page missing one job (simulated) | Page check fails, names the job |
 | H2b | Normal render | Check passes for every day and every part |
-| H3a | Audit against unchanged fixtures | 0 missing |
-| H3b | Audit with one listing removed from state (simulated) | 1 missing, listed by company + title, exit non-zero |
+| H3a | Audit after a clean seed | Every listing tracked: pass, pages complete, 0 problems, 0 late catches |
+| H3b | One listing deleted from state (simulated miss), audit 2 days later | Re-added, reported as 1 late catch with its title |
+| H3c | One source's format breaks | Audit exits 1, AUDIT.md names the source and error |
+| H3d | Audit with no stored data | Exits 1, "tracked: FAIL" |
+| H3e | Audit with a fetcher that answers 304 to any ETag | Audit sends no ETags; rows re-read > 0 |
+
+## M. Command line (`test_main.py`)
+
+| ID | Case | Expected |
+|---|---|---|
+| M1 | `run` with no stored data | Exit 1, nothing written |
+| M2 | Bad config | Exit 2 |
+| M3 | `run --dry-run` with new rows | Exit 0, repo byte-for-byte unchanged |
+| M4 | Every source fails | Exit 1 |
+| M5 | `render` | Rebuilds a deleted day page |
 
 ## L. Live checks (manual, at gates)
 
@@ -141,7 +154,7 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | L3 | `python3 scripts/live_parse_check.py`: parsed rows vs independent count of rows in each live file (JSON: active+visible; markdown: table rows) | Within 5% | G2 |
 | L4 | `python3 scripts/live_seed_check.py`: seed on live data; speedyapply/Simplify merges equal the independent shared-URL count; forced full re-parse adds 0 | Pass | G3 |
 | L5 | Rendered page on github.com | Looks right (you) | G4 |
-| L6 | Seed + 2 runs locally | Run 2 adds 0 | G5 |
+| L6 | CLI on live data in a scratch copy: `run --seed`, `run` x2, `audit`, `run --dry-run` | Runs 2-3 add 0 with identical files; audit 0 problems; dry run leaves files untouched | G5 |
 | L7 | Resolve 5 vansh links in Actions | All resolve | G6 |
 | L8 | 48h in Actions | No failures, no empty commits | G6 |
 | L9 | `AUDIT.md` after go-live | 0 missing | G6 |

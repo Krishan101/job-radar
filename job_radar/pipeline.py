@@ -191,7 +191,8 @@ def collection_check(st, stats, audit):
         raise RunAborted("collection check failed, nothing written:\n  " + "\n  ".join(problems[:20]))
 
 
-def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_link, seed_ok=True, commit_time=None):
+def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_link, seed_ok=True, commit_time=None,
+        ignore_etags=False):
     """Execute one run. Raises StateError / RunAborted without writing anything.
     commit_time(repo, path) -> datetime|None dates speedyapply ages on the seed run (None: those rows are not dated)."""
     tz = ZoneInfo(cfg["timezone"])
@@ -205,7 +206,7 @@ def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_li
 
     for src in cfg["sources"]:
         s = stats[src["id"]] = SourceStats()
-        etags = {k: v.get("etag") for k, v in st.meta["files"].items()}
+        etags = {} if ignore_etags else {k: v.get("etag") for k, v in st.meta["files"].items()}
         results = fetcher(src, etags)
         for path, type_ in source_files(src):
             total_files += 1
