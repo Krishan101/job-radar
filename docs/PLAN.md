@@ -37,6 +37,8 @@ Expected volume after dedupe: roughly 200-400 new jobs per weekday.
 Fields: `id` (UUID, stable), `company_name`, `title`, `locations` (list), `url`, `active`, `is_visible`, `date_posted` (epoch), `sponsorship`.
 
 - Keep only `active == true and is_visible == true`.
+- The JSON holds more than the source README shows (Simplify intern: 5,065 active vs ~1,250 in its README, because the README only lists Summer 2027 terms posted since May 2026 plus recent off-season roles). Older active listings only matter on the seed run and land in `jobs/backlog.md`; daily pages only get newly appearing jobs.
+- Native key: `<repo owner>:<uuid>`, e.g. `simplifyjobs:9f19...`, `vanshb03:c72a...`.
 - Simplify URLs are direct company/ATS links with some noise params (`embed`, `mobile`, `needsRedirect`, `icims`, `ats`, `lang`).
 - **vanshb03 URLs are short links** (`https://go.vansh.nyc/1VF`). Each **new** vanshb03 job is resolved once (HEAD, follow redirects, 10s timeout) and the result cached in state. On failure the job is treated as aggregator-only for dedupe. Must be verified in Actions (the build sandbox cannot reach that host).
 
@@ -46,6 +48,8 @@ Fields: `id` (UUID, stable), `company_name`, `title`, `locations` (list), `url`,
 - Three tables per file (FAANG+, Quant, Other) between `<!-- TABLE_*_START -->` / `<!-- TABLE_*_END -->` markers. A table can be empty (today: SWE intern Quant).
 - Column sets differ per table (Other has no Salary column). Map columns by header name per table.
 - Company: `<a href="..."><strong>Name</strong></a>`. Apply: `<a href="URL"><img ... alt="Apply"></a>` (direct link).
+- The file header's "N available" is 10-25% higher than the rows actually listed (tables stop at 119 days). We count rows present in the file.
+- No native id; the canonical URL is the identity.
 
 ### 2.3 jobright
 
@@ -161,7 +165,7 @@ sources:
 
 For each incoming row, in order:
 
-1. **Native key**: `simplify:<uuid>`, `vansh:<uuid>`, `jobright:<24-hex>`, `speedy:<canonical url>`. Same key = same job.
+1. **Native key**: `simplifyjobs:<uuid>`, `vanshb03:<uuid>`, `jobright:<24-hex>` (speedyapply has none; its URL is used in step 2). Same key = same job.
 2. **Canonical URL** (any URL the job ever had): lowercase host, strip `www.`, drop fragment and trailing slash, drop tracking/noise params (`utm_*`, `ref`, `source`, `src`, `gh_src`, `lever-source`, `embed`, `mobile`, `needsRedirect`, `icims`, `ats`, `lang`, `nl`, `fr`, `oga`, `cid`), keep the rest (`gh_jid`, `jobId`, `id`, `token`...). Same canonical URL = same job.
 3. **Fuzzy key**, only if at least one side has only aggregator URLs (jobright or unresolved short link). Two jobs with different direct URLs are always different jobs (e.g. two Amazon "Software Engineering Intern" reqs, ids 10621265 and 10621266).
    - Key: `normalize(company) | normalize(title)` (lowercase, strip punctuation/emoji, drop `Inc/LLC/Corp/Ltd`, drop season/year tokens like `summer 2027`, drop `Job Details / XXXX`).

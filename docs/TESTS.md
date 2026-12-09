@@ -25,7 +25,7 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 |---|---|---|---|
 | P1 | simplify_json | Real fixture (30 active, 5 inactive) + hand-written `is_visible: false` row | Only active + visible rows |
 | P2 | simplify_json | Row with 3 locations | List of 3 |
-| P3 | simplify_json | vansh URL `https://go.vansh.nyc/1VF` *(real)* | Marked short link, native key `vansh:<uuid>` |
+| P3 | simplify_json | vansh URL `https://go.vansh.nyc/1VF` *(real)* | Marked short link, native key `vanshb03:<uuid>` |
 | P4 | speedyapply_md | FAANG+ (6 cols), Quant, Other (5 cols) *(real)* | All tables parsed, salary only where the column exists |
 | P5 | speedyapply_md | Empty Quant table *(real)* | 0 rows from it, no error |
 | P6 | speedyapply_md | `<a href=...><strong>Pinterest</strong></a>` | Company `Pinterest` |
@@ -111,7 +111,7 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 |---|---|---|---|
 | L1 | Fetch all 8 sources | All 200 | G1 |
 | L2 | Fetch again | All 304 | G1 |
-| L3 | Parse counts vs sources' own totals | Within 5% | G2 |
+| L3 | `python3 scripts/live_parse_check.py`: parsed rows vs independent count of rows in each live file (JSON: active+visible; markdown: table rows) | Within 5% | G2 |
 | L4 | Seed on live data | ~690 speedyapply/Simplify merges reported | G3 |
 | L5 | Rendered page on github.com | Looks right (you) | G4 |
 | L6 | Seed + 2 runs locally | Run 2 adds 0 | G5 |

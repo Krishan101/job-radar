@@ -22,13 +22,13 @@ A milestone is done only when its gate passes.
 - [x] **G1** passed 2026-12-09: L1 all 10 files 200 (31 MB, 6s), L2 all 304, fake repo 404 isolated; 23 tests green
 
 ## M2. Adapters  ->  G2
-- [ ] `simplify_json` (A5) - P1, P2, P3
-- [ ] `speedyapply_md` (A3, A4) - P4 to P8
-- [ ] `jobright_md` (A2) - P9, P10, P11
-- [ ] Bad links, escaping (A7, A8) - P12, P13
-- [ ] Format-change / invalid JSON detection (A9) - P15, F9
-- [ ] Exact count per fixture - P14
-- [ ] **G2**: L3
+- [x] `simplify_json` (A5) - P1, P2, P3
+- [x] `speedyapply_md` (A3, A4) - P4 to P8
+- [x] `jobright_md` (A2) - P9, P10, P11
+- [x] Bad links, escaped pipes in source (A7, A8) - P12, P13
+- [x] Format-change / invalid JSON detection (A9) - P15, F9
+- [x] Exact count per fixture - P14
+- [x] **G2** passed 2026-12-09: L3 all 10 live files parsed with 0% difference and 0 warnings (15,507 rows); 47 tests green
 
 ## M3. Normalize, dedupe, state  ->  G3
 - [ ] Text cleaning, title noise, exclude keywords (A11) - N5 to N9
