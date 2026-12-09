@@ -1,4 +1,5 @@
 """Load and validate config.yaml."""
+from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -31,6 +32,9 @@ def load_config(path="config.yaml"):
         raise ConfigError(f"unknown timezone: {cfg['timezone']}")
     cfg.setdefault("fuzzy_window_days", 7)
     cfg.setdefault("exclude_title_keywords", [])
+    sd = cfg.get("start_date")
+    if sd is not None and not isinstance(sd, date):
+        raise ConfigError(f"start_date must be YYYY-MM-DD, got {sd!r}")
 
     sources = cfg["sources"]
     if not isinstance(sources, list) or not sources:

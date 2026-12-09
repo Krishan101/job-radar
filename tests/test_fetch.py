@@ -109,3 +109,11 @@ def test_f7_main_exits_nonzero_when_all_fail(monkeypatch, tmp_path):
     cfg.write_text("timezone: UTC\nsources: [{id: a, repo: o/a, adapter: jobright_md, path: p, type: internship}]")
     monkeypatch.setattr(f, "fetch", lambda *a, **k: f.FetchResult("error", error="HTTP 404"))
     assert f.main([str(cfg)]) == 1
+
+
+def test_last_commit_time():
+    body = b'[{"commit": {"committer": {"date": "2026-12-08T23:23:40Z"}}}]'
+    t = f.last_commit_time("speedyapply/x", "README.md", opener=Opener(Resp(body)))
+    assert t.isoformat() == "2026-12-08T23:23:40+00:00"
+    assert f.last_commit_time("o/r", "p", opener=Opener(http_error(403))) is None
+    assert f.last_commit_time("o/r", "p", opener=Opener(Resp(b"[]"))) is None

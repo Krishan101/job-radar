@@ -1,0 +1,155 @@
+"""Render day pages, the backlog and the README index from state. Includes the H2 page check."""
+from datetime import date, datetime
+from pathlib import Path
+
+from .state import atomic_write
+
+MAX_ROWS = 1000
+SECTIONS = [("internship", "Internships"), ("full_time", "Full-time")]
+HEADER = "| Company | Role | Location | Added | Apply |\n|---|---|---|---|---|"
+
+
+class PageCheckError(Exception):
+    pass
+
+
+def esc(s):
+    s = " ".join(str(s).split())
+    for ch in "\\|[]`*_<>":
+        s = s.replace(ch, "\\" + ch)
+    return s
+
+
+def link(url):
+    return url.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+
+
+def fmt_loc(locs):
+    if not locs:
+        return ""
+    first = locs[0].removesuffix(", United States").removesuffix(", USA")
+    return esc(first) + (f" +{len(locs) - 1}" if len(locs) > 1 else "")
+
+
+def fmt_time(iso):
+    return datetime.fromisoformat(iso).strftime("%-I:%M %p")
+
+
+def row_md(j):
+    return (f"| {esc(j['company'])} | {esc(j['title'])} | {fmt_loc(j['locations'])} | "
+            f"{fmt_time(j['first_seen']) if j.get('added_precision', 'time') == 'time' else '-'} | [Apply]({link(j['apply_url'])}) |")
+
+
+def sort_key(j):
+    return (-datetime.fromisoformat(j["first_seen"]).timestamp(), j["company"].casefold(), j["id"])
+
+
+def page_name(day, part):
+    return f"{day}.md" if part == 1 else f"{day}-part{part}.md"
+
+
+def day_pages(day, jobs, prev_day=None):
+    """Returns [(filename, text)]. Split into parts of MAX_ROWS rows."""
+    by_type = {t: sorted((j for j in jobs if j["type"] == t), key=sort_key) for t, _ in SECTIONS}
+    flat = [(t, j) for t, _ in SECTIONS for j in by_type[t]]
+    chunks = [flat[i:i + MAX_ROWS] for i in range(0, len(flat), MAX_ROWS)] or [[]]
+    n_parts = len(chunks)
+    is_backlog = day == "backlog"
+    title = "Backlog: jobs already listed when Job Radar started" if is_backlog else \
+        f"Jobs: {date.fromisoformat(day).strftime('%a')}, {day}"
+    latest = max((j["first_seen"] for j in jobs), default=None)
+    counts = " | ".join(f"{label} {len(by_type[t])}" for t, label in SECTIONS)
+
+    pages = []
+    for p, chunk in enumerate(chunks, 1):
+        lines = [f"# {title}" + (f" (part {p} of {n_parts})" if n_parts > 1 else ""), ""]
+        summary = f"**{len(jobs)} {'jobs' if is_backlog else 'new'}** | {counts}"
+        if latest and not is_backlog:
+            summary += f" | Latest added {fmt_time(latest)} ET"
+        lines += [summary, ""]
+        nav = ["[Index](../README.md)"]
+        if prev_day:
+            nav.append(f"[Previous day]({prev_day}.md)")
+        if n_parts > 1:
+            nav += [f"[Part {q}]({page_name(day, q)})" for q in range(1, n_parts + 1) if q != p]
+        lines += [" | ".join(nav), ""]
+        for t, label in SECTIONS:
+            rows = [j for tt, j in chunk if tt == t]
+            if rows:
+                lines += [f"## {label} ({len(by_type[t])})", "", HEADER, *map(row_md, rows), ""]
+        if not chunk:
+            lines += ["No new jobs yet today.", ""]
+        if not is_backlog:
+            lines += ["_Added = when Job Radar first saw the job in a source repo (ET), not the company's posting time._", ""]
+        pages.append((page_name(day, p), "\n".join(lines)))
+    return pages
+
+
+def page_check(day, jobs, pages):
+    """H2: rendered rows == jobs for the day, and every apply link is present."""
+    text = "\n".join(t for _, t in pages)
+    rows = [l for l in text.splitlines() if l.startswith("| ") and not l.startswith("| Company |")]
+    problems = []
+    if len(rows) != len(jobs):
+        problems.append(f"{day}: {len(rows)} rows rendered for {len(jobs)} jobs")
+    for j in jobs:
+        if f"[Apply]({link(j['apply_url'])})" not in text:
+            problems.append(f"{day}: missing {j['company']} / {j['title']} ({j['id']})")
+    if problems:
+        raise PageCheckError("page check failed:\n  " + "\n  ".join(problems[:20]))
+
+
+def index_md(days):
+    """days: {day: jobs}; backlog excluded from the table."""
+    lines = ["# Job Radar", "",
+             "New internship and new-grad tech postings, collected every 15 minutes from 8 community "
+             "job-board repos. One page per day (US Eastern time); each job appears once, on the day it was first seen.",
+             "", "| Date | New | Internships | Full-time |", "|---|---|---|---|"]
+    for d in sorted((d for d in days if d != "backlog"), reverse=True):
+        js = days[d]
+        n = {t: sum(j["type"] == t for j in js) for t, _ in SECTIONS}
+        lines.append(f"| [{d}](jobs/{d}.md) | {len(js)} | {n['internship']} | {n['full_time']} |")
+    if "backlog" in days:
+        lines += ["", f"{len(days['backlog']):,} listings posted before the start date are tracked (so they never show up as new) but not listed."]
+    lines += ["", "Pages before the first run's time were backfilled from each source's posted date; "
+              "Added shows `-` where the source gives only a date.", "", "Sources: SimplifyJobs (Summer2027-Internships, New-Grad-Positions), vanshb03 (Summer2027-Internships, "
+              "New-Grad-2027), speedyapply (2027-SWE-College-Jobs, 2027-AI-College-Jobs), jobright-ai "
+              "(2026-Software-Engineer-Internship, 2026-Software-Engineer-New-Grad).",
+              "", "Plan and checklist: [docs/](docs/PLAN.md)", ""]
+    return "\n".join(lines)
+
+
+def write_if_changed(path, text):
+    path = Path(path)
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    atomic_write(path, text)
+    return True
+
+
+def render(state, root, days=None):
+    """Render the given days (default: all) plus the index. Returns list of written paths."""
+    root = Path(root)
+    by_day = {}
+    for j in state.jobs.values():
+        by_day.setdefault(j["day"], []).append(j)
+    shown = [d for d in by_day if d != "backlog"]   # pre-start-date listings: tracked, not rendered
+    targets = sorted(shown) if days is None else sorted(d for d in days if d in shown)
+    dated = sorted(d for d in by_day if d != "backlog")
+    written = []
+    for day in targets:
+        prev = None if day == "backlog" else next((d for d in reversed(dated) if d < day), None)
+        pages = day_pages(day, by_day[day], prev)
+        page_check(day, by_day[day], pages)
+        stale = sorted(root.glob(f"jobs/{day}-part*.md"))
+        for name, text in pages:
+            if write_if_changed(root / "jobs" / name, text):
+                written.append(root / "jobs" / name)
+        names = {n for n, _ in pages}
+        for p in stale:
+            if p.name not in names:
+                p.unlink()
+                written.append(p)
+    if write_if_changed(root / "README.md", index_md(by_day)):
+        written.append(root / "README.md")
+    return written

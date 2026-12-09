@@ -68,7 +68,11 @@ def test_s4_empty_dir_is_seed(tmp_path):
 def test_seed_then_rerun_is_stable(tmp_path):
     now = datetime(2026, 12, 9, 10, 0, tzinfo=ET)
     r1 = pipeline.run(CFG, tmp_path, now=now, fetcher=fixture_fetcher())
-    assert r1.seed and r1.new_ids and all(j["day"] == "backlog" for j in State.load(tmp_path).jobs.values())
+    jobs = State.load(tmp_path).jobs.values()
+    assert r1.seed and r1.new_ids
+    shown = [j for j in jobs if j["day"] != "backlog"]
+    assert shown and all("2026-12-08" <= j["day"] <= "2026-12-09" for j in shown)
+    assert all(j["first_seen"][:10] == j["day"] for j in shown)
     before = snapshot(tmp_path)
     r2 = pipeline.run(CFG, tmp_path, now=now, fetcher=fixture_fetcher())
     assert not r2.seed and r2.new_ids == [] and snapshot(tmp_path) == before
@@ -126,3 +130,17 @@ def test_s8_s9_day_uses_eastern_time(tmp_path, now, day):
     job = State.load(tmp_path).jobs[r.new_ids[0]]
     assert len(r.new_ids) == 1 and job["day"] == day and r.changed_days == {day}
     assert job["first_seen"].endswith("-04:00" if now.month == 3 else "-05:00")
+
+
+def test_seed_speedyapply_ages_use_commit_time(tmp_path):
+    from datetime import date
+    cfg = dict(CFG, start_date=date(2026, 12, 1))
+    now = datetime(2026, 12, 9, 5, 30, tzinfo=ET)
+    commit = datetime(2026, 12, 8, 23, 23, tzinfo=ZoneInfo("UTC"))      # 6:23 PM ET Dec 8
+    pipeline.run(cfg, tmp_path / "a", now=now, fetcher=fixture_fetcher(), commit_time=lambda r, p: commit)
+    pipeline.run(cfg, tmp_path / "b", now=now, fetcher=fixture_fetcher(), commit_time=None)
+    a = [j for j in State.load(tmp_path / "a").jobs.values() if j["sources"][0].startswith("speedy")]
+    b = [j for j in State.load(tmp_path / "b").jobs.values() if j["sources"][0].startswith("speedy")]
+    zero_day = [j for j in a if j["extra"].get("age") == "0d"]
+    assert zero_day and all(j["day"] == "2026-12-08" for j in zero_day)   # not Dec 9
+    assert b and all(j["day"] == "backlog" for j in b)                    # unknown base: not placed

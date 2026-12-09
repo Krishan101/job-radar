@@ -1,0 +1,125 @@
+"""TESTS.md R1-R10, H2a, H2b."""
+from pathlib import Path
+
+import pytest
+
+from job_radar import render as rd
+from job_radar.state import State
+
+GOLDEN = Path(__file__).parent / "golden" / "day.md"
+
+
+def job(i, type_="internship", company="Acme", title="Software Engineer Intern", t="10:00", day="2026-12-09",
+        locs=("Austin, TX",), url=None):
+    return {"id": f"j_{i}", "company": company, "title": title, "locations": list(locs), "type": type_,
+            "apply_url": url or f"https://jobs.lever.co/acme/{i}", "first_seen": f"{'2026-12-09' if day == 'backlog' else day}T{t}:00-05:00",
+            "day": day, "urls": [], "canonical_urls": [], "native_keys": [], "fuzzy_key": f"k{i}",
+            "sources": [], "extra": {}, "last_seen_day": day}
+
+
+SIX = [
+    job(1, company="Pinterest", title="Software Engineer Intern - AI Enablement", t="14:07", locs=["San Francisco, CA", "Seattle, WA"]),
+    job(2, company="Anduril Industries", title="2027 Firmware Engineer Intern", t="08:47", locs=["Costa Mesa, CA, United States"]),
+    job(3, company="Zeta", title="Data Engineer Intern", t="14:07"),
+    job(4, "full_time", "Uber", "Software Engineer I - AV Labs", "13:30", locs=["Sunnyvale, CA"]),
+    job(5, "full_time", "Amazon", "Software Dev Engineer II | AWS [Pyxis]", "09:05", locs=[]),
+    job(6, "full_time", "Old Mission", "Software Engineer - Trading", "09:05",
+        url="https://jobs.example.com/apply (1)"),
+]
+
+
+def state_with(jobs, tmp_path):
+    st = State(tmp_path / "data")
+    for j in jobs:
+        st._index(j)
+    return st
+
+
+def test_r1_golden_page():
+    (_, text), = rd.day_pages("2026-12-09", SIX, prev_day="2026-12-08")
+    assert GOLDEN.exists(), "golden file missing: render it, review it by hand, then save to tests/golden/day.md"
+    assert text == GOLDEN.read_text()
+
+
+def test_r2_idempotent(tmp_path):
+    st = state_with(SIX, tmp_path)
+    first = rd.render(st, tmp_path)
+    assert first and rd.render(st, tmp_path) == []
+
+
+def test_r3_escaping_keeps_five_columns():
+    evil = job(9, company="A|B", title="x `code` [link](y) <script> *b* \n next", locs=["C|D"])
+    line = rd.row_md(evil)
+    unescaped_pipes = sum(1 for i, ch in enumerate(line) if ch == "|" and (i == 0 or line[i - 1] != "\\"))
+    assert unescaped_pipes == 6 and "\n" not in line and "<script>" not in line and "\\`code\\`" in line
+
+
+def test_r4_empty_section_omitted():
+    (_, text), = rd.day_pages("2026-12-09", [j for j in SIX if j["type"] == "internship"])
+    assert "## Internships (3)" in text and "## Full-time" not in text and "Full-time 0" in text
+
+
+def test_r5_sort_newest_first_then_company():
+    (_, text), = rd.day_pages("2026-12-09", SIX)
+    order = [l.split(" | ")[0][2:] for l in text.splitlines() if l.startswith("| ") and "Company" not in l]
+    assert order == ["Pinterest", "Zeta", "Anduril Industries", "Uber", "Amazon", "Old Mission"]
+
+
+def test_r6_locations():
+    assert rd.fmt_loc(["Costa Mesa, CA, United States"]) == "Costa Mesa, CA"
+    assert rd.fmt_loc(["A, NY", "B, CA", "C, WA"]) == "A, NY +2"
+    assert rd.fmt_loc([]) == ""
+
+
+def test_r7_added_time_et_and_dst():
+    assert rd.fmt_time("2026-12-09T14:07:00-05:00") == "2:07 PM"
+    assert rd.fmt_time("2027-03-14T03:30:00-04:00") == "3:30 AM"
+
+
+def test_r8_index(tmp_path):
+    jobs = SIX[:2] + [job(7, day="2026-12-10", t="11:00"), job(8, "full_time", day="2026-12-10", t="12:00"),
+                      job(9, day="backlog", t="09:00")]
+    text = rd.index_md({d: [j for j in jobs if j["day"] == d] for d in {j["day"] for j in jobs}})
+    rows = [l for l in text.splitlines() if l.startswith("| [")]
+    assert rows == ["| [2026-12-10](jobs/2026-12-10.md) | 2 | 1 | 1 |", "| [2026-12-09](jobs/2026-12-09.md) | 2 | 2 | 0 |"]
+    assert "1 listings posted before the start date are tracked" in text and "backlog.md" not in text
+
+
+def test_r9_split_and_stale_parts_removed(tmp_path, monkeypatch):
+    monkeypatch.setattr(rd, "MAX_ROWS", 4)
+    st = state_with(SIX, tmp_path)
+    rd.render(st, tmp_path)
+    p1, p2 = tmp_path / "jobs/2026-12-09.md", tmp_path / "jobs/2026-12-09-part2.md"
+    assert p1.exists() and p2.exists() and "(part 1 of 2)" in p1.read_text() and "[Part 2](2026-12-09-part2.md)" in p1.read_text()
+    monkeypatch.setattr(rd, "MAX_ROWS", 1000)
+    rd.render(st, tmp_path)
+    assert not p2.exists() and "part" not in p1.read_text().splitlines()[0]
+
+
+def test_r10_backlog_not_rendered(tmp_path):
+    st = state_with(SIX + [job(9, day="backlog")], tmp_path)
+    rd.render(st, tmp_path)
+    assert not (tmp_path / "jobs/backlog.md").exists()
+    assert "acme/9" not in (tmp_path / "jobs/2026-12-09.md").read_text()
+
+
+def test_date_only_precision_shows_dash():
+    j = dict(job(1), added_precision="date")
+    assert " | - | [Apply]" in rd.row_md(j) and " | 10:00 AM | " in rd.row_md(job(2))
+
+
+def test_h2b_page_check_passes_on_real_render(tmp_path):
+    st = state_with(SIX, tmp_path)
+    rd.render(st, tmp_path)  # page_check runs inside; no exception
+
+
+def test_h2a_page_check_catches_missing_job():
+    pages = rd.day_pages("2026-12-09", SIX)
+    broken = [(n, t.replace(rd.row_md(SIX[2]) + "\n", "")) for n, t in pages]
+    with pytest.raises(rd.PageCheckError, match="5 rows rendered for 6 jobs") as e:
+        rd.page_check("2026-12-09", SIX, broken)
+    assert "Zeta / Data Engineer Intern" in str(e.value)
+
+
+def test_url_with_spaces_and_parens_stays_clickable():
+    assert rd.link("https://jobs.example.com/apply (1)") == "https://jobs.example.com/apply%20%281%29"

@@ -1,6 +1,9 @@
 """Fetch source files from GitHub with ETag, retries and per-source error isolation."""
+import json
+import os
 import sys
 import time
+from datetime import datetime
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -61,6 +64,19 @@ def fetch_source(source, etags, **kw):
         except Exception as e:  # isolation: one bad source never stops the run
             results[path] = FetchResult("error", error=f"{type(e).__name__}: {e}")
     return results
+
+
+def last_commit_time(repo, path, opener=urllib.request.urlopen):
+    """Time of the last commit touching path (GitHub API), or None. Used once, on the first run."""
+    url = f"https://api.github.com/repos/{repo}/commits?path={path}&per_page=1"
+    headers = {"User-Agent": "job-radar", "Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    try:
+        with opener(urllib.request.Request(url, headers=headers), timeout=30) as resp:
+            return datetime.fromisoformat(json.loads(resp.read())[0]["commit"]["committer"]["date"])
+    except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError, KeyError, IndexError, TypeError):
+        return None
 
 
 def source_failed(results):

@@ -36,6 +36,7 @@ def test_defaults_and_files(tmp_path):
     ("sources: []", "missing key: timezone"),
     ("timezone: Mars/Base\nsources: [{id: a}]", "unknown timezone"),
     ("timezone: UTC\nsources: []", "non-empty"),
+    ("timezone: UTC\nstart_date: tomorrow\nsources: [{id: a}]", "start_date must be YYYY-MM-DD"),
     ("timezone: UTC\nsources: [{id: a, repo: o/r, adapter: nope, path: p, type: internship}]", "unknown adapter"),
     ("timezone: UTC\nsources: [{id: a, repo: o/r, adapter: jobright_md, type: internship}]", "missing path"),
     ("timezone: UTC\nsources: [{id: a, repo: o/r, adapter: jobright_md, path: p, type: parttime}]", "type must be"),

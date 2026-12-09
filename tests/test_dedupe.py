@@ -141,3 +141,50 @@ def test_seed_day_is_backlog(tmp_path):
     i = Ingestor(st, CFG, T0, seed=True, resolver=lambda u: 1 / 0)  # seed never resolves
     _, jid = i.ingest(row("vansh-intern", url="https://go.vansh.nyc/1VF", native="vanshb03:v1", short=True))
     assert st.jobs[jid]["day"] == "backlog"
+
+
+# First run placement (start_date): posted dates from each source
+from datetime import date as _date
+from job_radar.pipeline import posted
+
+NOW = datetime(2026, 12, 9, 5, 30, tzinfo=ET)
+
+
+def test_posted_parsing():
+    epoch = int(datetime(2026, 12, 8, 14, 7, tzinfo=ET).timestamp())
+    d, exact = posted(Row("s", "internship", "c", "t", [], "u", extra={"posted_epoch": epoch}), NOW)
+    assert d == _date(2026, 12, 8) and exact.hour == 14
+    assert posted(Row("s", "internship", "c", "t", [], "u", extra={"age": "1d", "age_base": "2026-12-08"}), NOW) == (_date(2026, 12, 7), None)
+    assert posted(Row("s", "internship", "c", "t", [], "u", extra={"age": "1d", "age_base": None}), NOW) == (None, None)
+    assert posted(Row("s", "internship", "c", "t", [], "u", extra={"posted_raw": "Dec 08"}), NOW) == (_date(2026, 12, 8), None)
+    jan = datetime(2027, 1, 2, tzinfo=ET)
+    assert posted(Row("s", "internship", "c", "t", [], "u", extra={"posted_raw": "Dec 31"}), jan)[0] == _date(2026, 12, 31)
+    assert posted(Row("s", "internship", "c", "t", [], "u", extra={"posted_raw": "Today"}), NOW) == (None, None)
+
+
+def seed_ing(st):
+    return Ingestor(st, dict(CFG, start_date=_date(2026, 12, 8)), NOW, seed=True, resolver=lambda u: None)
+
+
+def test_seed_places_jobs_by_posted_date(tmp_path):
+    st = State(tmp_path)
+    i = seed_ing(st)
+    ep = lambda *a: int(datetime(*a, tzinfo=ET).timestamp())
+    _, a = i.ingest(Row("simplify-intern", "internship", "A", "SWE Intern", [], "https://a.com/1", "simplifyjobs:1",
+                        extra={"posted_epoch": ep(2026, 12, 8, 14, 7)}))
+    _, b = i.ingest(Row("simplify-intern", "internship", "B", "SWE Intern", [], "https://b.com/1", "simplifyjobs:2",
+                        extra={"posted_epoch": ep(2026, 12, 7, 23, 0)}))
+    _, c = i.ingest(Row("jobright-swe-intern", "internship", "C", "SWE Intern", [], "https://jobright.ai/jobs/info/" + "c" * 24,
+                        "jobright:" + "c" * 24, extra={"posted_raw": "Dec 09"}))
+    ja, jb, jc = st.jobs[a], st.jobs[b], st.jobs[c]
+    assert (ja["day"], ja["added_precision"], ja["first_seen"]) == ("2026-12-08", "time", "2026-12-08T14:07:00-05:00")
+    assert jb["day"] == "backlog"                                   # before start_date
+    assert (jc["day"], jc["added_precision"]) == ("2026-12-09", "date")
+
+
+def test_after_seed_placement_is_first_seen(tmp_path):
+    st = State(tmp_path)
+    i = Ingestor(st, dict(CFG, start_date=_date(2026, 12, 8)), NOW, seed=False, resolver=lambda u: None)
+    _, a = i.ingest(Row("simplify-intern", "internship", "A", "SWE Intern", [], "https://a.com/1", "simplifyjobs:1",
+                        extra={"posted_epoch": 1}))
+    assert st.jobs[a]["day"] == "2026-12-09" and st.jobs[a]["first_seen"] == NOW.isoformat(timespec="seconds")

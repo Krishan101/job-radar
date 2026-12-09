@@ -1,6 +1,7 @@
 """One run: fetch -> parse -> sanity check -> dedupe into state -> save. Rendering is separate (M4)."""
+import re
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 from . import normalize as nz
@@ -44,6 +45,23 @@ class RunResult:
     warnings: list
 
 
+def posted(row, now):
+    """The source's own posted date: (date, exact datetime or None), or (None, None) if unknown."""
+    x = row.extra
+    if x.get("posted_epoch"):
+        dt = datetime.fromtimestamp(x["posted_epoch"], now.tzinfo)
+        return dt.date(), dt
+    m = re.fullmatch(r"(\d+)d", (x.get("age") or "").strip())
+    if m:   # speedyapply: age is relative to when their file was generated, not to now
+        base = x.get("age_base")
+        return (date.fromisoformat(base) - timedelta(days=int(m.group(1))), None) if base else (None, None)
+    try:
+        d = datetime.strptime(f"{(x.get('posted_raw') or '').strip()} {now.year}", "%b %d %Y").date()
+    except ValueError:
+        return None, None
+    return (d.replace(year=d.year - 1) if d > now.date() else d), None
+
+
 def url_rank(url):
     return 1 if nz.is_aggregator(url) else 0
 
@@ -53,6 +71,7 @@ class Ingestor:
         self.st, self.cfg, self.now, self.seed, self.resolver = state, cfg, now, seed, resolver
         self.today = now.date().isoformat()
         self.window = cfg["fuzzy_window_days"]
+        self.start = cfg.get("start_date")
         self.resolves = 0
         self.new_ids, self.changed_days, self.warnings = [], set(), []
 
@@ -102,13 +121,24 @@ class Ingestor:
 
     def _create(self, row, company, title, locs, urls, canon, fkey):
         key = row.native_key or canon[0]
+        first_seen, day, precision = self.now, self.today, "time"
+        if self.seed:
+            day = "backlog"   # recorded so it is never "new" later, but not shown
+            pd, exact = posted(row, self.now)
+            if pd and self.start and pd >= self.start:
+                pd = min(pd, self.now.date())
+                day = pd.isoformat()
+                if exact and exact <= self.now:
+                    first_seen = exact
+                else:
+                    first_seen, precision = datetime.combine(pd, time(0), self.now.tzinfo), "date"
         job = {
             "id": self.st.new_id(key), "company": company, "title": title, "locations": locs,
             "type": row.type, "apply_url": min(urls, key=url_rank), "urls": urls,
             "canonical_urls": sorted(set(canon)), "native_keys": [row.native_key] if row.native_key else [],
             "fuzzy_key": fkey, "sources": [row.source], "extra": row.extra,
-            "first_seen": self.now.isoformat(timespec="seconds"),
-            "day": "backlog" if self.seed else self.today, "last_seen_day": self.today,
+            "first_seen": first_seen.isoformat(timespec="seconds"), "added_precision": precision,
+            "day": day, "last_seen_day": self.today,
         }
         self.st.add(job)
         self.new_ids.append(job["id"])
@@ -161,8 +191,9 @@ def collection_check(st, stats, audit):
         raise RunAborted("collection check failed, nothing written:\n  " + "\n  ".join(problems[:20]))
 
 
-def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_link, seed_ok=True):
-    """Execute one run. Raises StateError / RunAborted without writing anything."""
+def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_link, seed_ok=True, commit_time=None):
+    """Execute one run. Raises StateError / RunAborted without writing anything.
+    commit_time(repo, path) -> datetime|None dates speedyapply ages on the seed run (None: those rows are not dated)."""
     tz = ZoneInfo(cfg["timezone"])
     now = (now or datetime.now(tz)).astimezone(tz)
     st = State.load(data_dir)
@@ -197,6 +228,12 @@ def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_li
                 s.status.append("error"); s.errors.append(str(e)); failed_files += 1
                 continue
             ing.warnings += warnings
+            if seed and src["adapter"] == "speedyapply_md":
+                base = commit_time(src["repo"], path) if commit_time else None
+                if base is None:
+                    ing.warnings.append(f"{key}: commit time unknown, its ages are not used for placement")
+                for row in rows:
+                    row.extra["age_base"] = base.astimezone(tz).date().isoformat() if base else None
             prev_rows = prev.get("rows", 0)
             if not rows or (prev_rows and len(rows) < prev_rows * MIN_RATIO):
                 s.status.append("error")
