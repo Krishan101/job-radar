@@ -90,7 +90,7 @@ A milestone is done only when its gate passes.
 - [x] CLI `applied`, `close-issues` - A8 to A10
 - [x] Workflow: `issues: opened` trigger, owner-only `if`, `issues: write`, close after successful push; actionlint clean
 - [x] Owner check break caught by tests; 128 tests green
-- [ ] First real click tested end to end on github.com (you)
+- [x] First real click tested end to end on github.com (you): issue #2 -> ✅ + closed in ~20s. Note: an issue closed by hand before the bot runs counts as cancelled (#1).
 
 ## Later
 - [ ] Role categories (PLAN section 12)
