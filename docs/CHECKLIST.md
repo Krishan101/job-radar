@@ -16,7 +16,7 @@ A milestone is done only when its gate passes.
 - [x] Config loader with validation (tests/test_config.py)
 - [x] Fetch via `raw.githubusercontent.com/<repo>/HEAD/<path>` (B1) - F8
 - [x] ETag / 304 (B6) - F1, F2
-- [ ] Persist ETags in `data/meta.json` after the state write (moved to M3, see PLAN B6)
+- [x] Persist ETags in `data/meta.json` after the state write (done in M3, see PLAN B6)
 - [x] Retries + timeouts (B3, B5) - F4, F5, F6
 - [x] Per-source error isolation (B2, B4) - F3, F7
 - [x] **G1** passed 2026-12-09: L1 all 10 files 200 (31 MB, 6s), L2 all 304, fake repo 404 isolated; 23 tests green
@@ -31,17 +31,17 @@ A milestone is done only when its gate passes.
 - [x] **G2** passed 2026-12-09: L3 all 10 live files parsed with 0% difference and 0 warnings (15,507 rows); 47 tests green
 
 ## M3. Normalize, dedupe, state  ->  G3
-- [ ] Text cleaning, title noise, exclude keywords (A11) - N5 to N9
-- [ ] Canonical URL - N1 to N4
-- [ ] vansh short-link resolution, cached (A12) - D10, D11
-- [ ] Dedupe: native key -> URL -> windowed fuzzy - D1 to D14
-- [ ] Monthly shards + `meta.json`, atomic writes (G1) - S1
-- [ ] Refuse corrupt/missing state (G2) - S2, S3
-- [ ] Seed mode (C7) - S4
-- [ ] Sanity check per source (A10) - S5, S6
-- [ ] Kill switch (G4) - S7
-- [ ] ET day boundary, DST (E1, E2) - S8, S9
-- [ ] **G3**: L4
+- [x] Text cleaning, title noise, exclude keywords (A11) - N5 to N9
+- [x] Canonical URL - N1 to N4
+- [x] vansh short-link resolution, cached in job URLs (A12) - D10, D11 (live check in Actions at G6)
+- [x] Dedupe: native key -> URL -> windowed fuzzy, ambiguity rule - D1 to D15
+- [x] Monthly shards + `meta.json`, atomic writes (G1) - S1
+- [x] Refuse corrupt/missing state (G2) - S2, S3
+- [x] Seed mode (C7) - S4
+- [x] Sanity check per file (A10) - S5, S6
+- [x] Kill switch (G4) - S7
+- [x] ET day boundary, DST (E1, E2) - S8, S9
+- [x] **G3** passed 2026-12-09: L4 live seed 15,507 rows -> 13,487 jobs in 4.8s; speedyapply/Simplify merges 592 = independent URL count; forced full re-parse adds 0; 8/8 deliberate code breaks caught by tests; 83 tests green
 
 ## M4. Rendering  ->  G4
 - [ ] Day page: header counts, nav, Internships / Full-time tables

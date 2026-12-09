@@ -71,6 +71,7 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | D12 | Same new job twice in one run (two sources) | 1 job, 2 sources |
 | D13 | Merge adds a better URL | `id` unchanged, `apply_url` upgraded |
 | D14 | Intern source and new-grad source disagree on type | First type kept, logged |
+| D15 | jobright "Microsoft / Software Engineer / Redmond" when 2 such direct-link jobs exist | New job (ambiguous fuzzy match) |
 
 ## R. Render (`test_render.py`, golden files)
 
@@ -112,7 +113,7 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | L1 | Fetch all 8 sources | All 200 | G1 |
 | L2 | Fetch again | All 304 | G1 |
 | L3 | `python3 scripts/live_parse_check.py`: parsed rows vs independent count of rows in each live file (JSON: active+visible; markdown: table rows) | Within 5% | G2 |
-| L4 | Seed on live data | ~690 speedyapply/Simplify merges reported | G3 |
+| L4 | `python3 scripts/live_seed_check.py`: seed on live data; speedyapply/Simplify merges equal the independent shared-URL count; forced full re-parse adds 0 | Pass | G3 |
 | L5 | Rendered page on github.com | Looks right (you) | G4 |
 | L6 | Seed + 2 runs locally | Run 2 adds 0 | G5 |
 | L7 | Resolve 5 vansh links in Actions | All resolve | G6 |

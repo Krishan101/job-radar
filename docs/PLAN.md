@@ -30,7 +30,7 @@ Not in v1: role categories (SWE / AI-ML / Data), auto-applying, non-GitHub sites
 
 **Dropped:** jobright-ai/2026-Engineering-New-Grad (~1,600 rows/day, 95% non-tech: technicians, inspectors) and jobright-ai/2026-Data-Analysis-New-Grad (mostly non-tech: data collectors, research assistants). Without category filtering they would flood the pages.
 
-Expected volume after dedupe: roughly 200-400 new jobs per weekday.
+Expected volume after dedupe: roughly 200-400 new jobs per weekday. Live seed on 2026-12-09: 15,507 rows -> 13,487 unique jobs, 10.7 MB state.
 
 ### 2.1 JSON sources (Simplify, vanshb03)
 
@@ -171,8 +171,13 @@ For each incoming row, in order:
    - Key: `normalize(company) | normalize(title)` (lowercase, strip punctuation/emoji, drop `Inc/LLC/Corp/Ltd`, drop season/year tokens like `summer 2027`, drop `Job Details / XXXX`).
    - Also requires location overlap (same city, or one side has no location).
    - Only within `fuzzy_window_days` (7) of the existing job's `last_seen_day`.
+   - Only if exactly **one** job matches. Two or more candidates (e.g. Microsoft has many "Software Engineer, Redmond" reqs) -> treat as new: a duplicate is better than a hidden job. Measured: 118 such cases on live data.
 
 On a match: add source, URLs and native keys, update `last_seen_day`, upgrade `apply_url` if better. Never a second row, never a new day.
+
+A file that answers 304 still counts as seen: the job ids from its last successful parse (kept in `meta.json`) get today's `last_seen_day`.
+
+Short links are resolved only on normal runs (not the seed), at most 200 per run.
 
 Rows whose title matches `exclude_title_keywords` (word boundary, case-insensitive) are skipped and counted.
 
