@@ -106,6 +106,17 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | S12 | Seed, then run again on the same fixtures | 0 new, no file changes |
 | S13 | Third run with 3 rows added to one fixture | Exactly 3 new on today's page |
 
+## H. Completeness checks (`test_audit.py`)
+
+| ID | Case | Expected |
+|---|---|---|
+| H1a | A row's job id is lost during ingest (simulated) | Run aborted "collection check failed", nothing written |
+| H1b | Normal fixture run | Check passes; new + merged + skipped == rows for every source |
+| H2a | Rendered page missing one job (simulated) | Page check fails, names the job |
+| H2b | Normal render | Check passes for every day and every part |
+| H3a | Audit against unchanged fixtures | 0 missing |
+| H3b | Audit with one listing removed from state (simulated) | 1 missing, listed by company + title, exit non-zero |
+
 ## L. Live checks (manual, at gates)
 
 | ID | Check | Pass | Gate |
@@ -118,3 +129,4 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | L6 | Seed + 2 runs locally | Run 2 adds 0 | G5 |
 | L7 | Resolve 5 vansh links in Actions | All resolve | G6 |
 | L8 | 48h in Actions | No failures, no empty commits | G6 |
+| L9 | `AUDIT.md` after go-live | 0 missing | G6 |

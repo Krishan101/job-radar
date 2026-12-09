@@ -240,7 +240,7 @@ Newest first, with a link to `jobs/backlog.md` and the source list.
 - **A9** Large JSON (13 MB) over raw is fine. Validate: JSON parses; markdown contains its markers/header.
 - **A10** Sanity check: 0 rows, or a drop of more than 80% vs last run -> source treated as failed this run, warning.
 - **A11** Title noise (`Job Details / XXXX`) removed.
-- **A12** vanshb03 short links resolved once for new jobs, cached; failure -> aggregator-only.
+- **A12** vanshb03 short links resolved once for new jobs, cached; failure -> aggregator-only. The short link itself is a working apply link (it redirects to the application page), so it is shown when no direct link is known. Resolution only improves dedupe and prefers direct links.
 
 ### B. Network
 - **B1** Default branch differs (dev/main/master): `HEAD` in the raw URL (verified).
@@ -281,6 +281,13 @@ Newest first, with a link to `jobs/backlog.md` and the source list.
 - **G3** One summary line per source: status, rows, new, merged, skipped, errors.
 - **G4** Kill switch: more than 2,000 new jobs in one normal run -> abort without writing.
 
+### H. Completeness checks ("no job missed")
+Every run reads each source's **full** list (never a delta), so a skipped cron run or a failed source is caught up by the next successful run. On top of that, three automatic checks prove nothing was lost:
+- **H1 Collection check (every run):** every parsed row ends up as exactly one of new / merged / skipped, and every non-skipped row is findable in state by its native key or canonical URL. Mismatch -> run aborted, nothing written.
+- **H2 Page check (every run):** every rendered day page has exactly as many rows as jobs stored for that day, and every job's apply link appears on it. Mismatch -> run fails.
+- **H3 Daily audit:** once a day, re-read all sources from scratch and confirm every current listing is in state and on a page (or skipped for a stated reason). Result written to `AUDIT.md` ("N listings checked, 0 missing", with any missing jobs listed). Missing > 0 -> run fails.
+A failed run shows a red X in Actions and GitHub emails the repo owner about failed scheduled runs.
+
 ---
 
 ## 10. Milestones and review gates
@@ -293,7 +300,7 @@ Newest first, with a link to `jobs/backlog.md` and the source list.
 | **G3 Dedupe/State** | M3 | Dedupe and state tests green; live seed merges the speedyapply/Simplify overlap (~690); rerun adds 0 |
 | **G4 Render** | M4 | Render tests green; a sample page looks right on github.com **(you)** |
 | **G5 Dry run** | M5 local | Seed + 2 live runs locally: second adds 0, no diff |
-| **G6 Go-live** | M6 Actions | vansh short links resolve in Actions; 48h unattended, no failed runs or empty commits; 3 pages spot-checked **(you)** |
+| **G6 Go-live** | M6 Actions | vansh short links resolve in Actions (or fall back cleanly); 48h unattended, no failed runs or empty commits; daily audit shows 0 missing; 3 pages spot-checked **(you)** |
 
 ---
 

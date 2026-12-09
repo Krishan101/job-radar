@@ -147,6 +147,20 @@ class Ingestor:
             self.st.touch(job)
 
 
+def collection_check(st, stats, audit):
+    """H1: every parsed row is accounted for and findable in state. Raises RunAborted otherwise."""
+    problems = [f"{sid}: new+merged+skipped={s.new + s.merged + s.skipped} != rows={s.rows}"
+                for sid, s in stats.items() if s.new + s.merged + s.skipped != s.rows]
+    for row, jid in audit:
+        job = st.jobs.get(jid)
+        found = job is not None and (row.native_key in job["native_keys"] if row.native_key
+                                     else nz.canonical_url(row.url) in job["canonical_urls"])
+        if not found:
+            problems.append(f"{row.source}: '{row.company} / {row.title}' not findable in state")
+    if problems:
+        raise RunAborted("collection check failed, nothing written:\n  " + "\n  ".join(problems[:20]))
+
+
 def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_link, seed_ok=True):
     """Execute one run. Raises StateError / RunAborted without writing anything."""
     tz = ZoneInfo(cfg["timezone"])
@@ -156,7 +170,7 @@ def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_li
     if seed and not seed_ok:
         raise RunAborted("no state found and seeding not allowed")
     ing = Ingestor(st, cfg, now, seed, resolver)
-    stats, new_meta, failed_files, total_files = {}, {}, 0, 0
+    stats, new_meta, failed_files, total_files, audit = {}, {}, 0, 0, []
 
     for src in cfg["sources"]:
         s = stats[src["id"]] = SourceStats()
@@ -199,8 +213,10 @@ def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_li
                     continue
                 setattr(s, outcome, getattr(s, outcome) + 1)
                 ids.add(jid)
+                audit.append((row, jid))
             new_meta[key] = {"etag": r.etag, "rows": len(rows), "job_ids": sorted(ids)}
 
+    collection_check(st, stats, audit)
     all_failed = failed_files == total_files
     if all_failed:
         return RunResult(seed, stats, [], set(), True, ing.warnings)

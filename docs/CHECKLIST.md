@@ -41,6 +41,7 @@ A milestone is done only when its gate passes.
 - [x] Sanity check per file (A10) - S5, S6
 - [x] Kill switch (G4) - S7
 - [x] ET day boundary, DST (E1, E2) - S8, S9
+- [x] H1 collection check in the pipeline - H1a, H1b (passes on full live seed)
 - [x] **G3** passed 2026-12-09: L4 live seed 15,507 rows -> 13,487 jobs in 4.8s; speedyapply/Simplify merges 592 = independent URL count; forced full re-parse adds 0; 8/8 deliberate code breaks caught by tests; 83 tests green
 
 ## M4. Rendering  ->  G4
@@ -52,6 +53,7 @@ A milestone is done only when its gate passes.
 - [ ] Index README + backlog page - R8, R10
 - [ ] Split guard (F4) - R9
 - [ ] Golden-file test - R1
+- [ ] H2 page check after every render - H2a, H2b
 - [ ] **G4**: L5 (you)
 
 ## M5. End-to-end locally  ->  G5
@@ -59,6 +61,7 @@ A milestone is done only when its gate passes.
 - [ ] Run summary (G3) - S11
 - [ ] No-change run writes nothing (F3) - S10
 - [ ] Pipeline tests - S12, S13
+- [ ] H3 daily audit command writing `AUDIT.md` - H3a, H3b
 - [ ] **G5**: L6
 
 ## M6. Automation and go-live  ->  G6
@@ -67,12 +70,13 @@ A milestone is done only when its gate passes.
 - [ ] `concurrency: job-radar`, no cancel-in-progress (F1)
 - [ ] Commit only on change; rebase + retry push (F2, F3)
 - [ ] Weekly heartbeat (F5)
+- [ ] Daily audit step in the workflow (H3)
 - [ ] Pip cache
 - [ ] Only `GITHUB_TOKEN` (F8)
 - [ ] Manual seed run, check `jobs/backlog.md`
 - [ ] Failure drill: fake repo, run completes (B4)
 - [ ] Failure drill: empty source, state not wiped (A10, G1)
-- [ ] **G6**: L7, L8, 3 pages spot-checked (you)
+- [ ] **G6**: L7, L8, L9, 3 pages spot-checked (you)
 
 ## Later
 - [ ] Role categories (PLAN section 12)
