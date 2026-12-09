@@ -210,6 +210,8 @@ Rows whose title matches `exclude_title_keywords` (word boundary, case-insensiti
 
 - Header shows "Latest added", not "Updated": an "Updated" time would change the file every run and cause a commit every 15 minutes.
 - **Added**: time the bot first saw the job (ET), or `-` for backfilled jobs whose source gives only a date. This is when it appeared in a source repo, not when the company posted it. Rows sorted newest first, then company A-Z.
+- Internships and Full-time are collapsible `<details open>` blocks (open by default).
+- **Added** uses a non-breaking space (`2:07&nbsp;PM`) so it never wraps and the column keeps its width.
 - **Location**: first location, then `+N` if there are more. Long `, United States` suffixes trimmed.
 - **Role**: cleaned title, markdown-escaped.
 - Empty sections omitted. Pages over 1,000 rows split into `-part2.md` (guard only).
@@ -340,5 +342,5 @@ A failed run shows a red X in Actions and GitHub emails the repo owner about fai
 - Optional Posted column (source's own date)
 - Mark jobs closed when gone from all sources
 - Daily digest (email / Telegram / Slack)
-- Applied tracking
+- Applied tracking (v1.1, proposed: per-row "Mark applied" link -> prefilled issue -> Action records it in `data/applied.json`, closes the issue, shows ✅ and an Applied counter in the README)
 - INTL listings, location filter

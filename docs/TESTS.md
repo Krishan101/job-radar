@@ -100,6 +100,8 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | R9 | 1,001 rows | Split into `-part2.md`, linked |
 | R10 | Backlog jobs | Not rendered; no `backlog.md`; count shown in index |
 | R11 | Date-only Added | Shows `-` |
+| R12 | Collapsible sections | Balanced `<details open>`, blank line after `<summary>` and before `</details>` |
+| R13 | Added time | `2:07&nbsp;PM` (no wrap) |
 
 ## S. State and pipeline (`test_state.py`, `test_main.py`)
 

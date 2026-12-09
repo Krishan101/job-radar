@@ -35,9 +35,16 @@ def fmt_time(iso):
     return datetime.fromisoformat(iso).strftime("%-I:%M %p")
 
 
+def fmt_added(j):
+    """Non-breaking space keeps "2:07 PM" on one line so the column never gets squeezed."""
+    if j.get("added_precision", "time") != "time":
+        return "-"
+    return fmt_time(j["first_seen"]).replace(" ", "&nbsp;")
+
+
 def row_md(j):
     return (f"| {esc(j['company'])} | {esc(j['title'])} | {fmt_loc(j['locations'])} | "
-            f"{fmt_time(j['first_seen']) if j.get('added_precision', 'time') == 'time' else '-'} | [Apply]({link(j['apply_url'])}) |")
+            f"{fmt_added(j)} | [Apply]({link(j['apply_url'])}) |")
 
 
 def sort_key(j):
@@ -76,7 +83,8 @@ def day_pages(day, jobs, prev_day=None):
         for t, label in SECTIONS:
             rows = [j for tt, j in chunk if tt == t]
             if rows:
-                lines += [f"## {label} ({len(by_type[t])})", "", HEADER, *map(row_md, rows), ""]
+                lines += ["<details open>", f"<summary><h2>{label} ({len(by_type[t])})</h2></summary>", "",
+                          HEADER, *map(row_md, rows), "", "</details>", ""]
         if not chunk:
             lines += ["No new jobs yet today.", ""]
         if not is_backlog:

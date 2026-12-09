@@ -55,8 +55,9 @@ A milestone is done only when its gate passes.
 - [x] Golden-file test (reviewed by hand) - R1
 - [x] H2 page check after every render - H2a, H2b
 - [x] First-run backfill from `start_date` with source posted dates (C7) - B1 to B7
+- [x] Collapsible Internships / Full-time sections, non-wrapping Added time - R12, R13
 - [x] Live preview rendered and pushed to branch `preview` (Dec 8: 331 jobs; page check passed)
-- [ ] **G4**: L5, you review the `preview` branch on github.com
+- [x] **G4** passed 2026-12-09: preview reviewed and approved (you); layout tweaks applied
 
 ## M5. End-to-end locally  ->  G5
 - [ ] CLI: `run`, `run --seed`, `render --all`, `--dry-run`

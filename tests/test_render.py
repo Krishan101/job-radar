@@ -56,7 +56,7 @@ def test_r3_escaping_keeps_five_columns():
 
 def test_r4_empty_section_omitted():
     (_, text), = rd.day_pages("2026-12-09", [j for j in SIX if j["type"] == "internship"])
-    assert "## Internships (3)" in text and "## Full-time" not in text and "Full-time 0" in text
+    assert "<summary><h2>Internships (3)</h2></summary>" in text and "<h2>Full-time" not in text and "Full-time 0" in text
 
 
 def test_r5_sort_newest_first_then_company():
@@ -105,7 +105,7 @@ def test_r10_backlog_not_rendered(tmp_path):
 
 def test_date_only_precision_shows_dash():
     j = dict(job(1), added_precision="date")
-    assert " | - | [Apply]" in rd.row_md(j) and " | 10:00 AM | " in rd.row_md(job(2))
+    assert " | - | [Apply]" in rd.row_md(j) and " | 10:00&nbsp;AM | " in rd.row_md(job(2))
 
 
 def test_h2b_page_check_passes_on_real_render(tmp_path):
@@ -123,3 +123,14 @@ def test_h2a_page_check_catches_missing_job():
 
 def test_url_with_spaces_and_parens_stays_clickable():
     assert rd.link("https://jobs.example.com/apply (1)") == "https://jobs.example.com/apply%20%281%29"
+
+
+def test_collapsible_sections_well_formed():
+    (_, text), = rd.day_pages("2026-12-09", SIX)
+    assert text.count("<details open>") == text.count("</details>") == 2
+    lines = text.splitlines()
+    for i, l in enumerate(lines):
+        if l.startswith("<summary>"):
+            assert lines[i + 1] == "" and lines[i + 2].startswith("| Company |")   # GitHub needs the blank line
+        if l == "</details>":
+            assert lines[i - 1] == ""
