@@ -239,7 +239,7 @@ Newest first, with a link to `jobs/backlog.md` and the source list.
 - **B3** 429 / 5xx: 3 tries with backoff (2s, 8s, 30s).
 - **B4** One source failing never fails the run; exit non-zero only if all fail.
 - **B5** Timeouts: 30s, 60s for the large JSON files.
-- **B6** ETag per source; 304 -> unchanged, skip parse.
+- **B6** ETag per source; 304 -> unchanged, skip parse. The ETag is saved only after that source's rows are written to state; otherwise a failed parse would be skipped by the next run's 304.
 
 ### C. Dedupe / state
 - **C1** Same job in several sources -> merged (URL or fuzzy key).

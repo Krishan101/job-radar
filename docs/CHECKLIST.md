@@ -8,24 +8,25 @@ A milestone is done only when its gate passes.
 - [x] Scope simplified: type split only, 2 noisy repos dropped
 - [x] Plan, checklist, test spec approved
 - [x] GitHub repo created: Krishan101/job-radar (public)
-- [ ] Docs pushed to the repo
+- [x] Docs pushed to the repo
 
 ## M1. Foundation  ->  G1
 - [x] Local scaffold: `config.yaml`, package layout, `pyproject.toml`
 - [x] Trimmed real fixtures for all 8 sources with exact counts
-- [ ] Config loader with validation
-- [ ] Fetch via `raw.githubusercontent.com/<repo>/HEAD/<path>` (B1) - F8
-- [ ] ETag / 304, stored in `data/meta.json` (B6) - F1, F2
-- [ ] Retries + timeouts (B3, B5) - F4, F5, F6
-- [ ] Per-source error isolation (B2, B4) - F3, F7, F9
-- [ ] **G1**: L1, L2
+- [x] Config loader with validation (tests/test_config.py)
+- [x] Fetch via `raw.githubusercontent.com/<repo>/HEAD/<path>` (B1) - F8
+- [x] ETag / 304 (B6) - F1, F2
+- [ ] Persist ETags in `data/meta.json` after the state write (moved to M3, see PLAN B6)
+- [x] Retries + timeouts (B3, B5) - F4, F5, F6
+- [x] Per-source error isolation (B2, B4) - F3, F7
+- [x] **G1** passed 2026-12-09: L1 all 10 files 200 (31 MB, 6s), L2 all 304, fake repo 404 isolated; 23 tests green
 
 ## M2. Adapters  ->  G2
 - [ ] `simplify_json` (A5) - P1, P2, P3
 - [ ] `speedyapply_md` (A3, A4) - P4 to P8
 - [ ] `jobright_md` (A2) - P9, P10, P11
 - [ ] Bad links, escaping (A7, A8) - P12, P13
-- [ ] Format-change detection (A9) - P15
+- [ ] Format-change / invalid JSON detection (A9) - P15, F9
 - [ ] Exact count per fixture - P14
 - [ ] **G2**: L3
 
