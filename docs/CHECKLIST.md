@@ -68,15 +68,18 @@ A milestone is done only when its gate passes.
 - [x] **G5** passed 2026-12-09: L6 live CLI: seed 13,619 jobs in 7s; runs 2-3 add 0, files identical; audit re-read 15,480 listings, 0 problems; dry run untouched; 6 deliberate breaks caught; 120 tests green
 
 ## M6. Automation and go-live  ->  G6
-- [ ] Workflow: cron `2,17,32,47 * * * *` + `workflow_dispatch`
-- [ ] `permissions: contents: write`; repo setting "Read and write"
-- [ ] `concurrency: job-radar`, no cancel-in-progress (F1)
-- [ ] Commit only on change; rebase + retry push (F2, F3)
-- [ ] Weekly heartbeat (F5)
-- [ ] Daily audit step in the workflow (H3)
-- [ ] Pip cache
-- [ ] Only `GITHUB_TOKEN` (F8)
-- [ ] Manual first run in Actions (GitHub API gives speedyapply commit times); check Dec 8 page
+- [x] Workflow: cron `2,17,32,47 * * * *` + daily audit cron + `workflow_dispatch` (run/seed/audit); actionlint + shellcheck clean
+- [x] `permissions: contents: write` in the workflow (repo setting change was not needed: bot commit succeeded)
+- [x] `concurrency: job-radar`, no cancel-in-progress (F1)
+- [x] Commit only on change; rebase + retry push (F2, F3), tested locally: no-change, missing AUDIT.md, push race
+- [x] Weekly heartbeat (F5)
+- [x] Daily audit in the workflow (H3), manual audit in Actions passed: 15,480 listings, 0 problems
+- [x] Pip cache; package install fixed (explicit packages in pyproject)
+- [x] Tests workflow on push: 120 tests green in Actions
+- [x] Only `GITHUB_TOKEN` (F8)
+- [x] Manual first run in Actions 2026-12-09 5:44 AM ET: 13,619 jobs tracked, Dec 8 page 329 jobs, speedyapply commit-time lookup worked
+- [ ] First scheduled (cron) run observed
+- [ ] Delete the `preview` branch (you: Branches page, trash icon)
 - [ ] Failure drill: fake repo, run completes (B4)
 - [ ] Failure drill: empty source, state not wiped (A10, G1)
 - [ ] **G6**: L7, L8, L9, 3 pages spot-checked (you)
