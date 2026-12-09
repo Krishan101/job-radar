@@ -1,0 +1,82 @@
+# Job Radar: Build Checklist (v3)
+
+Companion to `PLAN.md` and `TESTS.md`. Edge-case IDs (A1, B3...) refer to PLAN section 9; test IDs (F1, P5...) to TESTS.md.
+A milestone is done only when its gate passes.
+
+## G0. Plan
+- [x] Source repos analyzed (PLAN section 2)
+- [x] Scope simplified: type split only, 2 noisy repos dropped
+- [x] Plan, checklist, test spec approved
+- [x] GitHub repo created: Krishan101/job-radar (public)
+- [ ] Docs pushed to the repo
+
+## M1. Foundation  ->  G1
+- [x] Local scaffold: `config.yaml`, package layout, `pyproject.toml`
+- [x] Trimmed real fixtures for all 8 sources with exact counts
+- [ ] Config loader with validation
+- [ ] Fetch via `raw.githubusercontent.com/<repo>/HEAD/<path>` (B1) - F8
+- [ ] ETag / 304, stored in `data/meta.json` (B6) - F1, F2
+- [ ] Retries + timeouts (B3, B5) - F4, F5, F6
+- [ ] Per-source error isolation (B2, B4) - F3, F7, F9
+- [ ] **G1**: L1, L2
+
+## M2. Adapters  ->  G2
+- [ ] `simplify_json` (A5) - P1, P2, P3
+- [ ] `speedyapply_md` (A3, A4) - P4 to P8
+- [ ] `jobright_md` (A2) - P9, P10, P11
+- [ ] Bad links, escaping (A7, A8) - P12, P13
+- [ ] Format-change detection (A9) - P15
+- [ ] Exact count per fixture - P14
+- [ ] **G2**: L3
+
+## M3. Normalize, dedupe, state  ->  G3
+- [ ] Text cleaning, title noise, exclude keywords (A11) - N5 to N9
+- [ ] Canonical URL - N1 to N4
+- [ ] vansh short-link resolution, cached (A12) - D10, D11
+- [ ] Dedupe: native key -> URL -> windowed fuzzy - D1 to D14
+- [ ] Monthly shards + `meta.json`, atomic writes (G1) - S1
+- [ ] Refuse corrupt/missing state (G2) - S2, S3
+- [ ] Seed mode (C7) - S4
+- [ ] Sanity check per source (A10) - S5, S6
+- [ ] Kill switch (G4) - S7
+- [ ] ET day boundary, DST (E1, E2) - S8, S9
+- [ ] **G3**: L4
+
+## M4. Rendering  ->  G4
+- [ ] Day page: header counts, nav, Internships / Full-time tables
+- [ ] Columns: Company, Role, Location, Added, Apply
+- [ ] Escaping (A8) - R3
+- [ ] Sort, location, time formatting - R5, R6, R7
+- [ ] Changed days only, full regeneration (E4) - R2, R4
+- [ ] Index README + backlog page - R8, R10
+- [ ] Split guard (F4) - R9
+- [ ] Golden-file test - R1
+- [ ] **G4**: L5 (you)
+
+## M5. End-to-end locally  ->  G5
+- [ ] CLI: `run`, `run --seed`, `render --all`, `--dry-run`
+- [ ] Run summary (G3) - S11
+- [ ] No-change run writes nothing (F3) - S10
+- [ ] Pipeline tests - S12, S13
+- [ ] **G5**: L6
+
+## M6. Automation and go-live  ->  G6
+- [ ] Workflow: cron `2,17,32,47 * * * *` + `workflow_dispatch`
+- [ ] `permissions: contents: write`; repo setting "Read and write"
+- [ ] `concurrency: job-radar`, no cancel-in-progress (F1)
+- [ ] Commit only on change; rebase + retry push (F2, F3)
+- [ ] Weekly heartbeat (F5)
+- [ ] Pip cache
+- [ ] Only `GITHUB_TOKEN` (F8)
+- [ ] Manual seed run, check `jobs/backlog.md`
+- [ ] Failure drill: fake repo, run completes (B4)
+- [ ] Failure drill: empty source, state not wiped (A10, G1)
+- [ ] **G6**: L7, L8, 3 pages spot-checked (you)
+
+## Later
+- [ ] Role categories (PLAN section 12)
+- [ ] Posted column
+- [ ] Mark closed jobs
+- [ ] Daily digest
+- [ ] Applied tracking
+- [ ] INTL / location filter

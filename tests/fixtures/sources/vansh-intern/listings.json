@@ -1,0 +1,608 @@
+[
+  {
+    "date_updated": 1755604160,
+    "url": "https://go.vansh.nyc/G",
+    "locations": [
+      "Remote",
+      "Canada"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Shopify",
+    "title": "Engineering and Data Intern",
+    "season": "Winter",
+    "source": "Mfon-19",
+    "id": "516d31ee-7c11-4198-b5eb-db701a4c7cbe",
+    "date_posted": 1755604160,
+    "company_url": "",
+    "is_visible": true
+  },
+  {
+    "date_updated": 1776617707,
+    "url": "https://go.vansh.nyc/1g",
+    "locations": [
+      "New York, NY",
+      "San Francisco, CA",
+      "Chicago, IL",
+      "West Palm Beach, FL",
+      "Miami, FL"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Point72",
+    "title": "Investment Analyst Intern, Point72 Academy",
+    "source": "vanshb03",
+    "id": "2d295ad5-b2e7-4771-98ad-e40ef675596e",
+    "date_posted": 1776617707,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1776727688,
+    "url": "https://go.vansh.nyc/1C",
+    "locations": [
+      "San Francisco, CA",
+      "Palo Alto, CA",
+      "Seattle, WA",
+      "New York, NY"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Pinterest",
+    "title": "Machine Learning Intern, PhD",
+    "source": "vanshb03",
+    "id": "a1c939ef-c882-448c-80e0-e32498076b69",
+    "date_posted": 1776727688,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Fall"
+  },
+  {
+    "date_updated": 1796762229,
+    "url": "https://go.vansh.nyc/1Vb",
+    "locations": [
+      "Mountain View, CA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Waymo",
+    "title": "Machine Learning Engineer Intern",
+    "source": "vanshb03",
+    "id": "7e4b1b0e-7ae2-45e1-b7bb-e54f667a8f0d",
+    "date_posted": 1796760489,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796764032,
+    "url": "https://go.vansh.nyc/1Vc",
+    "locations": [
+      "North Chicago, IL"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "AbbVie",
+    "title": "Global Patient Safety Advanced Capabilities & AI Acceleration Intern",
+    "source": "vanshb03",
+    "id": "b45805b0-7a4f-4d17-ae3b-6385377d1072",
+    "date_posted": 1796760432,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796765831,
+    "url": "https://go.vansh.nyc/1Vd",
+    "locations": [
+      "New York, NY",
+      "San Francisco, CA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Mercury",
+    "title": "Software Engineering Intern",
+    "source": "vanshb03",
+    "id": "b182c7a7-e103-4555-8a5e-deb496dbe785",
+    "date_posted": 1796762231,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796765916,
+    "url": "https://go.vansh.nyc/1Ve",
+    "locations": [
+      "Santa Rosa, CA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Keysight Technologies",
+    "title": "AI and Business Analytics Intern",
+    "source": "vanshb03",
+    "id": "3d5110ba-6b8e-47b7-ad78-37c758e6b27e",
+    "date_posted": 1796765842,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796767652,
+    "url": "https://go.vansh.nyc/1Vf",
+    "locations": [
+      "Sunnyvale, CA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "LinkedIn",
+    "title": "Information Security Engineering Intern, Detection and Response",
+    "source": "vanshb03",
+    "id": "c2fe4a66-946b-43fc-a9d5-512042cd68d8",
+    "date_posted": 1796765552,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796771167,
+    "url": "https://go.vansh.nyc/1Vg",
+    "locations": [
+      "Mount Laurel, NJ"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "IDT",
+    "title": "AI Software Engineer Intern",
+    "source": "vanshb03",
+    "id": "9eb894b7-b46a-472a-ac84-b4d1a109a3c5",
+    "date_posted": 1796688000,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796771233,
+    "url": "https://go.vansh.nyc/1Vh",
+    "locations": [
+      "Salina, KS"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Geoprobe Systems",
+    "title": "Software Development Intern",
+    "source": "vanshb03",
+    "id": "6e2dc91f-9213-447a-8c86-7e8f6215eb24",
+    "date_posted": 1796769388,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796771375,
+    "url": "https://go.vansh.nyc/1Vi",
+    "locations": [
+      "Indianapolis, IN"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Internships",
+    "title": "Software Development Intern",
+    "source": "vanshb03",
+    "id": "33acb032-6399-46c5-8c65-de88d920d8f0",
+    "date_posted": 1796613672,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796772998,
+    "url": "https://go.vansh.nyc/1Vj",
+    "locations": [
+      "San Jose, CA",
+      "Carlsbad, CA",
+      "New York, NY"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "ViaSat",
+    "title": "Software Engineer Intern",
+    "source": "vanshb03",
+    "id": "1f5495d6-0c65-4563-9cc4-9b3fd5e4f1b4",
+    "date_posted": 1796765580,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796772998,
+    "url": "https://go.vansh.nyc/1Vk",
+    "locations": [
+      "Arden Hills, MN"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Boston Scientific",
+    "title": "Software Engineer Intern",
+    "source": "vanshb03",
+    "id": "31ae2fac-e997-4c7b-a312-d08fa19885b2",
+    "date_posted": 1796771212,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796773033,
+    "url": "https://go.vansh.nyc/1Vl",
+    "locations": [
+      "Louisville, KY"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Kentucky Farm Bureau",
+    "title": "Application Programmer Analyst Intern",
+    "source": "vanshb03",
+    "id": "5c4e352b-e843-46bd-a824-0f9763d777cc",
+    "date_posted": 1796688000,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796773033,
+    "url": "https://go.vansh.nyc/1Vm",
+    "locations": [
+      "San Francisco, CA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Amazon",
+    "title": "Software Engineer Intern",
+    "source": "vanshb03",
+    "id": "caa3cc04-709a-4d33-9828-0be87a69c859",
+    "date_posted": 1796771225,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796773176,
+    "url": "https://go.vansh.nyc/1Vn",
+    "locations": [
+      "New York, NY"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Absci",
+    "title": "AI Research Intern, Antibody Design",
+    "source": "vanshb03",
+    "id": "3cb8c108-a3c3-45fc-b1b9-16b5df3f723d",
+    "date_posted": 1796761101,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774280,
+    "url": "https://go.vansh.nyc/1Vp",
+    "locations": [
+      "Cedar Park, TX"
+    ],
+    "sponsorship": "U.S. Citizenship is Required",
+    "active": true,
+    "company_name": "Firefly Aerospace",
+    "title": "Guidance, Navigation, & Controls (GNC) Intern",
+    "source": "vanshb03",
+    "id": "c7062769-9e61-484f-b00e-9b2f47450bab",
+    "date_posted": 1796666590,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774283,
+    "url": "https://go.vansh.nyc/1Vq",
+    "locations": [
+      "Sunnyvale, CA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Proofpoint",
+    "title": "AI Platform Engineer Intern, Enterprise AI Enablement",
+    "source": "vanshb03",
+    "id": "20bd4844-3c35-4952-be2f-f61202d20fb6",
+    "date_posted": 1796688000,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774368,
+    "url": "https://go.vansh.nyc/1Vr",
+    "locations": [
+      "United States"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Leidos",
+    "title": "Site Reliability Engineering Metrics Analyst Intern",
+    "source": "vanshb03",
+    "id": "e679bb5d-627a-47cf-b919-ae1e8d798d0b",
+    "date_posted": 1796688000,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774368,
+    "url": "https://go.vansh.nyc/1Vs",
+    "locations": [
+      "Pontiac, MI"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Williams International",
+    "title": "Full Stack Developer Intern",
+    "source": "vanshb03",
+    "id": "9abfaa01-f438-4cee-83aa-9071f3af277e",
+    "date_posted": 1796772316,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774532,
+    "url": "https://go.vansh.nyc/1Vt",
+    "locations": [
+      "Sunnyvale, CA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Scout AI",
+    "title": "Embedded Software Engineer Intern",
+    "source": "vanshb03",
+    "id": "1c565613-a701-4841-a5e1-3d3a2293905f",
+    "date_posted": 1796770145,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774753,
+    "url": "https://go.vansh.nyc/1Vu",
+    "locations": [
+      "Bellevue, WA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "T-Mobile",
+    "title": "Software Engineering Intern, AI & Data Intelligence",
+    "source": "vanshb03",
+    "id": "f0c64c57-2f0c-4cb4-bcde-f1a8385f1c4a",
+    "date_posted": 1796688000,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774860,
+    "url": "https://go.vansh.nyc/1Vv",
+    "locations": [
+      "Austin, TX"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Ambiq",
+    "title": "Physical Design Intern",
+    "source": "vanshb03",
+    "id": "416c33b1-cc7e-4083-9b1e-84c101ca00fd",
+    "date_posted": 1796766804,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774874,
+    "url": "https://go.vansh.nyc/1Vw",
+    "locations": [
+      "Melbourne, FL"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "L3Harris Technologies",
+    "title": "Software/Cloud Engineer Intern",
+    "source": "vanshb03",
+    "id": "b46f0536-eade-4c30-9e1f-eac6ac676f34",
+    "date_posted": 1796773324,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774874,
+    "url": "https://go.vansh.nyc/1Vx",
+    "locations": [
+      "Exton, PA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Synopsys",
+    "title": "DME Intern",
+    "source": "vanshb03",
+    "id": "2cc8e764-2e39-4400-852f-a9daecd7b30e",
+    "date_posted": 1796773324,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796782000,
+    "url": "https://go.vansh.nyc/1Vz",
+    "locations": [
+      "Chantilly, VA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "The Aerospace Corporation",
+    "title": "Data Engineer Intern",
+    "source": "vanshb03",
+    "id": "2e6733af-7aed-48ea-abc9-e435c32f3550",
+    "date_posted": 1796688000,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796789206,
+    "url": "https://go.vansh.nyc/1VC",
+    "locations": [
+      "Toronto, Canada"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Generac",
+    "title": "Software Engineer Co-op",
+    "source": "vanshb03",
+    "id": "14344e55-d8c3-4bd5-a2e2-4b7f81e9a5c3",
+    "date_posted": 1796688000,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Winter"
+  },
+  {
+    "date_updated": 1796789349,
+    "url": "https://go.vansh.nyc/1VD",
+    "locations": [
+      "Menlo Park, CA"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Autonomique",
+    "title": "Robotics/Physical AI Manipulation Intern",
+    "source": "vanshb03",
+    "id": "1da967f0-7a5b-4bb3-962b-ca1abf65a5a7",
+    "date_posted": 1796789267,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796803600,
+    "url": "https://go.vansh.nyc/1VG",
+    "locations": [
+      "Austin, TX"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Emerson Electric",
+    "title": "Cloud Software Engineer Intern",
+    "source": "vanshb03",
+    "id": "65951898-2f27-4f40-a92b-14565f42549e",
+    "date_posted": 1796802064,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796807333,
+    "url": "https://go.vansh.nyc/1VH",
+    "locations": [
+      "Cincinnati, OH"
+    ],
+    "sponsorship": "Other",
+    "active": true,
+    "company_name": "Medpace",
+    "title": "Information Security Intern",
+    "source": "vanshb03",
+    "id": "1011e2e9-b8dc-4e67-b3fc-1064af9640a2",
+    "date_posted": 1796803662,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796751561,
+    "url": "https://go.vansh.nyc/1SZ",
+    "locations": [
+      "Charlotte, NC"
+    ],
+    "sponsorship": "Other",
+    "active": false,
+    "company_name": "Skanska",
+    "title": "Data Intern",
+    "source": "vanshb03",
+    "id": "befc849d-cf9f-49da-aa4f-74d9606cc977",
+    "date_posted": 1796342400,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796620512,
+    "url": "https://go.vansh.nyc/1Tg",
+    "locations": [
+      "United States"
+    ],
+    "sponsorship": "Other",
+    "active": false,
+    "company_name": "Chick-fil-A",
+    "title": "Digital Transformation & Technology Software Engineer Intern",
+    "source": "vanshb03",
+    "id": "8084daef-c83e-4c3a-b3d1-b846bd3ae5b9",
+    "date_posted": 1796395134,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796656159,
+    "url": "https://go.vansh.nyc/1TD",
+    "locations": [
+      "Mason, OH"
+    ],
+    "sponsorship": "Other",
+    "active": false,
+    "company_name": "Cintas",
+    "title": "IT Intern, Security, Governance, Risk, & Compliance",
+    "source": "vanshb03",
+    "id": "4755c249-000f-443e-86a6-f5c7abbfe5dd",
+    "date_posted": 1796457600,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796774592,
+    "url": "https://go.vansh.nyc/1TM",
+    "locations": [
+      "Lindon, UT"
+    ],
+    "sponsorship": "Other",
+    "active": false,
+    "company_name": "Clyde Companies",
+    "title": "Enterprise Business Solutions Intern",
+    "source": "vanshb03",
+    "id": "e4c45978-95d9-45ba-9e84-d8cd054f10c9",
+    "date_posted": 1796601600,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  },
+  {
+    "date_updated": 1796661608,
+    "url": "https://go.vansh.nyc/1TY",
+    "locations": [
+      "Reston, VA"
+    ],
+    "sponsorship": "Other",
+    "active": false,
+    "company_name": "IDEMIA North America",
+    "title": "Software Engineering Intern",
+    "source": "vanshb03",
+    "id": "4844322e-6f01-44eb-86d4-0690e4b08829",
+    "date_posted": 1796655984,
+    "company_url": "",
+    "is_visible": true,
+    "season": "Summer"
+  }
+]

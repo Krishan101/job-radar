@@ -1,0 +1,30 @@
+{
+  "simplify-intern": {
+    "listings.json": 30
+  },
+  "simplify-newgrad": {
+    "listings.json": 30
+  },
+  "vansh-intern": {
+    "listings.json": 30
+  },
+  "vansh-newgrad": {
+    "listings.json": 30
+  },
+  "speedy-swe": {
+    "README.md": 8,
+    "NEW_GRAD_USA.md": 10
+  },
+  "speedy-ai": {
+    "README.md": 12,
+    "NEW_GRAD_USA.md": 11
+  },
+  "jobright-swe-intern": {
+    "README.md": 25,
+    "_continuation_rows": 10
+  },
+  "jobright-swe-newgrad": {
+    "README.md": 25,
+    "_continuation_rows": 5
+  }
+}

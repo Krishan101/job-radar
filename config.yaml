@@ -1,0 +1,21 @@
+timezone: America/New_York
+fuzzy_window_days: 7
+exclude_title_keywords: []   # optional, e.g. ["senior", "staff", "principal"]
+
+sources:
+  - {id: simplify-intern,  repo: SimplifyJobs/Summer2027-Internships, adapter: simplify_json,
+     path: .github/scripts/listings.json, type: internship}
+  - {id: simplify-newgrad, repo: SimplifyJobs/New-Grad-Positions, adapter: simplify_json,
+     path: .github/scripts/listings.json, type: full_time}
+  - {id: vansh-intern,  repo: vanshb03/Summer2027-Internships, adapter: simplify_json,
+     path: .github/scripts/listings.json, type: internship, resolve_short_links: true}
+  - {id: vansh-newgrad, repo: vanshb03/New-Grad-2027, adapter: simplify_json,
+     path: .github/scripts/listings.json, type: full_time, resolve_short_links: true}
+  - {id: speedy-swe, repo: speedyapply/2027-SWE-College-Jobs, adapter: speedyapply_md,
+     files: {README.md: internship, NEW_GRAD_USA.md: full_time}}
+  - {id: speedy-ai, repo: speedyapply/2027-AI-College-Jobs, adapter: speedyapply_md,
+     files: {README.md: internship, NEW_GRAD_USA.md: full_time}}
+  - {id: jobright-swe-intern,  repo: jobright-ai/2026-Software-Engineer-Internship, adapter: jobright_md,
+     path: README.md, type: internship}
+  - {id: jobright-swe-newgrad, repo: jobright-ai/2026-Software-Engineer-New-Grad, adapter: jobright_md,
+     path: README.md, type: full_time}

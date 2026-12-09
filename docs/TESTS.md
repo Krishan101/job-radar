@@ -1,0 +1,119 @@
+# Test Spec
+
+Test IDs are referenced in CHECKLIST.md and the gates in PLAN.md. *(real)* = taken from live repos on 2026-12-09.
+Fixtures: `tests/fixtures/sources/` (trimmed real snapshots, exact counts in `expected_counts.json`) and `tests/fixtures/cases/` (hand-written).
+
+Run `pytest -q`. All tests are offline. L-series checks use the network and are run by hand at gates.
+
+## F. Fetch (`test_fetch.py`, HTTP mocked)
+
+| ID | Case | Expected |
+|---|---|---|
+| F1 | 200 with body | Body returned, ETag saved |
+| F2 | Next call sends `If-None-Match`, server returns 304 | Status `unchanged`, no parse, counted as success |
+| F3 | 404 | Source error, other sources processed |
+| F4 | 503, 503, 200 | Succeeds on 3rd try |
+| F5 | 429 three times | Source fails, run continues |
+| F6 | Timeout | Source fails, run continues |
+| F7 | All sources fail | Exit non-zero, state untouched |
+| F8 | URL format | `https://raw.githubusercontent.com/<repo>/HEAD/<path>` |
+| F9 | Invalid / truncated JSON | Source fails, no state change |
+
+## P. Parse (`test_parse.py`)
+
+| ID | Adapter | Case | Expected |
+|---|---|---|---|
+| P1 | simplify_json | Real fixture (30 active, 5 inactive) + hand-written `is_visible: false` row | Only active + visible rows |
+| P2 | simplify_json | Row with 3 locations | List of 3 |
+| P3 | simplify_json | vansh URL `https://go.vansh.nyc/1VF` *(real)* | Marked short link, native key `vansh:<uuid>` |
+| P4 | speedyapply_md | FAANG+ (6 cols), Quant, Other (5 cols) *(real)* | All tables parsed, salary only where the column exists |
+| P5 | speedyapply_md | Empty Quant table *(real)* | 0 rows from it, no error |
+| P6 | speedyapply_md | `<a href=...><strong>Pinterest</strong></a>` | Company `Pinterest` |
+| P7 | speedyapply_md | Apply cell `<a href="URL"><img alt="Apply"></a>` | URL extracted |
+| P8 | speedyapply_md | `README.md` vs `NEW_GRAD_USA.md` | internship vs full_time |
+| P9 | jobright_md | `↳` row after "Leonardo DRS" *(real)* | Company `Leonardo DRS` |
+| P10 | jobright_md | `↳` as first data row | Row rejected with warning, rest parsed |
+| P11 | jobright_md | Link `jobright.ai/jobs/info/6aceb5084391691a335ae4db?utm_...` | Native key `jobright:6aceb5084391691a335ae4db` |
+| P12 | any | Apply link `./static/x.png` or `mailto:` | Row rejected with warning |
+| P13 | any | Escaped `\|` and brackets in title | Parsed intact |
+| P14 | all 8 | Real fixtures | Exact counts from `expected_counts.json` |
+| P15 | markdown | Markers / header missing | Source fails "format not recognized" |
+
+## N. Normalize (`test_normalize.py`)
+
+| ID | Input | Expected |
+|---|---|---|
+| N1 | `https://www.Example.com/jobs/1/?utm_source=x&gh_jid=5#top` | `example.com/jobs/1?gh_jid=5` |
+| N2 | `?gh_jid=8443043` vs `?gh_jid=8443043&gh_src=abc` | Same |
+| N3 | `?embed=true&mobile=true&needsRedirect=false` | Params dropped |
+| N4 | `?jobId=1` vs `?jobId=2` | Different |
+| N5 | `Acme, Inc.` / `ACME Corp` | `acme` |
+| N6 | `Software Engineering Intern (Melbourne, FL) Job Details / L3HHCM20` *(real)* | Display `Software Engineering Intern (Melbourne, FL)` |
+| N7 | `Summer 2027 Software Engineering Internship` | Fuzzy key drops `summer 2027` |
+| N8 | Emoji, NBSP, curly quotes | Cleaned, NFKC |
+| N9 | Title `Senior Software Engineer`, `exclude_title_keywords: [senior]` | Skipped and counted |
+
+## D. Dedupe (`test_dedupe.py`)
+
+| ID | Case | Expected |
+|---|---|---|
+| D1 | Same Simplify UUID twice | 1 job, `last_seen_day` updated |
+| D2 | Simplify + speedyapply, URLs differ only by tracking params | 1 job, 2 sources |
+| D3 | Amazon "Software Engineering Intern", SF, `/jobs/10621266` vs `/jobs/10621265` *(real)* | 2 jobs |
+| D4 | jobright + Simplify, same company/title/city | 1 job, `apply_url` = Simplify direct URL |
+| D5 | Same company + title, different cities | 2 jobs |
+| D6 | Fuzzy match, existing `last_seen_day` 5 days ago | Duplicate |
+| D7 | Fuzzy match, existing `last_seen_day` 8 days ago | New job |
+| D8 | Logged yesterday, still listed today | Stays on yesterday's page only |
+| D9 | Gone 30 days, back with same URL | Not re-logged |
+| D10 | Resolved vansh link matches a URL in state | Merged |
+| D11 | vansh resolution fails | Aggregator rules apply |
+| D12 | Same new job twice in one run (two sources) | 1 job, 2 sources |
+| D13 | Merge adds a better URL | `id` unchanged, `apply_url` upgraded |
+| D14 | Intern source and new-grad source disagree on type | First type kept, logged |
+
+## R. Render (`test_render.py`, golden files)
+
+| ID | Case | Expected |
+|---|---|---|
+| R1 | Fixed state of 6 jobs | Equals `tests/golden/day.md` byte for byte |
+| R2 | Render twice | Identical (idempotent) |
+| R3 | `|`, `[`, `]`, backticks, `<script>`, newline in fields | Escaped, 5 columns preserved |
+| R4 | No full-time jobs that day | Full-time section omitted, counts right |
+| R5 | Sort | Newest first, ties by company A-Z |
+| R6 | 3 locations | `First +2`; `, United States` trimmed |
+| R7 | Added time | `2:07 PM` in ET, including on a DST day |
+| R8 | Index | Newest first, counts match pages |
+| R9 | 1,001 rows | Split into `-part2.md`, linked |
+| R10 | Backlog | Only `day == "backlog"` jobs |
+
+## S. State and pipeline (`test_state.py`, `test_main.py`)
+
+| ID | Case | Expected |
+|---|---|---|
+| S1 | Exception mid-write | Old shard still valid |
+| S2 | Corrupt shard | Abort, nothing written |
+| S3 | `meta.json` says seeded, shards missing | Abort, no re-seed |
+| S4 | No state at all | Seed mode |
+| S5 | Source drops 900 -> 50 rows | Source skipped this run, warning |
+| S6 | Source returns 0 rows | Same as S5 |
+| S7 | 2,500 new jobs in a normal run | Abort, nothing written |
+| S8 | Found 23:50 ET (UTC is next day) | `day` = ET date |
+| S9 | DST change day (2027-03-14) | Correct day and Added time |
+| S10 | Run with no changes | No files modified |
+| S11 | Run summary | One line per source |
+| S12 | Seed, then run again on the same fixtures | 0 new, no file changes |
+| S13 | Third run with 3 rows added to one fixture | Exactly 3 new on today's page |
+
+## L. Live checks (manual, at gates)
+
+| ID | Check | Pass | Gate |
+|---|---|---|---|
+| L1 | Fetch all 8 sources | All 200 | G1 |
+| L2 | Fetch again | All 304 | G1 |
+| L3 | Parse counts vs sources' own totals | Within 5% | G2 |
+| L4 | Seed on live data | ~690 speedyapply/Simplify merges reported | G3 |
+| L5 | Rendered page on github.com | Looks right (you) | G4 |
+| L6 | Seed + 2 runs locally | Run 2 adds 0 | G5 |
+| L7 | Resolve 5 vansh links in Actions | All resolve | G6 |
+| L8 | 48h in Actions | No failures, no empty commits | G6 |
