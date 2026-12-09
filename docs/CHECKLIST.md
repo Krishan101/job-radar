@@ -78,7 +78,8 @@ A milestone is done only when its gate passes.
 - [x] Tests workflow on push: 120 tests green in Actions
 - [x] Only `GITHUB_TOKEN` (F8)
 - [x] Manual first run in Actions 2026-12-09 5:44 AM ET: 13,619 jobs tracked, Dec 8 page 329 jobs, speedyapply commit-time lookup worked
-- [ ] First scheduled (cron) run observed
+- [x] vanshb03 short links resolve in Actions (L7): 2 new jobs got direct Greenhouse/Ashby links
+- [ ] First scheduled (cron) run observed (none after ~1h on 2026-12-09; GitHub delays new repos. Fallback: external timer calling workflow_dispatch)
 - [ ] Delete the `preview` branch (you: Branches page, trash icon)
 - [ ] Failure drill: fake repo, run completes (B4)
 - [ ] Failure drill: empty source, state not wiped (A10, G1)
