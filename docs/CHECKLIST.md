@@ -84,10 +84,17 @@ A milestone is done only when its gate passes.
 - [ ] Failure drill: empty source, state not wiped (A10, G1)
 - [ ] **G6**: L7, L8, L9, 3 pages spot-checked (you)
 
+## v1.1 Applied tracking
+- [x] `applied.py`: parse, owner-only processing, close with comment - A1 to A6, A11, A12
+- [x] Applied column (☐ / ✅ undo), per-day and README counts - A7, A13, A14
+- [x] CLI `applied`, `close-issues` - A8 to A10
+- [x] Workflow: `issues: opened` trigger, owner-only `if`, `issues: write`, close after successful push; actionlint clean
+- [x] Owner check break caught by tests; 128 tests green
+- [ ] First real click tested end to end on github.com (you)
+
 ## Later
 - [ ] Role categories (PLAN section 12)
 - [ ] Posted column
 - [ ] Mark closed jobs
 - [ ] Daily digest
-- [ ] Applied tracking
 - [ ] INTL / location filter

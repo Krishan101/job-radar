@@ -1,4 +1,6 @@
 """Render day pages, the backlog and the README index from state. Includes the H2 page check."""
+import json
+import urllib.parse
 from datetime import date, datetime
 from pathlib import Path
 
@@ -7,6 +9,7 @@ from .state import atomic_write
 MAX_ROWS = 1000
 SECTIONS = [("internship", "Internships"), ("full_time", "Full-time")]
 HEADER = "| Company | Role | Location | Added | Apply |\n|---|---|---|---|---|"
+HEADER_APPLIED = "| Company | Role | Location | Added | Apply | Applied |\n|---|---|---|---|---|:---:|"
 
 
 class PageCheckError(Exception):
@@ -42,9 +45,24 @@ def fmt_added(j):
     return fmt_time(j["first_seen"]).replace(" ", "&nbsp;")
 
 
-def row_md(j):
-    return (f"| {esc(j['company'])} | {esc(j['title'])} | {fmt_loc(j['locations'])} | "
+def issue_link(site_repo, action, j):
+    """Prefilled 'new issue' URL; submitting it marks (or unmarks) the job."""
+    title = f"{action}: {j['id']} | {j['company']} - {j['title']}"[:200]
+    body = ("Submit this issue to update your applied list. Job Radar records it and closes the issue "
+            "within a few minutes. Only issues opened by the repo owner are processed.")
+    q = urllib.parse.urlencode({"title": title, "body": body}, quote_via=urllib.parse.quote)
+    return f"https://github.com/{site_repo}/issues/new?{q}"
+
+
+def row_md(j, applied=None, site_repo=None):
+    line = (f"| {esc(j['company'])} | {esc(j['title'])} | {fmt_loc(j['locations'])} | "
             f"{fmt_added(j)} | [Apply]({link(j['apply_url'])}) |")
+    if site_repo:
+        if applied and j["id"] in applied:
+            line += f" [✅]({issue_link(site_repo, 'unapply', j)}) |"
+        else:
+            line += f" [☐]({issue_link(site_repo, 'applied', j)}) |"
+    return line
 
 
 def sort_key(j):
@@ -55,7 +73,7 @@ def page_name(day, part):
     return f"{day}.md" if part == 1 else f"{day}-part{part}.md"
 
 
-def day_pages(day, jobs, prev_day=None):
+def day_pages(day, jobs, prev_day=None, applied=None, site_repo=None):
     """Returns [(filename, text)]. Split into parts of MAX_ROWS rows."""
     by_type = {t: sorted((j for j in jobs if j["type"] == t), key=sort_key) for t, _ in SECTIONS}
     flat = [(t, j) for t, _ in SECTIONS for j in by_type[t]]
@@ -73,6 +91,8 @@ def day_pages(day, jobs, prev_day=None):
         summary = f"**{len(jobs)} {'jobs' if is_backlog else 'new'}** | {counts}"
         if latest and not is_backlog:
             summary += f" | Latest added {fmt_time(latest)} ET"
+        if site_repo:
+            summary += f" | Applied {sum(1 for j in jobs if j['id'] in (applied or {}))}"
         lines += [summary, ""]
         nav = ["[Index](../README.md)"]
         if prev_day:
@@ -84,11 +104,15 @@ def day_pages(day, jobs, prev_day=None):
             rows = [j for tt, j in chunk if tt == t]
             if rows:
                 lines += ["<details open>", f"<summary><h2>{label} ({len(by_type[t])})</h2></summary>", "",
-                          HEADER, *map(row_md, rows), "", "</details>", ""]
+                          HEADER_APPLIED if site_repo else HEADER,
+                          *(row_md(j, applied, site_repo) for j in rows), "", "</details>", ""]
         if not chunk:
             lines += ["No new jobs yet today.", ""]
         if not is_backlog:
             lines += ["_Added = when Job Radar first saw the job in a source repo (ET), not the company's posting time._", ""]
+        if site_repo:
+            lines += ["_Applied: click ☐, then Submit on the issue that opens. The row shows ✅ within a few minutes. "
+                      "Click ✅ to undo._", ""]
         pages.append((page_name(day, p), "\n".join(lines)))
     return pages
 
@@ -107,16 +131,22 @@ def page_check(day, jobs, pages):
         raise PageCheckError("page check failed:\n  " + "\n  ".join(problems[:20]))
 
 
-def index_md(days):
+def index_md(days, applied=None, site_repo=None):
     """days: {day: jobs}; backlog excluded from the table."""
+    applied = applied or {}
     lines = ["# Job Radar", "",
              "New internship and new-grad tech postings, collected every 15 minutes from 8 community "
              "job-board repos. One page per day (US Eastern time); each job appears once, on the day it was first seen.",
-             "", "| Date | New | Internships | Full-time |", "|---|---|---|---|"]
+             ""]
+    if site_repo:
+        lines += [f"**Applied: {len(applied)}**", ""]
+    lines += ["| Date | New | Internships | Full-time |" + (" Applied |" if site_repo else ""),
+              "|---|---|---|---|" + ("---|" if site_repo else "")]
     for d in sorted((d for d in days if d != "backlog"), reverse=True):
         js = days[d]
         n = {t: sum(j["type"] == t for j in js) for t, _ in SECTIONS}
-        lines.append(f"| [{d}](jobs/{d}.md) | {len(js)} | {n['internship']} | {n['full_time']} |")
+        lines.append(f"| [{d}](jobs/{d}.md) | {len(js)} | {n['internship']} | {n['full_time']} |"
+                     + (f" {sum(1 for j in js if j['id'] in applied)} |" if site_repo else ""))
     if "backlog" in days:
         lines += ["", f"{len(days['backlog']):,} listings posted before the start date are tracked (so they never show up as new) but not listed."]
     lines += ["", "Pages before the first run's time were backfilled from each source's posted date; "
@@ -135,9 +165,11 @@ def write_if_changed(path, text):
     return True
 
 
-def render(state, root, days=None):
+def render(state, root, days=None, site_repo=None):
     """Render the given days (default: all) plus the index. Returns list of written paths."""
     root = Path(root)
+    ap = root / "data" / "applied.json"
+    applied = json.loads(ap.read_text()) if ap.exists() else {}
     by_day = {}
     for j in state.jobs.values():
         by_day.setdefault(j["day"], []).append(j)
@@ -147,7 +179,7 @@ def render(state, root, days=None):
     written = []
     for day in targets:
         prev = None if day == "backlog" else next((d for d in reversed(dated) if d < day), None)
-        pages = day_pages(day, by_day[day], prev)
+        pages = day_pages(day, by_day[day], prev, applied, site_repo)
         page_check(day, by_day[day], pages)
         stale = sorted(root.glob(f"jobs/{day}-part*.md"))
         for name, text in pages:
@@ -158,6 +190,6 @@ def render(state, root, days=None):
             if p.name not in names:
                 p.unlink()
                 written.append(p)
-    if write_if_changed(root / "README.md", index_md(by_day)):
+    if write_if_changed(root / "README.md", index_md(by_day, applied, site_repo)):
         written.append(root / "README.md")
     return written

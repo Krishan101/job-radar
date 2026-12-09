@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "2,17,32,47 * * * *"   # every 15 min, off the top of the hour
     - cron: "9 11 * * *"           # daily audit, 6:09 AM ET (7:09 AM during DST)
+  issues:
+    types: [opened]                # "applied:" / "unapply:" issues from the ☐ / ✅ links
   workflow_dispatch:
     inputs:
       mode:
@@ -14,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  issues: write                    # close processed applied issues
 
 concurrency:
   group: job-radar
@@ -21,6 +24,8 @@ concurrency:
 
 jobs:
   radar:
+    # public repo: issues from anyone but the owner never start a run
+    if: github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -49,6 +54,11 @@ jobs:
           echo "args=$args" >> "$GITHUB_OUTPUT"
           echo "mode: $mode -> python -m job_radar $args"
 
+      - name: Process applied issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m job_radar applied
+
       - name: Run
         id: run
         env:
@@ -69,6 +79,7 @@ jobs:
           fi
 
       - name: Commit if anything changed
+        id: commit
         if: always()
         run: |
           git config user.name "github-actions[bot]"
@@ -87,6 +98,12 @@ jobs:
           done
           echo "push failed after 3 tries"
           exit 1
+
+      - name: Close processed applied issues
+        if: always() && steps.commit.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m job_radar close-issues
 
       - name: Fail if the run failed
         if: steps.run.outputs.code != '0'

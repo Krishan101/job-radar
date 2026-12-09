@@ -32,6 +32,9 @@ def load_config(path="config.yaml"):
         raise ConfigError(f"unknown timezone: {cfg['timezone']}")
     cfg.setdefault("fuzzy_window_days", 7)
     cfg.setdefault("exclude_title_keywords", [])
+    sr = cfg.get("site_repo")
+    if sr is not None and (not isinstance(sr, str) or sr.count("/") != 1):
+        raise ConfigError(f"site_repo must be owner/name, got {sr!r}")
     sd = cfg.get("start_date")
     if sd is not None and not isinstance(sd, date):
         raise ConfigError(f"start_date must be YYYY-MM-DD, got {sd!r}")

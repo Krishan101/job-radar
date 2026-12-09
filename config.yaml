@@ -1,5 +1,6 @@
 timezone: America/New_York
 start_date: 2026-12-08        # first run fills day pages from this date using sources' posted dates
+site_repo: Krishan101/job-radar   # enables the Applied column (☐ / ✅)
 fuzzy_window_days: 7
 exclude_title_keywords: []   # optional, e.g. ["senior", "staff", "principal"]
 

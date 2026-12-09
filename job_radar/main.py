@@ -1,8 +1,9 @@
-"""Command line: python -m job_radar {run,audit,render} [--seed] [--dry-run] [--root DIR]
+"""Command line: python -m job_radar {run,audit,render,applied,close-issues} [--seed] [--dry-run] [--root DIR]
 
 Exit codes: 0 ok (a single failed source still counts as ok), 1 aborted / check failed / all sources failed
 / audit problems, 2 config error."""
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -17,6 +18,7 @@ from .pipeline import RunAborted, posted, run
 from .render import PageCheckError, render
 from .state import State, StateError, atomic_write
 from .adapters import Row
+from . import applied as ap
 
 
 def emit(lines):
@@ -53,7 +55,7 @@ def cmd_run(cfg, root, args, fetcher, commit_time, now):
     if result.all_failed:
         emit(summary_lines(result, [], root) + ["ERROR: every source failed, nothing written"])
         return 1
-    written = render(State.load(root / "data"), root, days=result.changed_days)
+    written = render(State.load(root / "data"), root, days=result.changed_days, site_repo=cfg.get("site_repo"))
     emit(summary_lines(result, written, root))
     return 0
 
@@ -80,7 +82,7 @@ def cmd_audit(cfg, root, args, fetcher, now):
             if d and d < now.date() - timedelta(days=1):
                 late.append(f"{j['company']} / {j['title']} (source date {d}, sources {', '.join(j['sources'])})")
         try:
-            render(st, root)   # every day page, H2 check on each
+            render(st, root, site_repo=cfg.get("site_repo"))   # every day page, H2 check on each
             h2 = "pass"
         except PageCheckError as e:
             h2 = "FAIL"
@@ -106,13 +108,52 @@ def cmd_audit(cfg, root, args, fetcher, now):
     return 1 if problems else 0
 
 
-def main(argv=None, fetcher=fetch_source, commit_time=last_commit_time, now=None):
-    ap = argparse.ArgumentParser(prog="job_radar")
-    ap.add_argument("command", choices=["run", "audit", "render"])
-    ap.add_argument("--seed", action="store_true", help="allow the first run (no stored data yet)")
-    ap.add_argument("--dry-run", action="store_true", help="work on a temporary copy; change nothing")
-    ap.add_argument("--root", default=".", help="repo root (config.yaml, data/, jobs/)")
-    args = ap.parse_args(argv)
+DONE_FILE = ".applied_done.json"   # issues processed this run; closed only after the push succeeds
+
+
+def cmd_applied(cfg, root, now, list_issues):
+    site_repo = cfg.get("site_repo")
+    token = os.environ.get("GITHUB_TOKEN")
+    if not site_repo or not token:
+        print("applied: no site_repo or GITHUB_TOKEN, skipped")
+        return 0
+    try:
+        issues = list_issues(site_repo, token)
+    except Exception as e:   # never block the job run over this; next run retries
+        print(f"applied: could not list issues ({e}), skipped")
+        return 0
+    st = State.load(root / "data")
+    tz = ZoneInfo(cfg["timezone"])
+    applied = ap.load(root / "data")
+    changed, done = ap.process(issues, site_repo.split("/")[0], st, applied,
+                               (now or datetime.now(tz)).astimezone(tz))
+    if changed:
+        ap.save(root / "data", applied)
+        render(st, root, days=changed, site_repo=site_repo)
+    (root / DONE_FILE).write_text(json.dumps(done))
+    emit([f"APPLIED: {len(done)} issue(s) processed, {len(applied)} applied in total"] + [f"  #{n}: {m}" for n, m in done])
+    return 0
+
+
+def cmd_close_issues(cfg, root, close_fn):
+    p = root / DONE_FILE
+    done = json.loads(p.read_text()) if p.exists() else []
+    if not done:
+        return 0
+    failed = close_fn(cfg["site_repo"], os.environ.get("GITHUB_TOKEN"), done)
+    p.unlink()
+    print(f"closed {len(done) - len(failed)} issue(s)" + (f", failed: {failed} (next run retries)" if failed else ""))
+    return 0
+
+
+def main(argv=None, fetcher=fetch_source, commit_time=last_commit_time, now=None,
+         list_issues=ap.open_issues, close_fn=ap.close):
+    parser = argparse.ArgumentParser(prog="job_radar")
+    parser.add_argument("command", choices=["run", "audit", "render", "applied", "close-issues"])
+    parser.add_argument("--seed", action="store_true", help="allow the first run (no stored data yet)")
+    parser.add_argument("--dry-run", action="store_true", help="work on a temporary copy; change nothing")
+    parser.add_argument("--root", default=".", help="repo root (config.yaml, data/, jobs/)")
+    args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     try:
         cfg = load_config(root / "config.yaml")
@@ -127,7 +168,11 @@ def main(argv=None, fetcher=fetch_source, commit_time=last_commit_time, now=None
             return cmd_run(cfg, work, args, fetcher, commit_time, now)
         if args.command == "audit":
             return cmd_audit(cfg, work, args, fetcher, now)
-        written = render(State.load(work / "data"), work)
+        if args.command == "applied":
+            return cmd_applied(cfg, work, now, list_issues)
+        if args.command == "close-issues":
+            return cmd_close_issues(cfg, work, close_fn)
+        written = render(State.load(work / "data"), work, site_repo=cfg.get("site_repo"))
         print(f"rendered {len(written)} files")
         return 0
     except (RunAborted, StateError, PageCheckError) as e:

@@ -299,6 +299,14 @@ A failed run shows a red X in Actions and GitHub emails the repo owner about fai
 
 ---
 
+## 9a. Applied tracking (v1.1)
+
+- Each row has an **Applied** column: ☐ links to a prefilled new issue titled `applied: <job id> | Company - Role`. Submitting it triggers the workflow, which records the job in `data/applied.json`, re-renders that day (☐ -> ✅), updates "Applied N" on the day page and the README (total + per-day column), then closes the issue with a comment.
+- ✅ links to an `unapply:` issue (undo).
+- **Security (public repo):** the job-level `if` only runs for issues opened by the repo owner; the Python side checks the author again. Issue text is never interpolated into shell commands; titles are parsed with a strict regex.
+- Issues are closed only after the commit is pushed. If an issue-triggered run is dropped (GitHub cancels a pending run when a newer one queues in the same concurrency group), the next scheduled run processes all open applied issues anyway.
+- Enabled by `site_repo` in `config.yaml`.
+
 ## 9b. Command line
 
 ```
@@ -306,6 +314,8 @@ python -m job_radar run --seed     # first run only: a plain `run` never seeds
 python -m job_radar run            # every 15 min; refuses to start without stored data
 python -m job_radar audit          # daily full audit, writes AUDIT.md
 python -m job_radar render         # rebuild every page from data/
+python -m job_radar applied        # process open applied/unapply issues (owner only)
+python -m job_radar close-issues   # comment on + close the issues processed this run
 add --dry-run to work on a temporary copy, --root DIR for another checkout
 ```
 
@@ -360,5 +370,4 @@ In Actions the run summary is also written to the job summary page.
 - Optional Posted column (source's own date)
 - Mark jobs closed when gone from all sources
 - Daily digest (email / Telegram / Slack)
-- Applied tracking (v1.1, proposed: per-row "Mark applied" link -> prefilled issue -> Action records it in `data/applied.json`, closes the issue, shows ✅ and an Applied counter in the README)
 - INTL listings, location filter

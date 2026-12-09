@@ -135,6 +135,24 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | H3d | Audit with no stored data | Exits 1, "tracked: FAIL" |
 | H3e | Audit with a fetcher that answers 304 to any ETag | Audit sends no ETags; rows re-read > 0 |
 
+## A. Applied tracking (`test_applied.py`)
+
+| ID | Case | Expected |
+|---|---|---|
+| A1 | Title parsing | `applied:` / `unapply:` + job id parsed; anything else ignored |
+| A2 | Same job marked twice | Recorded once |
+| A3 | Issue opened by someone other than the owner | Ignored, not closed |
+| A4 | Unknown job id | Issue closed with "Unknown job id", nothing changed |
+| A5 | `unapply:` | Removed from applied list, day re-rendered |
+| A6 | Unrelated issue | Left alone |
+| A7 | Render | Applied column, ☐ link with correct prefilled title, ✅ with unapply link, counts on page and README, H2 page check still passes |
+| A8 | CLI `applied` then `close-issues` | applied.json written, page shows ✅, issue closed after, done-file removed |
+| A9 / A10 | No token / GitHub API down | Skipped, exit 0 (never blocks the job run) |
+| A11 | Issues API returns a pull request | Skipped |
+| A12 | Close | Comment, then PATCH state closed |
+| A13 | Later render | ✅ kept |
+| A14 | Company/title with `&`, `#`, `/`, `+` | URL-encoded correctly |
+
 ## M. Command line (`test_main.py`)
 
 | ID | Case | Expected |
