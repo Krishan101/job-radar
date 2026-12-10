@@ -2,12 +2,12 @@
 
 New internship and new-grad tech postings, collected every 15 minutes from 8 community job-board repos. One page per day (US Eastern time); each job appears once, on the day it was first seen.
 
-**Applied: 2**
+**Applied: 3**
 
 | Date | New | Internships | Full-time | Applied |
 |---|---|---|---|---|
-| [2026-12-10](jobs/2026-12-10.md) | 49 | 28 | 21 | 0 |
-| [2026-12-09](jobs/2026-12-09.md) | 515 | 290 | 225 | 2 |
+| [2026-12-10](jobs/2026-12-10.md) | 50 | 29 | 21 | 0 |
+| [2026-12-09](jobs/2026-12-09.md) | 515 | 290 | 225 | 3 |
 | [2026-12-08](jobs/2026-12-08.md) | 329 | 162 | 167 | 0 |
 
 13,282 listings posted before the start date are tracked (so they never show up as new) but not listed.
