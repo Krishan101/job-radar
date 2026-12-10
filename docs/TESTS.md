@@ -153,6 +153,32 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | A13 | Later render | ✅ kept |
 | A14 | Company/title with `&`, `#`, `/`, `+` | URL-encoded correctly |
 
+## W. Website and mark command (v1.2, `test_mark.py`, `test_site_data.py`, site checks)
+
+| ID | Case | Expected |
+|---|---|---|
+| W1 | `mark --ids j_a --action applied` | `applied.json` updated, day page shows ✅, exit 0 |
+| W2 | Same id marked twice | Recorded once |
+| W3 | `unapply` | Removed, page shows ☐ again |
+| W4 | Several ids in one call (batched clicks) | All recorded in one commit |
+| W5 | Unknown id (well-formed) | Skipped with a message, others still applied, exit 0 |
+| W6 | Malformed id (`j_x; rm -rf`, empty, too long) | Rejected before anything is written, exit 2 |
+| W7 | Site data export | `index.json` counts and per-day files match state; backlog excluded; only needed fields |
+| W8 | Export twice / no changes | Byte-identical files, no commit |
+| W9 | Mark run and regular run push the same day page at the same time (local git harness) | Both land; final page matches the data exactly |
+| W10 | 5 mark runs racing (harness) | All 5 ids in `applied.json` |
+| W11 | Workflow scripts | No `${{ inputs.* }}` / `${{ github.event.* }}` inside `run:`; actionlint + shellcheck clean |
+| W12 | Mark runs | Not in the `job-radar` concurrency group |
+| W13 | Site, no token | Jobs listed, buttons disabled with a "add token" hint |
+| W14 | Site, token set, click | One `POST .../dispatches` with `{"ref":"main","inputs":{"mode":"mark","job_ids":...,"action":"applied"}}` and `Authorization: Bearer` header (fetch mocked) |
+| W15 | Site, 3 clicks within 3 s | One request with 3 ids |
+| W16 | Site, request fails (401/404/network) | Button reverts, error shown |
+| W17 | Site, title `<img src=x onerror=alert(1)>` | Shown as text, no element created |
+| W18 | Site search/filters/sort | Search by company/role, filter type / applied / date, sort newest or company |
+| W19 | Site, `applied.json` confirms | Pending becomes ✅ |
+
+Live checks: **L10** Pages site loads on laptop and phone; **L11** a click on the phone shows ✅ on the laptop after refresh; **L12** 10 rapid clicks all recorded; **L13** next daily audit still passes.
+
 ## M. Command line (`test_main.py`)
 
 | ID | Case | Expected |

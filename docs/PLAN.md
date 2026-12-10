@@ -307,6 +307,27 @@ A failed run shows a red X in Actions and GitHub emails the repo owner about fai
 - Issues are closed only after the commit is pushed. If an issue-triggered run is dropped (GitHub cancels a pending run when a newer one queues in the same concurrency group), the next scheduled run processes all open applied issues anyway.
 - Enabled by `site_repo` in `config.yaml`.
 
+## 9c. Website with Applied buttons (v1.2, planned)
+
+**Goal:** a GitHub Pages site (`https://krishan101.github.io/job-radar/`) with one-click Applied buttons, search, filters and sorting. Replaces the two-step issue links (no issue page, no "potential duplicates", no emails). The Markdown day pages stay.
+
+**How it works**
+- **Static site** in `site/` (one `index.html`, plain JS, no build step). Deployed by a `pages.yml` workflow when `site/**` changes. The site is deployed rarely; the **data is fetched live** from `raw.githubusercontent.com` (served with CORS), so new jobs show up without redeploying.
+- **Data for the site:** every render also writes `site-data/index.json` (days + counts) and `site-data/days/<day>.json` (compact: id, company, title, locations, type, added, apply_url). Deterministic output, so unchanged days cause no commit. Applied state is read from `data/applied.json`.
+- **Applied button:** sends `workflow_dispatch` with inputs `mode=mark`, `job_ids` (comma-separated), `action` (`applied` / `unapply`). The workflow runs `python -m job_radar mark ...`, which updates `data/applied.json` and re-renders the affected day pages.
+- **Token:** a fine-grained token limited to job-radar with **Actions: Read and write**, pasted once per browser and kept only in that browser's `localStorage`. Never in the repo or the page. Without it the site is read-only. Note: all GitHub Pages sites of one account share the `krishan101.github.io` origin, so another Pages site of this account could read the token; keep the token's scope minimal.
+- **UI:** a click shows "pending" at once (stored locally), batches clicks made within 3 seconds into one request, and turns into ✅ when `data/applied.json` confirms it (raw files can be cached up to ~5 min). If the request fails, the button reverts and shows the error.
+
+**No lost clicks (concurrency)**
+- GitHub drops *pending* runs in a concurrency group when a newer one queues, so 5 quick clicks through the shared `job-radar` group could lose 3. Therefore **mark runs do not use the concurrency group**.
+- Each mark run: fetch latest `main`, apply its ids to `applied.json`, render, commit, push; on rejection start over from the new `main` (up to 5 tries). Each try starts from fresh data, so marks never overwrite each other.
+- Regular runs (which do use the group) push with `git pull --rebase -X theirs` and then **re-render** before pushing, because pages are derived from data: a page conflict is resolved by regenerating it. Data files never overlap (`applied.json` vs job shards).
+
+**Security**
+- `workflow_dispatch` needs write access, so only the token owner can mark jobs.
+- Workflow inputs reach Python via environment variables, never `${{ inputs.* }}` inside `run:` scripts (no shell injection). Job ids are validated against `j_[0-9a-f]{12}(_\d+)?`; anything else is rejected.
+- The site renders all job text with `textContent`, never `innerHTML` (a job title can't inject script).
+
 ## 9b. Command line
 
 ```
