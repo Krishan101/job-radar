@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"4140edcf398ff6a07ac57ebaf20d3780b518ea6dd608707bd14df99ab4945134\"",
+   "etag": "\"07386b38e118053506cd466f6c17a038a2d2c8d8e6dedc598eb83df8bd3e5440\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -1275,6 +1275,7 @@
     "j_6887ee8d2c62",
     "j_68a17c8bc060",
     "j_68a7e3a4cb13",
+    "j_68a85f003998",
     "j_68a9b1e86704",
     "j_68b31df3ce55",
     "j_68ba18ddfaa7",
@@ -3108,10 +3109,10 @@
     "j_ffde0e0c8768",
     "j_fff2aa9d4412"
    ],
-   "rows": 3104
+   "rows": 3105
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"7cd05f3796ce664138bb1546eb759c1dfbb330e34e23a7179794b823a3d4ce00\"",
+   "etag": "\"d12e2d6acbbadff2c3c96a73f74415901919235fd91c1a2bb50dc710d95de10a\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -6356,7 +6357,6 @@
     "j_a148d80529e0",
     "j_a151f22d8972",
     "j_a1524ac379ae",
-    "j_a163e2c3845f",
     "j_a1646d7329e4",
     "j_a17052f7c766",
     "j_a17cf9707e22",
@@ -8167,7 +8167,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5053
+   "rows": 5052
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"3b248b12e0a803312343c6809919a035d92c79e3720079d102c6cb68ecd37ab0\"",
@@ -8274,7 +8274,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"de195f8bd13468768b592feee31f541f5e43320ccae8753627e8eeda8a671361\"",
+   "etag": "\"f3fab876df71d9b76eff82b51141050fb3d7d9d9a27276aa81bf2571a4a1f15f\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_009503abb526",
@@ -8299,8 +8299,10 @@
     "j_08a71f8748b2",
     "j_08fc45d78077",
     "j_0935f29c1582",
+    "j_09500e04aa2c",
     "j_0a47508a9251",
     "j_0a4a86765ade",
+    "j_0a516fd8ad9e",
     "j_0bd3ca925d5a",
     "j_0bf884981923",
     "j_0cb1c1d35638",
@@ -8326,7 +8328,6 @@
     "j_19d80d85ac1e",
     "j_19fd61d64289",
     "j_1a7ac4e89118",
-    "j_1bfd419b2225",
     "j_1c35ee285ba7",
     "j_1d28e22d3e68",
     "j_1d5a50e02a1e",
@@ -8357,7 +8358,6 @@
     "j_294982a3f30a",
     "j_29693669f889",
     "j_29c4c3854b19",
-    "j_29d9951d81ba",
     "j_2a139f4d4f96",
     "j_2aede21223eb",
     "j_2afd5e416cb7",
@@ -8381,7 +8381,6 @@
     "j_32ad7c91a280",
     "j_32f771fccac8",
     "j_3451da50e453",
-    "j_357df6ff0245",
     "j_37a0d21250d8",
     "j_37b088a2b34d",
     "j_39eeec411f49",
@@ -8477,7 +8476,6 @@
     "j_6282087231fb",
     "j_62b17733ddf0",
     "j_63f8f1af3579",
-    "j_64b720467319",
     "j_64f1f1df79f4",
     "j_64f42d86d26e",
     "j_64f70a2897a5",
@@ -8495,14 +8493,16 @@
     "j_69fdc1da33e6",
     "j_6afb05c854a3",
     "j_6b6e66430f84",
+    "j_6bb4bb2f303e",
     "j_6c2018cc0ba0",
     "j_6c7bde101649",
     "j_6ca860d053ec",
     "j_6dd41b489a6e",
     "j_6de6a2da9a2c",
     "j_6e1b75a0f8d0",
+    "j_6ec1716c888b",
     "j_6ed7d6f5042a",
-    "j_706054ec7088",
+    "j_7061cc00b156",
     "j_70989b324307",
     "j_70b531338dc8",
     "j_71aac9b274a8",
@@ -8520,6 +8520,7 @@
     "j_76cd78f46441",
     "j_76ee0fbe0c02",
     "j_7702d77ae158",
+    "j_770f0ee7627a",
     "j_776541116fc9",
     "j_7773cd2fadb3",
     "j_77b2c0d75e82",
@@ -8571,8 +8572,8 @@
     "j_8d8ed6798770",
     "j_8d9ced945c94",
     "j_8e2094eb0b16",
-    "j_8eaed72997d5",
     "j_8ed02b219330",
+    "j_8f1c49718d33",
     "j_8f84c51f2282",
     "j_902131cdb1bf",
     "j_90b3ab7238e3",
@@ -8717,8 +8718,6 @@
     "j_ce8c66fa593f",
     "j_d112993871ef",
     "j_d15d5bc37c88",
-    "j_d186c33867b7",
-    "j_d1d394e1a1ae",
     "j_d1fa517c32fe",
     "j_d23b344be988",
     "j_d2b5bb1ee27d",
@@ -8808,7 +8807,6 @@
     "j_f72e118efcf6",
     "j_f81344ba3113",
     "j_f83cfda32df4",
-    "j_f9490e507776",
     "j_f9b16a011a56",
     "j_f9e00b0bd979",
     "j_fa04631af5d5",
@@ -8823,7 +8821,7 @@
     "j_ffa58d05ab32",
     "j_ffefcb3f2fbf"
    ],
-   "rows": 592
+   "rows": 589
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"eeeb0d4312a5c36673d2da219b5569b6c536e993747f83aeb683dfabddff12c6\"",
