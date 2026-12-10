@@ -79,6 +79,8 @@ A milestone is done only when its gate passes.
 - [x] Only `GITHUB_TOKEN` (F8)
 - [x] Manual first run in Actions 2026-12-09 5:44 AM ET: 13,619 jobs tracked, Dec 8 page 329 jobs, speedyapply commit-time lookup worked
 - [x] vanshb03 short links resolve in Actions (L7): 2 new jobs got direct Greenhouse/Ashby links
+- [x] External 15-min timer (cron-job.org -> workflow_dispatch) + daily audit timer set up 2026-12-10 1:09 AM; test runs passed
+- [x] One-off fix for the Dec 9 8:26 PM to Dec 10 1:09 AM gap: 246 jobs placed by the exact commit time they were added to their source repo (213 -> Dec 9, 28 -> Dec 10, 5 unchanged); audit in Actions after: 15,490 tracked, 0 problems
 - [ ] First scheduled (cron) run observed (none after ~1h on 2026-12-09; GitHub delays new repos. Fallback: external timer calling workflow_dispatch)
 - [ ] Delete the `preview` branch (you: Branches page, trash icon)
 - [ ] Failure drill: fake repo, run completes (B4)
