@@ -96,7 +96,7 @@ A milestone is done only when its gate passes.
 - [x] First real click tested end to end on github.com (you): issue #2 -> ✅ + closed in ~20s. Note: an issue closed by hand before the bot runs counts as cancelled (#1).
 
 ## v1.2 Website with Applied buttons (GitHub Pages)  ->  G7
-- [ ] Plan, checklist, tests written (PLAN 9c, TESTS W1 to W19)
+- [x] Plan, checklist, tests written (PLAN 9c, TESTS W1 to W19)
 - [ ] `mark` command: validate ids, batch, applied/unapply, render affected days - W1 to W6
 - [ ] Site data export (`site-data/index.json`, `site-data/days/*.json`), deterministic - W7, W8
 - [ ] Workflow: `mark` mode + `job_ids` / `action` inputs via env; mark runs outside the concurrency group with fresh-start retry loop - W11, W12
