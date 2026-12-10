@@ -280,7 +280,7 @@ Newest first, with the count of tracked older listings and the source list.
 - **F3** No file changes -> no commit.
 - **F4** Page split guard at 1,000 rows.
 - **F5** Public repo: schedules stop after 60 days without activity -> weekly heartbeat commit.
-- **F6** Scheduled runs can be late or dropped; off-peak minutes `2,17,32,47`; nothing depends on exact timing.
+- **F6** Scheduled runs can be late or dropped; off-peak minutes `2,17,32,47`; nothing depends on exact timing. In practice GitHub's cron barely fired for this new repo, so an **external timer (cron-job.org)** calls the `workflow_dispatch` API every 15 min (and daily at 6:09 AM with `mode: audit`), using a fine-grained token limited to this repo with Actions read/write. The token lives only in cron-job.org. GitHub's own schedule stays on as a backup; the concurrency group keeps runs from overlapping and duplicate runs commit nothing.
 - **F7** Public repo: standard runners free.
 - **F8** Only `GITHUB_TOKEN`.
 
