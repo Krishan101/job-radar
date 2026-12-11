@@ -3082,7 +3082,7 @@
    "rows": 3075
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"f1a8776cb0cd2cc0132b17a6db936cbd360deb6615b13f1e86db407c0db47ab7\"",
+   "etag": "\"8293e4c137b8b37b09855e41af434d5c9890ee70417cb7f90629e25f9735b769\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3301,7 +3301,6 @@
     "j_09380026fd43",
     "j_0940912df4f1",
     "j_0960964b3758",
-    "j_0967515edb76",
     "j_09766c617797",
     "j_09837b11ff6e",
     "j_098c02ed1473",
@@ -4266,6 +4265,7 @@
     "j_3a95a97d8aff",
     "j_3aa01db0c672",
     "j_3aa4139f2554",
+    "j_3aaff298420d",
     "j_3ab1751175eb",
     "j_3ab7d3362110",
     "j_3abcbf223f04",
@@ -6288,7 +6288,6 @@
     "j_9e9abf19890f",
     "j_9e9d2a05cbb1",
     "j_9ea54ba2fa63",
-    "j_9eb2a991a373",
     "j_9ecd52b49510",
     "j_9edfe27187fb",
     "j_9ee3243f2772",
@@ -7287,6 +7286,7 @@
     "j_d28af41bb73c",
     "j_d292e4ad9dc8",
     "j_d2a2268818a8",
+    "j_d2a227cc3275",
     "j_d2a30d973c26",
     "j_d2a85b13e1d0",
     "j_d2ad53c7ac5c",
