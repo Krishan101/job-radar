@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"8606108ee0488414d2db7612df0ad0bb482f1ca4f2cfa79a3ca46e94dbb7ae48\"",
+   "etag": "\"244f3a7d7b7fe3fd7a5a6f3acda6ef453f5fe0f812a11c60a6e3dbb8ada921ac\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -3062,7 +3062,7 @@
    "rows": 3055
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"3a363b57a18f4f82c8754a711aed7a57956fdd6b4fc20004c128b08b988d28db\"",
+   "etag": "\"96bd6fd1e1194cf68fdacb1b92eaed35d64d8bae80f196acce43d893d0fea197\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -5194,7 +5194,6 @@
     "j_6a38dad705f4",
     "j_6a45c54220eb",
     "j_6a45cd490331",
-    "j_6a86c872f82e",
     "j_6a96119a3bed",
     "j_6a978a9a9535",
     "j_6aaa3e224ca3",
@@ -8110,7 +8109,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5045
+   "rows": 5044
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"171549fe0f3fcf28d236d0e20a3246fa9da8d565a0385f4c9fe788c396c5699d\"",
@@ -8213,7 +8212,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"2cd34d30ac0520af01f73e5d9b97b976756ab574448e597da8d769550746191a\"",
+   "etag": "\"eefc95eca9a553a9bb214fddc54e0e37492271b0d15a0c14a7d180c8f4072f60\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_009016648052",
@@ -8323,7 +8322,6 @@
     "j_309ad9f2d12b",
     "j_30b63d2e0acd",
     "j_30f2968a2af0",
-    "j_313d73c66814",
     "j_318323d436aa",
     "j_324064ffba8f",
     "j_32ad7c91a280",
@@ -8769,7 +8767,6 @@
     "j_f6486a2fb7c4",
     "j_f6699d056266",
     "j_f68d80fff782",
-    "j_f72e118efcf6",
     "j_f81344ba3113",
     "j_f83cfda32df4",
     "j_f8a81c32c405",
@@ -8786,7 +8783,7 @@
     "j_fd731a05e51c",
     "j_fefbf1454c8b"
    ],
-   "rows": 627
+   "rows": 625
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"829863b89e9316a0a8868928ec6bf21729e0d2536bcb8534706447bdceef4b12\"",
