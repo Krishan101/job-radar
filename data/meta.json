@@ -3058,7 +3058,7 @@
    "rows": 3051
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"8b12b2c9c82207b01f2cde2d79343574e069806c9f1594736723b553e9f47127\"",
+   "etag": "\"b67332696619bd46f2996223b023760404987e4f6722a4267beaccfe424afd25\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3814,7 +3814,6 @@
     "j_26773c888111",
     "j_267db1e14f5a",
     "j_267f9e10c670",
-    "j_26839c06a60d",
     "j_26afc2da16c3",
     "j_26b916233f4e",
     "j_26bbd7d05ead",
@@ -4489,7 +4488,6 @@
     "j_47406282aba7",
     "j_4748287a12e3",
     "j_4762e00815be",
-    "j_4769723be0bc",
     "j_47746292e471",
     "j_4782230c5fca",
     "j_47830a38124b",
@@ -8102,7 +8100,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5041
+   "rows": 5039
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"b91f897b6f08dc5dcac53755d1576247a61c16e79fa9671cd32c6f77d1f4ce20\"",
@@ -8203,7 +8201,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"4a5123eb86455dcac56f8550be4ef97d9571abcccb6cb8855f05707d8b3ed82a\"",
+   "etag": "\"a04758f8966d32cf6e88a5eb9f27b40960908ac7ed0038544dc55e602b14c6c9\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_009016648052",
@@ -8314,6 +8312,7 @@
     "j_309ad9f2d12b",
     "j_30b63d2e0acd",
     "j_30f2968a2af0",
+    "j_313d73c66814",
     "j_318323d436aa",
     "j_324064ffba8f",
     "j_32ad7c91a280",
@@ -8465,7 +8464,6 @@
     "j_74c93f7d3dd5",
     "j_74dce3002890",
     "j_758c2305f394",
-    "j_76cd78f46441",
     "j_76ee0fbe0c02",
     "j_7702d77ae158",
     "j_770f0ee7627a",
@@ -8506,7 +8504,6 @@
     "j_887f7fdbaa2b",
     "j_898d499c8e09",
     "j_89a304513015",
-    "j_89c086c64a1e",
     "j_8a3791b38589",
     "j_8b0ba132b396",
     "j_8b0e18bf96b3",
@@ -8770,7 +8767,7 @@
     "j_feb9bcc32e6d",
     "j_fefbf1454c8b"
    ],
-   "rows": 622
+   "rows": 621
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"6f683571b1e928e978314785f620aebb93ee2eacc59e13ec62fcebda3035469a\"",
