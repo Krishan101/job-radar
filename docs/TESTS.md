@@ -153,6 +153,29 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | A13 | Later render | ✅ kept |
 | A14 | Company/title with `&`, `#`, `/`, `+` | URL-encoded correctly |
 
+## K. Job-system ID matching (v1.1.1, `test_ats.py`, `test_merge.py`)
+
+| ID | Case | Expected |
+|---|---|---|
+| K1 | Workday `/en-US/` vs `/en-us/` vs no locale *(real: Intel, Toyota, Motorola)* | Same key |
+| K2 | Workday site-name case `TrimbleCareers` vs `trimblecareers` *(real)* | Same key |
+| K3 | `wd3.myworkdaysite.com/recruiting/magna/...` vs `magna.wd3.myworkdayjobs.com/...` *(real: Magna)* | Same key |
+| K4 | Workday repost suffix `_R8567` vs `_R8567-1` | Same key |
+| K5 | Workday different req ids, same title/city *(real: Raytheon 01874693 vs 01879214)* | Different keys |
+| K6 | iCIMS `careers-peraton.icims.com/jobs/182597/.../job` vs `peraton.jibeapply.com/jobs/182597?icims=1` vs `?mobile=true` *(real)* | Same key |
+| K7 | iCIMS on company domain `jobs.keysight.com/jobs/58523?icims=1` vs `careers-keysight.icims.com/jobs/58523/job` *(real)* | Same key |
+| K8 | iCIMS same number, different companies | Different keys |
+| K9 | Greenhouse `?gh_jid=123` on company site vs `job-boards.greenhouse.io/x/jobs/123` | Same key |
+| K10 | Lever `/<uuid>` vs `/<uuid>/apply`; Ashby `/<uuid>` vs `/<uuid>/application` | Same key |
+| K11 | Amazon `/jobs/10622152` vs `/jobs/10622148` *(real)* | Different (no key, or different keys) |
+| K12 | Unknown system | No key; existing rules unchanged |
+| K13 | Ingest: second source sends a Workday variant of a stored job | Merged, no new job |
+| K14 | Merge: 3 copies on 2 days | One job, earliest day/time/id kept, all sources/URLs merged |
+| K15 | Merge: dropped copy was applied | Kept job is applied |
+| K16 | Merge run twice | Second run changes nothing |
+| K17 | Merge: `meta.json` job ids | Dropped ids remapped to kept id |
+| K18 | After merge on live data | Audit: all tracked, all pages complete, 0 problems; duplicate check finds 0 job-system-key groups |
+
 ## W. Website and mark command (v1.2, `test_mark.py`, `test_site_data.py`, site checks)
 
 | ID | Case | Expected |

@@ -184,6 +184,21 @@ Rows whose title matches `exclude_title_keywords` (word boundary, case-insensiti
 
 ---
 
+### 7a. Job-system ID matching (v1.1.1, planned)
+
+**Problem found in the 2026-12-14 health check:** the same posting reaches us through differently formatted links, so rule 3 ("different direct links = different jobs") keeps them apart. About 181 duplicate rows on day pages (~8% of 2,277) and ~1,180 in the backlog. Examples:
+- Workday: letter case and locale (`/en-US/`, `/en-us/`, none), site name case (`TrimbleCareers` / `trimblecareers`), `wdN.myworkdaysite.com/recruiting/<tenant>/...` vs `<tenant>.wdN.myworkdayjobs.com/...`, reposting suffix `_R8567` / `_R8567-1`.
+- iCIMS: `careers-<co>.icims.com/jobs/<id>/<slug>/job` vs `<co>.jibeapply.com/jobs/<id>?icims=1` vs the company's own domain `/jobs/<id>?icims=1`.
+
+**Fix:** derive a job-system key from each URL and index it like a canonical URL (lookup step 2), so variants match:
+- Workday: `workday:<tenant>:<req id>` (tenant from the host or `/recruiting/<tenant>/`; req id = the `_<ID>` at the end of the path, lowercased, trailing `-<n>` repost suffix dropped).
+- iCIMS (`*.icims.com`, `*.jibeapply.com`, or `?icims=` on any host): `icims:<normalized company>:<job number>` (company included because custom domains don't name the tenant).
+- Greenhouse (`gh_jid=` or `*greenhouse.io/.../jobs/<id>`): `greenhouse:<id>`.
+- Lever / Ashby: `lever:<uuid>` / `ashbyhq:<uuid>`.
+- No key for unknown systems (existing rules apply). Different IDs never match (Amazon's separate reqs stay separate).
+
+**One-time merge of existing duplicates:** group stored jobs by shared key; keep the copy first seen (its day, Added time and id stay), merge sources, URLs, native keys and canonical URLs into it, best apply link wins; drop the others. If any copy was marked applied, the kept job is applied. Remap ids in `meta.json`. Idempotent. Afterwards re-render and audit.
+
 ## 8. Output format
 
 ### 8.1 Daily page `jobs/2026-12-09.md`

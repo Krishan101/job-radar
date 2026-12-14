@@ -95,6 +95,23 @@ A milestone is done only when its gate passes.
 - [x] Owner check break caught by tests; 128 tests green
 - [x] First real click tested end to end on github.com (you): issue #2 -> ✅ + closed in ~20s. Note: an issue closed by hand before the bot runs counts as cancelled (#1).
 
+## Health check 2026-12-14
+- [x] Runs: 455 since Dec 10, all green; timer every 15 min, no gap > 25 min
+- [x] Daily audits: 9 run, 0 problems; fresh audit 15,307 listings all tracked, 7 pages complete
+- [x] "Late catches" (3) investigated: Simplify re-listed them minutes before the 6:09 AM audit with old posting dates; not misses
+- [x] Integrity: no URL or source id shared by two jobs; applied marks intact (4)
+- [x] Found: same posting via different URL formats (Workday case/locale/site, iCIMS domains) -> ~181 duplicate rows on day pages, ~1,180 in backlog
+
+## v1.1.1 Job-system ID matching + duplicate merge  ->  G8 (before v1.2)
+- [x] Plan, checklist, tests written (PLAN 7a, TESTS K1 to K18)
+- [ ] `ats_key()` for Workday, iCIMS, Greenhouse, Lever, Ashby - K1 to K12
+- [ ] Index ats keys alongside canonical URLs in ingest (lookup step 2) - K13
+- [ ] One-time merge script: keep first-seen copy, merge fields, carry applied marks, remap `meta.json`, idempotent - K14 to K17
+- [ ] Deliberate-break check on the key rules (e.g. drop the locale fix, merge different req ids)
+- [ ] Dry run on live data: report groups merged and per-day counts before/after (you review)
+- [ ] Apply merge, re-render, audit in Actions - K18
+- [ ] **G8**: 0 duplicate groups by job-system key; audit 0 problems; per-day counts reviewed (you)
+
 ## v1.2 Website with Applied buttons (GitHub Pages)  ->  G7
 - [x] Plan, checklist, tests written (PLAN 9c, TESTS W1 to W19)
 - [ ] `mark` command: validate ids, batch, applied/unapply, render affected days - W1 to W6
