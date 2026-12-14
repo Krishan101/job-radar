@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"30233051ccca4549343f02dd2c3f162823c540a004ab2fb2a574ab2032aa7ce2\"",
+   "etag": "\"d726b452f17d29ec507a0b6a63c2cc4f241dd5918242c19f2dbee3822b40261d\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -418,7 +418,6 @@
     "j_24b2094989bb",
     "j_24bbdcd8cccd",
     "j_24bc86ab6c3e",
-    "j_24fb838bf827",
     "j_24fbc81675e2",
     "j_250f3979c68e",
     "j_251a51b2ff29",
@@ -3054,10 +3053,10 @@
     "j_ffde0e0c8768",
     "j_fff2aa9d4412"
    ],
-   "rows": 3050
+   "rows": 3049
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"d9afec742deb10edc79fab05c357d564674e546cda0715ab3ee0197135c5a7a6\"",
+   "etag": "\"10882ecd5b22990943a8b3b9212a6c63ef7eeded932c8d461bc179bbdd927efd\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -7931,10 +7930,8 @@
     "j_f68bd8b196d7",
     "j_f69d5313c3cc",
     "j_f6b69612d578",
-    "j_f6c14c74b7a4",
     "j_f6cca61ce127",
     "j_f6d0e87ee1b2",
-    "j_f6d1037df6d3",
     "j_f6d94906f0c2",
     "j_f6ecbccfb7ce",
     "j_f718dfe28c07",
@@ -8096,7 +8093,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5036
+   "rows": 5034
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"e70d355d02b4b21d00087eb9c82d44e5788653dc7fc3fd0a460e31ecd46a345a\"",
@@ -12599,7 +12596,7 @@
    "rows": 908
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"8c288181e92d09ff822788c534729f2d61b1cb97c97b284df1446b50183160ff\"",
+   "etag": "\"a95cfa8cce7971d19f8c5ef1e71d2b1f19ed76634e3e8f40767d207043393879\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -13043,6 +13040,7 @@
     "j_2a3fdc493a06",
     "j_2a7d2151cdb9",
     "j_2aa349f6f347",
+    "j_2aafa4797adb",
     "j_2ab1d7362a36",
     "j_2aceccd3680c",
     "j_2acecf09a7e2",
@@ -15122,7 +15120,6 @@
     "j_efdba7d3eacd",
     "j_efdf431a6d86",
     "j_eff297158824",
-    "j_f0217faf9c98",
     "j_f03119390fe2",
     "j_f03ecce79b47",
     "j_f05dd99029c4",
