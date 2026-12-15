@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"c2b7deb08635b6cffbb0370469cdb1211d10615739b2084a97343418c845c629\"",
+   "etag": "\"9896b2b9064cf2091ca016a682d1ac6a01d3e3cad8687651531906c87db2f0c2\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -1987,7 +1987,6 @@
     "j_a34a951d63f0",
     "j_a35213453344",
     "j_a3804df07f6d",
-    "j_a38cd906e2f3",
     "j_a39e126d50f0",
     "j_a3a52243f50e",
     "j_a3a5ee3bb6d9",
@@ -2144,7 +2143,6 @@
     "j_afa17f23b464",
     "j_afb1fd8f8b20",
     "j_afd08debfd84",
-    "j_afd70aa22fe1",
     "j_afe449bf1acc",
     "j_aff11969218d",
     "j_aff9c7675074",
@@ -2989,7 +2987,6 @@
     "j_f70effa92e6e",
     "j_f7c3b4b713ed",
     "j_f7cabddf3bdf",
-    "j_f7cd3bd439b4",
     "j_f7fa54ff7c55",
     "j_f81344ba3113",
     "j_f835bf644e4d",
@@ -3057,7 +3054,6 @@
     "j_fd6b81a5129e",
     "j_fd70999306f7",
     "j_fd749cf93994",
-    "j_fda0034db0fc",
     "j_fda9fe8f0982",
     "j_fdb1ec14dbe3",
     "j_fdd411f57d14",
@@ -3092,10 +3088,10 @@
     "j_ffbade484406",
     "j_fff2aa9d4412"
    ],
-   "rows": 3088
+   "rows": 3084
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"4056ba923174204b79ff00eca3c0e61dc2151470c87460aa0fc403e883fc6592\"",
+   "etag": "\"ba0200c72e5db7b554f40254ec463fc47645ae0c025d20809059fe7ec743e1bd\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -4035,7 +4031,6 @@
     "j_2dc21ea49f90",
     "j_2dc21f90f58b",
     "j_2dc37df53296",
-    "j_2dcabfed1481",
     "j_2ddef1198818",
     "j_2df52749083d",
     "j_2df68ee6d00e",
@@ -8216,7 +8211,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5118
+   "rows": 5117
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"347b8756b02446717da6fee3b2534cc6d6c575bbdb87e19022f0587ed3edcd75\"",
@@ -8322,7 +8317,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"2e2a5676ebbde9610afb084bba87c182438d00b1edaa7ad85101455cd70d3df7\"",
+   "etag": "\"5e73ad114d591f4c2b1ddb45d9d3721057385ba727d669ecad92b8a732f41b9d\"",
    "job_ids": [
     "j_0047bd23733e",
     "j_009016648052",
@@ -8342,6 +8337,7 @@
     "j_09500e04aa2c",
     "j_099d87b02d37",
     "j_0a776957d53f",
+    "j_0aef9b7b0851",
     "j_0ba1047e37b9",
     "j_0bf884981923",
     "j_0c91a6641ad7",
@@ -8380,6 +8376,7 @@
     "j_203d59ba0230",
     "j_207042dadad5",
     "j_20c4cb2b6ab9",
+    "j_20f9b913259c",
     "j_2266e8fa0ca3",
     "j_2273df8cdac2",
     "j_22ae5c94ba80",
@@ -8415,7 +8412,6 @@
     "j_309ad9f2d12b",
     "j_30b63d2e0acd",
     "j_30f2968a2af0",
-    "j_313d73c66814",
     "j_318323d436aa",
     "j_32df5dfcc1e4",
     "j_33d2438a1dcb",
@@ -8440,6 +8436,7 @@
     "j_3f154f5fe10f",
     "j_3fec3a621b5a",
     "j_40432054b141",
+    "j_409202e96492",
     "j_411ecfcc074a",
     "j_419344aaf764",
     "j_41d922b871d9",
@@ -8617,6 +8614,7 @@
     "j_9a6876ce9c09",
     "j_9ad757ac6b4e",
     "j_9d656b2ecf2c",
+    "j_9d7242220963",
     "j_9e4203a8e9e0",
     "j_9fcba0528d0f",
     "j_a04f436e0d0f",
@@ -8726,6 +8724,7 @@
     "j_e269797f416c",
     "j_e2e85bb6687e",
     "j_e3831c8eadd8",
+    "j_e406a858ba94",
     "j_e486377fd705",
     "j_e48aa7720ed5",
     "j_e5912cf009f5",
@@ -8781,6 +8780,7 @@
     "j_f8bfa79f0d95",
     "j_f8dccf748046",
     "j_f9b16a011a56",
+    "j_fbb84018f876",
     "j_fbdd04a55de1",
     "j_fc20754cfb90",
     "j_fc2cb2539913",
@@ -8791,7 +8791,7 @@
     "j_feb9bcc32e6d",
     "j_fefbf1454c8b"
    ],
-   "rows": 515
+   "rows": 521
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"cab321bf0703979fe7649c4e87a08a3acee531f99498f1778d70a68a1bb1d0c5\"",
