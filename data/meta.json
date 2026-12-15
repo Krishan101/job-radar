@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"b746435fbe4da300340f930f0f3eaf8bd790372df1d650e5313be01e10489302\"",
+   "etag": "\"730bef7d8948e46ca32867525e52186a865417bba55a09853bb46ebc1aac1099\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -1265,6 +1265,7 @@
     "j_69b16a30e09e",
     "j_69c88dd17dc5",
     "j_69d3b130aff0",
+    "j_69d9b3e38f8c",
     "j_69f6976cfd6a",
     "j_6a1f5fd4d332",
     "j_6a21e3518100",
@@ -1313,7 +1314,6 @@
     "j_6dbe3e272d4b",
     "j_6dcefa696817",
     "j_6dda0d482a41",
-    "j_6e00b7916bc9",
     "j_6e0a2cb71469",
     "j_6e1ee9df6889",
     "j_6e2dae153a8a",
@@ -1900,7 +1900,6 @@
     "j_9ccaa3f3d877",
     "j_9d0abcfa05a8",
     "j_9d1d10f39d79",
-    "j_9d21f0878b8b",
     "j_9d23dbc1b8dc",
     "j_9d2b58bbf5df",
     "j_9d3c70c43985",
@@ -3084,10 +3083,10 @@
     "j_ffbade484406",
     "j_fff2aa9d4412"
    ],
-   "rows": 3080
+   "rows": 3079
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"78f666fc3c05c1971a1c7d7c42f36f4e7a7281b49eed044c7b8cf84328770171\"",
+   "etag": "\"74dddcb01a3c170404bbba3ecb6e4deac86c3f91a4130fa3add5d9222ad0aeb2\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -7343,7 +7342,6 @@
     "j_d328fb88c95b",
     "j_d3451f9f975c",
     "j_d34e3f6e53a5",
-    "j_d35366c0f53c",
     "j_d3633205eeff",
     "j_d3826d572743",
     "j_d382c9da090e",
@@ -7579,7 +7577,6 @@
     "j_dfc0f393430a",
     "j_dfc9bc73de96",
     "j_dfe7902b42ca",
-    "j_dfec47581b47",
     "j_dffa177021ee",
     "j_dffce0a8a292",
     "j_dfff139b1342",
@@ -8219,7 +8216,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5129
+   "rows": 5127
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"1d4d49650cc909f4b23dfc90b0a6d1329e44fc500a3e5be807527598f1fa620e\"",
@@ -8325,7 +8322,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"f3441019d626ae78769979a370593d92f43b00e9ebeff643f1a42f26fe60fae8\"",
+   "etag": "\"d2706937649c1006e0fd883a256fe0e1065fceb6cc9eaf4c09b5f36f771f55d0\"",
    "job_ids": [
     "j_0047bd23733e",
     "j_009016648052",
@@ -8373,7 +8370,6 @@
     "j_1a7ac4e89118",
     "j_1b6ef7672123",
     "j_1b73215ba941",
-    "j_1b9e5d1599ef",
     "j_1bd94dbdf764",
     "j_1c35ee285ba7",
     "j_1d15d4740b10",
@@ -8436,12 +8432,14 @@
     "j_340d42cea18f",
     "j_3451da50e453",
     "j_34b6beaa30cd",
+    "j_358f243e594c",
     "j_36d49115f9b4",
     "j_373036bc4a15",
     "j_37397468bbdb",
     "j_37b088a2b34d",
     "j_37b77d61caa0",
     "j_38e071efb58d",
+    "j_3937a819a2e5",
     "j_39f3636c475d",
     "j_3a1eacf446ac",
     "j_3b23182d0647",
@@ -8477,7 +8475,6 @@
     "j_4a2ff7506f8a",
     "j_4ad87d86c114",
     "j_4af504de83d3",
-    "j_4b03174a7c20",
     "j_4b166be90dc9",
     "j_4c65314591e9",
     "j_4d91fccd35ff",
@@ -8485,6 +8482,7 @@
     "j_4db344814f30",
     "j_4dc9a9c42c31",
     "j_4f81e586125c",
+    "j_50a6ad8ce11e",
     "j_513966537d19",
     "j_51649666f097",
     "j_51fb199b6f10",
@@ -8497,6 +8495,7 @@
     "j_56cbf814d1c4",
     "j_57b77495d5b3",
     "j_57f730388ce6",
+    "j_580461f4da5b",
     "j_590919e90a83",
     "j_59948d582e42",
     "j_5994ee3c17b2",
@@ -8610,6 +8609,7 @@
     "j_8babffb1637d",
     "j_8d0cab791b11",
     "j_8d8ed6798770",
+    "j_8eaed72997d5",
     "j_8ed02b219330",
     "j_8f1c49718d33",
     "j_8fee4ffd2a89",
@@ -8630,7 +8630,6 @@
     "j_952be566e4ad",
     "j_953bed43aab4",
     "j_9604d495fda7",
-    "j_96a3c96e44ef",
     "j_976b3cce57f1",
     "j_97cc1967539f",
     "j_97ee0c40b631",
@@ -8642,7 +8641,6 @@
     "j_99f630226e28",
     "j_9a6876ce9c09",
     "j_9ad757ac6b4e",
-    "j_9b7170d2e385",
     "j_9c9fb0832ae0",
     "j_9d4213ef9250",
     "j_9d656b2ecf2c",
@@ -8838,7 +8836,7 @@
     "j_feb9bcc32e6d",
     "j_fefbf1454c8b"
    ],
-   "rows": 564
+   "rows": 565
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"09722f0f61ce7ac3e40e03c4b101e8bbc4a93f7772236b4e1767944d484418e4\"",
