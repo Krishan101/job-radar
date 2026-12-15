@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"a29ed6c933d70dd75b84bd2bbc0362ed19919f18242f32d97585c2ac6c8fbec4\"",
+   "etag": "\"8f09b5e2b5c55abd5455e0908f624b9b3ded0518aacbe1fc7902901d28d2c188\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -1851,7 +1851,6 @@
     "j_98cd5c6f06c3",
     "j_98f4c8b97125",
     "j_990454fe50d1",
-    "j_99461ced5f1d",
     "j_994fb855b9fc",
     "j_995ab857cbeb",
     "j_996c7c228c59",
@@ -3092,10 +3091,10 @@
     "j_ffbade484406",
     "j_fff2aa9d4412"
    ],
-   "rows": 3088
+   "rows": 3087
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"be05811d1e12f6001a391e532d16d95aa9d8a2267139165b8e2384542e985bf2\"",
+   "etag": "\"ff61d7b5f57843796a0056c85b15bbfe3d58add17e8483a245312f6cbf16f6b6\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -4166,7 +4165,6 @@
     "j_3496b69c794a",
     "j_349952714df6",
     "j_349976fbc5a6",
-    "j_34aca35228dc",
     "j_34b455377b77",
     "j_34beb63d2814",
     "j_34d013b79ca0",
@@ -5983,7 +5981,6 @@
     "j_8ea15e7c0f8a",
     "j_8eaf4111eb1f",
     "j_8edbc1ebdbfa",
-    "j_8edc23632550",
     "j_8ee5093d2a21",
     "j_8ef710d2def4",
     "j_8ef94b4a7191",
@@ -6403,7 +6400,6 @@
     "j_a328b49d6b44",
     "j_a32d382fc550",
     "j_a33471ce9107",
-    "j_a341d5252e5d",
     "j_a357e88033c7",
     "j_a3675897636e",
     "j_a3711520bb2b",
@@ -7798,7 +7794,6 @@
     "j_e96dfd383d99",
     "j_e97c41815951",
     "j_e988c77a779c",
-    "j_e98fbe8ea489",
     "j_e99efb1fe350",
     "j_e9a1da7fe266",
     "j_e9ae6df1cc03",
@@ -8238,7 +8233,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5140
+   "rows": 5136
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"13e02f6e59a9af2201d2669aec6293c19fcc58c62b8a4ff3491ec575fe7f5916\"",
@@ -8344,7 +8339,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"84d4153412f4b514e000b8e899928bc8d9eb457de4e0d070081f20b0257d8fc2\"",
+   "etag": "\"8f980f67ee86d04521f92800a4153204c8e6dd9cea0154ffadf8a308bdff15e2\"",
    "job_ids": [
     "j_0047bd23733e",
     "j_009016648052",
@@ -8421,7 +8416,6 @@
     "j_25e7376b62b8",
     "j_25f757f5a7fe",
     "j_2606d762e041",
-    "j_268596ca9dfb",
     "j_26c19bc5a2c0",
     "j_2862c12a4979",
     "j_28c5fd107a8f",
@@ -8430,7 +8424,6 @@
     "j_294982a3f30a",
     "j_29693669f889",
     "j_297ba88ac38f",
-    "j_29d9951d81ba",
     "j_29dc379a2159",
     "j_2a033da03459",
     "j_2aed961fac25",
@@ -8524,6 +8517,7 @@
     "j_5994ee3c17b2",
     "j_5ae7f439a4e8",
     "j_5b17ec2bcc59",
+    "j_5b24a6aa93be",
     "j_5b82b40da232",
     "j_5badb70c6d72",
     "j_5c62e04e82cb",
@@ -8560,6 +8554,7 @@
     "j_68fdcc246d6b",
     "j_69678172a70d",
     "j_6a133d7f51d1",
+    "j_6a1bf07a3717",
     "j_6ab5750b0a67",
     "j_6afb05c854a3",
     "j_6c2018cc0ba0",
@@ -8568,6 +8563,7 @@
     "j_6d336350603d",
     "j_6d6e69a538a0",
     "j_6d9ef4ee82a6",
+    "j_6ec1716c888b",
     "j_6ede0435842a",
     "j_7031043e9f9b",
     "j_70989b324307",
@@ -8619,7 +8615,6 @@
     "j_86dfae7ec454",
     "j_87ba51416b81",
     "j_887f7fdbaa2b",
-    "j_8974557ebd3f",
     "j_898d499c8e09",
     "j_89a304513015",
     "j_89a3d0abbfc1",
@@ -8640,7 +8635,6 @@
     "j_917087898d71",
     "j_91bfd810fd1d",
     "j_92d399e5856a",
-    "j_934bc89d49d3",
     "j_9350fbd364ad",
     "j_93e1f9a1864f",
     "j_93ee2579100a",
@@ -8764,7 +8758,6 @@
     "j_dbb14ab37c33",
     "j_dbbad72d42cf",
     "j_dbf7a65fb3e7",
-    "j_dd2db718ce01",
     "j_ddc2632b8ab8",
     "j_de169a8be92a",
     "j_dee19231cb47",
@@ -8789,7 +8782,6 @@
     "j_e7059dcafcaf",
     "j_e70a6de43fe3",
     "j_e7431a1a9764",
-    "j_e74d93df0534",
     "j_e7aaf74ebc48",
     "j_e7c6842280c1",
     "j_e831d3435e9f",
@@ -8850,7 +8842,7 @@
     "j_feb9bcc32e6d",
     "j_fefbf1454c8b"
    ],
-   "rows": 557
+   "rows": 554
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"09722f0f61ce7ac3e40e03c4b101e8bbc4a93f7772236b4e1767944d484418e4\"",
