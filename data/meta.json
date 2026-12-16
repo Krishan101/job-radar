@@ -3108,7 +3108,7 @@
    "rows": 3101
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"358f7a98cd40a05d18527ed52eeb31c4332e857979481bbb9c1b285d05de7674\"",
+   "etag": "\"ae5e27b745dfc2777ee158c776259c2380f4705db9ad16342697497d78fd9dec\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3126,6 +3126,7 @@
     "j_00b56123af57",
     "j_00be88fd4d51",
     "j_00c2bb29d3b9",
+    "j_00cacd29c4cc",
     "j_00cdf69744c8",
     "j_00e003e63891",
     "j_00fe3fb8106f",
@@ -6039,7 +6040,6 @@
     "j_92d63d13c0df",
     "j_92daeca8b788",
     "j_92dbc5e8df8d",
-    "j_92e858cd59b2",
     "j_9305d0356cd6",
     "j_9308709eb709",
     "j_931fca45e9e6",
@@ -12573,7 +12573,7 @@
    "rows": 921
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"59df54fd4d021d9c074081a948e9390fbba3683249958d35734e070a0b9bd943\"",
+   "etag": "\"37766b5ab95af151c5b82bea27201471af576f8586232ef509620fb963e5698e\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -14863,6 +14863,7 @@
     "j_d12339b9e93d",
     "j_d12de49f36d2",
     "j_d132069baa60",
+    "j_d1540b0e652f",
     "j_d174293ee14c",
     "j_d174a201c20e",
     "j_d18967874b9f",
@@ -15380,7 +15381,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 2829
+   "rows": 2830
   }
  },
  "version": 1
