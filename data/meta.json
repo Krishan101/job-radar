@@ -8291,7 +8291,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"8b717b8d85cbd0be8a0788952e7a427029991487c5cf6c409bf84e2befee480f\"",
+   "etag": "\"4cc23f48202823c8730daacdac1f20ea01c58da4e9a57420f30a01f4f587c0d9\"",
    "job_ids": [
     "j_0047bd23733e",
     "j_02b8972073fb",
@@ -8309,7 +8309,6 @@
     "j_099d87b02d37",
     "j_0a776957d53f",
     "j_0aef9b7b0851",
-    "j_0ba1047e37b9",
     "j_0bf884981923",
     "j_0c91a6641ad7",
     "j_0d8ab12202cd",
@@ -8438,7 +8437,6 @@
     "j_4c65314591e9",
     "j_4db0d3a73c70",
     "j_4db7f89b7d49",
-    "j_4dc9a9c42c31",
     "j_4f81e586125c",
     "j_50a6ad8ce11e",
     "j_513966537d19",
@@ -8546,7 +8544,6 @@
     "j_7f2725645ada",
     "j_80b6ea27850d",
     "j_83028689f1cf",
-    "j_853d10acbc81",
     "j_8661013778e9",
     "j_86dfae7ec454",
     "j_878580f7787e",
@@ -8581,7 +8578,6 @@
     "j_983f437da1b6",
     "j_9875b8ea5f36",
     "j_99265070c6db",
-    "j_999dc18b5631",
     "j_99f630226e28",
     "j_9a6876ce9c09",
     "j_9ad757ac6b4e",
@@ -8621,12 +8617,10 @@
     "j_b0f38e385d7b",
     "j_b170006cf952",
     "j_b178473d9232",
-    "j_b3631d8a7d67",
     "j_b4a29bb63ed9",
     "j_b4f7d82e31a1",
     "j_b5495f870c19",
     "j_b572ee61bf41",
-    "j_b6239291be1c",
     "j_b812b5d89df6",
     "j_b86625d10e33",
     "j_b8bb77c3d6af",
@@ -8661,13 +8655,13 @@
     "j_c96ffdee017a",
     "j_c9ef629e7ad5",
     "j_ca0dc0f5bb5f",
+    "j_ca3bdace6f5b",
     "j_cb8f5ffccdb4",
     "j_cc34db3e670f",
     "j_cc7b46bfcf86",
     "j_cca7f3fab689",
     "j_ccb1c690ab51",
     "j_cccdf054f74e",
-    "j_ccfdc795418f",
     "j_ced59d9e0b70",
     "j_cf4c4232280c",
     "j_cf523e29b94c",
@@ -8749,7 +8743,6 @@
     "j_f3490308d78e",
     "j_f40a1e0c34f7",
     "j_f41379199a25",
-    "j_f44457ccdde8",
     "j_f4864ea79a48",
     "j_f4babf77ae3d",
     "j_f5180e305c3b",
@@ -8772,7 +8765,7 @@
     "j_feb9bcc32e6d",
     "j_fefbf1454c8b"
    ],
-   "rows": 516
+   "rows": 508
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"222ca4b785f2899cb08d497f52114a3c39528226b21a0d1d52418d8bc93feb01\"",
@@ -11698,7 +11691,7 @@
    "rows": 742
   },
   "vanshb03/New-Grad-2027/.github/scripts/listings.json": {
-   "etag": "\"a61b736f3c9049643a4a27425e969df2f7c2de78fc1bdfc9d7b7f42fbf026e69\"",
+   "etag": "\"88162ce7c0a913818b34658fa149c99fa8a97e082b4466c6151d7af96df885b1\"",
    "job_ids": [
     "j_0022d2e2c0aa",
     "j_009734afbadf",
@@ -12077,7 +12070,6 @@
     "j_6e8257df7e6f",
     "j_6ef622a61a77",
     "j_6f131c9e1e1b",
-    "j_6ff3406faf99",
     "j_70bfaa7798ba",
     "j_70fd94bcb095",
     "j_711fa9338d29",
@@ -12598,10 +12590,10 @@
     "j_ff2dd91534b0",
     "j_ffa24a668abe"
    ],
-   "rows": 922
+   "rows": 921
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"56eba5a49f05628f21012661303f140b3244f832616311454e6d9eac6c44e5c2\"",
+   "etag": "\"9adb67fbc1974f74f1d4dca23d9ce9a96ea23f62f6d31972a679b7161a480913\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -13743,7 +13735,6 @@
     "j_6845923bf24f",
     "j_684b2dbc182b",
     "j_686df1c22489",
-    "j_688257ec6e2c",
     "j_68bda1317b66",
     "j_68d7fff8d66d",
     "j_68ee2ea8a263",
@@ -13844,7 +13835,6 @@
     "j_71039c888963",
     "j_71076df6c73b",
     "j_710cd4bf0faf",
-    "j_7155ff34311e",
     "j_71694863e48d",
     "j_717f306194d9",
     "j_718081485b57",
@@ -13921,7 +13911,6 @@
     "j_7925aee9ee05",
     "j_794ce0af470b",
     "j_7958df87a4d3",
-    "j_799d0ad152db",
     "j_79eaa0df17f9",
     "j_79f6e79db654",
     "j_7a16ccca5a92",
@@ -14031,7 +14020,6 @@
     "j_83b7857be15f",
     "j_83bb7932343a",
     "j_83d545891d80",
-    "j_83e310216d79",
     "j_8454805336d8",
     "j_845f7bfd564c",
     "j_8477ecf9b1ff",
@@ -15030,7 +15018,6 @@
     "j_def898504702",
     "j_df43c6a102a5",
     "j_df4e6a4ba1fb",
-    "j_df5a37788d37",
     "j_df63100ff1ce",
     "j_df681de66d81",
     "j_df959efa8e52",
@@ -15411,7 +15398,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 2832
+   "rows": 2827
   }
  },
  "version": 1
