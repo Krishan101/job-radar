@@ -107,6 +107,7 @@ class Ingestor:
             if target:
                 urls.append(target)
         canon = [nz.canonical_url(u) for u in urls]
+        canon += [k for k in (nz.ats_key(u, company) for u in urls) if k]   # 7a: indexed like a canonical URL
         if job is None:
             job = next((self.st.jobs[self.st.by_url[c]] for c in canon if c in self.st.by_url), None)
         fkey = nz.fuzzy_key(company, title)
