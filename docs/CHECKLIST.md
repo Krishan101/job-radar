@@ -114,14 +114,14 @@ A milestone is done only when its gate passes.
 
 ## v1.2 Website with Applied buttons (GitHub Pages)  ->  G7
 - [x] Plan, checklist, tests written (PLAN 9c, TESTS W1 to W19)
-- [ ] `mark` command: validate ids, batch, applied/unapply, render affected days - W1 to W6
-- [ ] Site data export (`site-data/index.json`, `site-data/days/*.json`), deterministic - W7, W8
-- [ ] Workflow: `mark` mode + `job_ids` / `action` inputs via env; mark runs outside the concurrency group with fresh-start retry loop - W11, W12
-- [ ] Regular runs: rebase `-X theirs` + re-render before push - W9
-- [ ] Race harness: mark vs regular run, 5 racing marks - W9, W10
-- [ ] `site/index.html`: list, search, filters, sort, token setup, Applied buttons with pending state + 3 s batching - W13 to W19
-- [ ] Site checks in a headless browser with mocked GitHub (no network) - W13 to W19
-- [ ] `pages.yml` deploy workflow; you enable Pages (Settings > Pages > Source: GitHub Actions)
+- [x] `mark` command: validate ids, batch, applied/unapply, render affected days - W1 to W6
+- [x] Site data export (`site-data/index.json`, `site-data/days/*.json`), deterministic - W7, W8
+- [x] Workflow: `mark` mode + `job_ids` / `action` inputs via env; mark runs outside the concurrency group with fresh-start retry loop - W11, W12
+- [x] Regular runs: rebase `-X theirs` + re-render before push - W9
+- [x] Race harness: mark vs regular run, 5 racing marks - W9, W10
+- [x] `site/index.html`: list, search, filters, sort, token setup, Applied buttons with pending state + 3 s batching - W13 to W19
+- [x] Site checks in a headless browser with mocked GitHub (no network) - W13 to W19
+- [x] `pages.yml` deploy workflow; you enable Pages (Settings > Pages > Source: GitHub Actions)
 - [ ] You create a fine-grained token for the site (job-radar only, Actions read/write) and paste it into the site on each device
 - [ ] **G7**: L10 to L13 (you check on laptop and phone)
 - [ ] Decide: keep or remove the ☐ column on Markdown pages once the site works (you)

@@ -157,6 +157,25 @@ def index_md(days, applied=None, site_repo=None):
     return "\n".join(lines)
 
 
+SITE_FIELDS = ("id", "company", "title", "locations", "type", "apply_url")
+
+
+def site_json(obj):
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+
+
+def site_day(jobs):
+    """Compact rows for the website (PLAN 9c). added: ISO time, or just the date when only the date is known."""
+    return [{**{k: j[k] for k in SITE_FIELDS},
+             "added": j["first_seen"] if j.get("added_precision", "time") == "time" else j["first_seen"][:10]}
+            for j in sorted(jobs, key=sort_key)]
+
+
+def site_index(by_day):
+    return {"days": [{"day": d, "new": len(js), **{t: sum(j["type"] == t for j in js) for t, _ in SECTIONS}}
+                     for d, js in sorted(by_day.items(), reverse=True) if d != "backlog"]}
+
+
 def write_if_changed(path, text):
     path = Path(path)
     if path.exists() and path.read_text(encoding="utf-8") == text:
@@ -181,6 +200,8 @@ def render(state, root, days=None, site_repo=None):
         prev = None if day == "backlog" else next((d for d in reversed(dated) if d < day), None)
         pages = day_pages(day, by_day[day], prev, applied, site_repo)
         page_check(day, by_day[day], pages)
+        if write_if_changed(root / "site-data" / "days" / f"{day}.json", site_json(site_day(by_day[day]))):
+            written.append(root / "site-data" / "days" / f"{day}.json")
         stale = sorted(root.glob(f"jobs/{day}-part*.md"))
         for name, text in pages:
             if write_if_changed(root / "jobs" / name, text):
@@ -190,6 +211,8 @@ def render(state, root, days=None, site_repo=None):
             if p.name not in names:
                 p.unlink()
                 written.append(p)
+    if write_if_changed(root / "site-data" / "index.json", site_json(site_index(by_day))):
+        written.append(root / "site-data" / "index.json")
     if write_if_changed(root / "README.md", index_md(by_day, applied, site_repo)):
         written.append(root / "README.md")
     return written

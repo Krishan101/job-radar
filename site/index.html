@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Radar</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --muted: #888; --accent: #2f6feb; }
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 0 auto; max-width: 1200px; padding: 12px; }
+  h1 { font-size: 20px; margin: 4px 0 8px; }
+  #controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  #controls input, #controls select, button { font: inherit; padding: 5px 8px; }
+  #q { flex: 1 1 220px; }
+  #status { color: var(--muted); margin: 4px 0 8px; min-height: 1.4em; }
+  #error { color: #d33; font-weight: 600; }
+  details#token { margin-bottom: 8px; }
+  details#token div { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  details#token input { flex: 1 1 260px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: Canvas; }
+  td.added, td.day { white-space: nowrap; color: var(--muted); }
+  td.mark { text-align: center; }
+  td.mark button { min-width: 40px; cursor: pointer; }
+  td.mark button:disabled { cursor: not-allowed; opacity: .5; }
+  a { color: var(--accent); }
+  .tag { font-size: 11px; color: var(--muted); }
+  @media (max-width: 700px) {   /* phone: one card per job, Applied button always visible */
+    thead { display: none; }
+    tr { display: grid; grid-template-columns: auto 1fr auto;
+         grid-template-areas: "co co mark" "role role mark" "loc loc apply" "day added apply";
+         border-bottom: 1px solid var(--line); padding: 6px 0; column-gap: 8px; }
+    td { border: none; padding: 1px 4px; }
+    td.company { grid-area: co; font-weight: 600; } td.role { grid-area: role; } td.loc { grid-area: loc; }
+    td.day { grid-area: day; } td.added { grid-area: added; } td.apply { grid-area: apply; align-self: end; }
+    td.mark { grid-area: mark; }
+  }
+</style>
+</head>
+<body>
+<h1>Job Radar</h1>
+<details id="token">
+  <summary id="token-summary">Token</summary>
+  <div>
+    <input id="token-input" type="password" autocomplete="off" placeholder="Fine-grained token (job-radar, Actions read/write)">
+    <button id="token-save">Save</button>
+    <button id="token-clear">Remove</button>
+  </div>
+  <p class="tag">Stored only in this browser. Needed to mark jobs as applied.</p>
+</details>
+<div id="controls">
+  <input id="q" type="search" placeholder="Search company or role">
+  <select id="type"><option value="">All types</option><option value="internship">Internships</option><option value="full_time">Full-time</option></select>
+  <select id="applied"><option value="">Applied or not</option><option value="yes">Applied</option><option value="no">Not applied</option></select>
+  <select id="day"><option value="">All days</option></select>
+  <select id="sort"><option value="new">Newest first</option><option value="company">Company A-Z</option></select>
+</div>
+<div id="status">Loading…</div>
+<div id="error"></div>
+<div class="wrap"><table>
+  <thead><tr><th>Day</th><th>Company</th><th>Role</th><th>Location</th><th>Added</th><th>Apply</th><th>Applied</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+<script>
+"use strict";
+const REPO = "Krishan101/job-radar";
+const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
+const DISPATCH = `https://api.github.com/repos/${REPO}/actions/workflows/job-radar.yml/dispatches`;
+const BATCH_MS = 3000, POLL_MS = 30000;
+const $ = (id) => document.getElementById(id);
+
+let jobs = [], applied = {}, batch = { applied: new Set(), unapply: new Set() }, batchTimer = null, pollTimer = null;
+const store = {
+  get token() { return localStorage.getItem("jr_token") || ""; },
+  set token(v) { v ? localStorage.setItem("jr_token", v) : localStorage.removeItem("jr_token"); },
+  get pending() { try { return JSON.parse(localStorage.getItem("jr_pending") || "{}"); } catch { return {}; } },
+  set pending(v) { localStorage.setItem("jr_pending", JSON.stringify(v)); },
+};
+
+async function getJSON(path) {
+  const r = await fetch(RAW + path + "?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return r.json();
+}
+
+function isApplied(id) {
+  const p = store.pending[id];
+  return p ? p === "applied" : id in applied;
+}
+
+function fmtAdded(a) {
+  if (!a || a.length <= 10) return "-";
+  return new Date(a).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+}
+
+function fmtLoc(locs) {
+  if (!locs || !locs.length) return "";
+  const first = locs[0].replace(/, (United States|USA)$/, "");
+  return locs.length > 1 ? `${first} +${locs.length - 1}` : first;
+}
+
+function cell(tr, text, cls) {
+  const td = document.createElement("td");
+  td.textContent = text;           // job text is always plain text, never HTML
+  if (cls) td.className = cls;
+  tr.appendChild(td);
+  return td;
+}
+
+function markButton(j) {
+  const b = document.createElement("button");
+  const pending = store.pending[j.id];
+  b.dataset.id = j.id;
+  b.textContent = pending ? "⏳" : (j.id in applied ? "✅" : "☐");
+  b.title = !store.token ? "Add your token (top of the page) to mark jobs"
+          : pending ? "Saving…" : (j.id in applied ? "Applied. Click to undo" : "Mark as applied");
+  b.disabled = !store.token;
+  b.addEventListener("click", () => toggle(j.id));
+  return b;
+}
+
+function render() {
+  const q = $("q").value.trim().toLowerCase(), type = $("type").value, ap = $("applied").value, day = $("day").value;
+  let list = jobs.filter((j) =>
+    (!q || j.company.toLowerCase().includes(q) || j.title.toLowerCase().includes(q)) &&
+    (!type || j.type === type) && (!day || j.day === day) &&
+    (!ap || (ap === "yes") === isApplied(j.id)));
+  if ($("sort").value === "company") {
+    list.sort((a, b) => a.company.localeCompare(b.company) || b.added.localeCompare(a.added));
+  } else {
+    list.sort((a, b) => b.day.localeCompare(a.day) || b.added.localeCompare(a.added) || a.company.localeCompare(b.company));
+  }
+  const frag = document.createDocumentFragment();
+  for (const j of list) {
+    const tr = document.createElement("tr");
+    tr.dataset.id = j.id;
+    cell(tr, j.day.slice(5), "day");
+    cell(tr, j.company, "company");
+    const role = cell(tr, j.title, "role");
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = j.type === "internship" ? " · Intern" : " · Full-time";
+    role.appendChild(tag);
+    cell(tr, fmtLoc(j.locations), "loc");
+    cell(tr, fmtAdded(j.added), "added");
+    const a = document.createElement("a");
+    a.textContent = "Apply";
+    if (/^https?:\/\//i.test(j.apply_url)) a.href = j.apply_url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    cell(tr, "", "apply").appendChild(a);
+    cell(tr, "", "mark").appendChild(markButton(j));
+    frag.appendChild(tr);
+  }
+  $("rows").replaceChildren(frag);
+  const nApplied = jobs.filter((j) => isApplied(j.id)).length;
+  $("status").textContent = `${list.length} of ${jobs.length} jobs · applied ${nApplied}` +
+    (Object.keys(store.pending).length ? ` · saving ${Object.keys(store.pending).length}…` : "");
+  $("token-summary").textContent = store.token ? "Token saved" : "Add token to mark jobs as applied";
+}
+
+function toggle(id) {
+  if (!store.token) return;
+  const action = isApplied(id) ? "unapply" : "applied";
+  const p = store.pending;
+  p[id] = action;
+  store.pending = p;
+  batch[action === "applied" ? "unapply" : "applied"].delete(id);
+  batch[action].add(id);
+  clearTimeout(batchTimer);
+  batchTimer = setTimeout(flush, BATCH_MS);
+  render();
+}
+
+async function flush() {
+  for (const action of ["applied", "unapply"]) {
+    const ids = [...batch[action]];
+    batch[action].clear();
+    if (!ids.length) continue;
+    try {
+      const r = await fetch(DISPATCH, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${store.token}`, Accept: "application/vnd.github+json",
+                   "Content-Type": "application/json" },
+        body: JSON.stringify({ ref: "main", inputs: { mode: "mark", job_ids: ids.join(","), action } }),
+      });
+      if (r.status !== 204) throw new Error(r.status === 401 ? "token rejected (401)" :
+        r.status === 404 ? "token can't reach job-radar Actions (404)" : `GitHub answered ${r.status}`);
+      $("error").textContent = "";
+    } catch (e) {
+      const p = store.pending;
+      ids.forEach((id) => delete p[id]);
+      store.pending = p;
+      $("error").textContent = `Could not save: ${e.message || e}. Nothing was changed.`;
+    }
+  }
+  render();
+  schedulePoll();
+}
+
+function schedulePoll() {
+  clearTimeout(pollTimer);
+  if (Object.keys(store.pending).length) pollTimer = setTimeout(refreshApplied, POLL_MS);
+}
+
+async function refreshApplied() {
+  try {
+    applied = await getJSON("data/applied.json");
+  } catch (e) { /* keep the last known state; try again later */ }
+  const p = store.pending;
+  for (const [id, action] of Object.entries(p)) {
+    if ((action === "applied") === (id in applied)) delete p[id];   // confirmed by the repo
+  }
+  store.pending = p;
+  render();
+  schedulePoll();
+}
+
+async function load() {
+  try {
+    const index = await getJSON("site-data/index.json");
+    const days = await Promise.all(index.days.map((d) => getJSON(`site-data/days/${d.day}.json`)));
+    jobs = days.flatMap((rows, i) => rows.map((r) => ({ ...r, day: index.days[i].day })));
+    for (const d of index.days) {
+      const o = document.createElement("option");
+      o.value = d.day;
+      o.textContent = `${d.day} (${d.new})`;
+      $("day").appendChild(o);
+    }
+    await refreshApplied();
+  } catch (e) {
+    $("status").textContent = "";
+    $("error").textContent = `Could not load jobs: ${e.message || e}`;
+  }
+}
+
+for (const id of ["q", "type", "applied", "day", "sort"]) $(id).addEventListener("input", render);
+$("token-save").addEventListener("click", () => { store.token = $("token-input").value.trim(); $("token-input").value = ""; render(); });
+$("token-clear").addEventListener("click", () => { store.token = ""; render(); });
+load();
+</script>
+</body>
+</html>

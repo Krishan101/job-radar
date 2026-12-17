@@ -10,6 +10,8 @@ from .state import atomic_write
 
 TITLE = re.compile(r"^(applied|unapply):\s*(j_[0-9a-f]{12}(?:_\d+)?)\b")
 API = "https://api.github.com"
+ID = re.compile(r"j_[0-9a-f]{12}(?:_\d+)?")
+MAX_MARK_IDS = 100
 
 
 def load(data_dir):
@@ -63,6 +65,23 @@ def process(issues, owner, state, applied, now):
                 changed.add(job["day"])
             done.append((issue["number"], f"Unmarked: {job['company']} / {job['title']}"))
     return changed, done
+
+
+def mark(ids, action, state, applied, now):
+    """Site buttons: apply `action` to validated ids. Returns (changed_days, message lines)."""
+    changed, lines = set(), []
+    for jid in dict.fromkeys(ids):
+        job = state.jobs.get(jid)
+        if job is None:
+            lines.append(f"  unknown job id {jid}, skipped")
+            continue
+        if action == "applied" and jid not in applied:
+            applied[jid] = {"at": now.isoformat(timespec="seconds"), "via": "site"}
+            changed.add(job["day"])
+        elif action == "unapply" and applied.pop(jid, None):
+            changed.add(job["day"])
+        lines.append(f"  {action}: {job['company']} / {job['title']}")
+    return changed, lines
 
 
 def close(repo, token, done, opener=urllib.request.urlopen):

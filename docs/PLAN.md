@@ -322,7 +322,7 @@ A failed run shows a red X in Actions and GitHub emails the repo owner about fai
 - Issues are closed only after the commit is pushed. If an issue-triggered run is dropped (GitHub cancels a pending run when a newer one queues in the same concurrency group), the next scheduled run processes all open applied issues anyway.
 - Enabled by `site_repo` in `config.yaml`.
 
-## 9c. Website with Applied buttons (v1.2, planned)
+## 9c. Website with Applied buttons (v1.2)
 
 **Goal:** a GitHub Pages site (`https://krishan101.github.io/job-radar/`) with one-click Applied buttons, search, filters and sorting. Replaces the two-step issue links (no issue page, no "potential duplicates", no emails). The Markdown day pages stay.
 
@@ -352,6 +352,7 @@ python -m job_radar audit          # daily full audit, writes AUDIT.md
 python -m job_radar render         # rebuild every page from data/
 python -m job_radar applied        # process open applied/unapply issues (owner only)
 python -m job_radar close-issues   # comment on + close the issues processed this run
+python -m job_radar mark --ids j_..,j_.. --action applied|unapply   # website buttons (workflow mode=mark)
 add --dry-run to work on a temporary copy, --root DIR for another checkout
 ```
 

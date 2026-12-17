@@ -1,4 +1,4 @@
-"""Command line: python -m job_radar {run,audit,render,applied,close-issues} [--seed] [--dry-run] [--root DIR]
+"""Command line: python -m job_radar {run,audit,render,applied,close-issues,mark} [--seed] [--dry-run] [--root DIR]
 
 Exit codes: 0 ok (a single failed source still counts as ok), 1 aborted / check failed / all sources failed
 / audit problems, 2 config error."""
@@ -146,12 +146,32 @@ def cmd_close_issues(cfg, root, close_fn):
     return 0
 
 
+def cmd_mark(cfg, root, args, now):
+    """Site Applied buttons (PLAN 9c): mark or unmark job ids. Malformed input -> exit 2, nothing written."""
+    ids = [i.strip() for i in (args.ids or "").split(",") if i.strip()]
+    if args.action not in ("applied", "unapply") or not ids or len(ids) > ap.MAX_MARK_IDS \
+            or not all(ap.ID.fullmatch(i) for i in ids):
+        print(f"mark: rejected (action must be applied/unapply, 1-{ap.MAX_MARK_IDS} ids like j_0123456789ab)")
+        return 2
+    st = State.load(root / "data")
+    tz = ZoneInfo(cfg["timezone"])
+    applied = ap.load(root / "data")
+    changed, lines = ap.mark(ids, args.action, st, applied, (now or datetime.now(tz)).astimezone(tz))
+    if changed:
+        ap.save(root / "data", applied)
+        render(st, root, days=changed, site_repo=cfg.get("site_repo"))
+    emit([f"MARK: {args.action} {len(ids)} id(s), {len(applied)} applied in total"] + lines)
+    return 0
+
+
 def main(argv=None, fetcher=fetch_source, commit_time=last_commit_time, now=None,
          list_issues=ap.open_issues, close_fn=ap.close):
     parser = argparse.ArgumentParser(prog="job_radar")
-    parser.add_argument("command", choices=["run", "audit", "render", "applied", "close-issues"])
+    parser.add_argument("command", choices=["run", "audit", "render", "applied", "close-issues", "mark"])
     parser.add_argument("--seed", action="store_true", help="allow the first run (no stored data yet)")
     parser.add_argument("--dry-run", action="store_true", help="work on a temporary copy; change nothing")
+    parser.add_argument("--ids", help="mark: comma-separated job ids")
+    parser.add_argument("--action", help="mark: applied or unapply")
     parser.add_argument("--root", default=".", help="repo root (config.yaml, data/, jobs/)")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
@@ -170,6 +190,8 @@ def main(argv=None, fetcher=fetch_source, commit_time=last_commit_time, now=None
             return cmd_audit(cfg, work, args, fetcher, now)
         if args.command == "applied":
             return cmd_applied(cfg, work, now, list_issues)
+        if args.command == "mark":
+            return cmd_mark(cfg, work, args, now)
         if args.command == "close-issues":
             return cmd_close_issues(cfg, work, close_fn)
         written = render(State.load(work / "data"), work, site_repo=cfg.get("site_repo"))

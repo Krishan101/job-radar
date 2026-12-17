@@ -200,6 +200,8 @@ Run `pytest -q`. All tests are offline. L-series checks use the network and are 
 | W18 | Site search/filters/sort | Search by company/role, filter type / applied / date, sort newest or company |
 | W19 | Site, `applied.json` confirms | Pending becomes ✅ |
 
+W13 to W19 run in headless Chrome (`tests/test_site_browser.py`, needs `pip install playwright`; skipped without it). W9/W10 run the workflow's own push scripts against a local git origin (`tests/test_race.py`).
+
 Live checks: **L10** Pages site loads on laptop and phone; **L11** a click on the phone shows ✅ on the laptop after refresh; **L12** 10 rapid clicks all recorded; **L13** next daily audit still passes.
 
 ## M. Command line (`test_main.py`)
