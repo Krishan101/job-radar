@@ -6,18 +6,18 @@ New internship and new-grad tech postings, collected every 15 minutes from 8 com
 
 | Date | New | Internships | Full-time | Applied |
 |---|---|---|---|---|
-| [2026-12-17](jobs/2026-12-17.md) | 400 | 215 | 185 | 0 |
-| [2026-12-16](jobs/2026-12-16.md) | 505 | 275 | 230 | 0 |
-| [2026-12-15](jobs/2026-12-15.md) | 510 | 280 | 230 | 0 |
-| [2026-12-14](jobs/2026-12-14.md) | 492 | 323 | 169 | 0 |
-| [2026-12-13](jobs/2026-12-13.md) | 78 | 54 | 24 | 0 |
-| [2026-12-12](jobs/2026-12-12.md) | 175 | 106 | 69 | 0 |
-| [2026-12-11](jobs/2026-12-11.md) | 538 | 294 | 244 | 0 |
-| [2026-12-10](jobs/2026-12-10.md) | 505 | 309 | 196 | 0 |
-| [2026-12-09](jobs/2026-12-09.md) | 515 | 290 | 225 | 4 |
-| [2026-12-08](jobs/2026-12-08.md) | 329 | 162 | 167 | 0 |
+| [2026-12-17](jobs/2026-12-17.md) | 350 | 178 | 172 | 0 |
+| [2026-12-16](jobs/2026-12-16.md) | 448 | 236 | 212 | 0 |
+| [2026-12-15](jobs/2026-12-15.md) | 437 | 232 | 205 | 0 |
+| [2026-12-14](jobs/2026-12-14.md) | 439 | 275 | 164 | 0 |
+| [2026-12-13](jobs/2026-12-13.md) | 72 | 50 | 22 | 0 |
+| [2026-12-12](jobs/2026-12-12.md) | 138 | 76 | 62 | 0 |
+| [2026-12-11](jobs/2026-12-11.md) | 463 | 236 | 227 | 0 |
+| [2026-12-10](jobs/2026-12-10.md) | 485 | 293 | 192 | 0 |
+| [2026-12-09](jobs/2026-12-09.md) | 429 | 227 | 202 | 4 |
+| [2026-12-08](jobs/2026-12-08.md) | 324 | 160 | 164 | 0 |
 
-13,282 listings posted before the start date are tracked (so they never show up as new) but not listed.
+12,116 listings posted before the start date are tracked (so they never show up as new) but not listed.
 
 Pages before the first run's time were backfilled from each source's posted date; Added shows `-` where the source gives only a date.
 
