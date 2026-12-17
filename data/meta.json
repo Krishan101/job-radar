@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"dea4315a0679640594ae8af50d0b647944fc2087a638b997b09dcc82158b6e13\"",
+   "etag": "\"3ae717d48069f8b3540ef013dd3cb7c1e3ed36a8a18688607da9283187b0f75a\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -300,7 +300,6 @@
     "j_1a24ce687f01",
     "j_1a29110d38df",
     "j_1a29cbf4d5ca",
-    "j_1a4dd6c54cea",
     "j_1a71c08ab8e5",
     "j_1a7b17f08509",
     "j_1a960e25766c",
@@ -3094,10 +3093,10 @@
     "j_ffbade484406",
     "j_fff2aa9d4412"
    ],
-   "rows": 3090
+   "rows": 3089
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"e4e290ddbeeeee00b9832edd812910b695da725ba5ade581fcb990cca22f902c\"",
+   "etag": "\"e367fa8fccc1c976f7d65f0ebf753ba560439504ab790ac2a6b212739199b350\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3130,7 +3129,6 @@
     "j_0181b6e61853",
     "j_01877bd44e99",
     "j_01889c8b490f",
-    "j_018b25b97ffb",
     "j_019b9dba10e3",
     "j_01a209dac9fb",
     "j_01accc918d48",
@@ -4661,7 +4659,6 @@
     "j_4d0a8278cf66",
     "j_4d16ab6eae51",
     "j_4d1bcfcbc0bf",
-    "j_4d292775edfb",
     "j_4d339150a6b1",
     "j_4d398b648228",
     "j_4d41a7984942",
@@ -6527,7 +6524,6 @@
     "j_a96e15e3cb63",
     "j_a96e46cd26a6",
     "j_a96eaa4e5789",
-    "j_a975373c50d4",
     "j_a987c0e9dfaa",
     "j_a98e168e63af",
     "j_a98e2813e42a",
@@ -6653,6 +6649,7 @@
     "j_af43b08c5231",
     "j_af4aaebf2ec7",
     "j_af562391af93",
+    "j_af5c5a4b273b",
     "j_af6184240306",
     "j_af7ce821e482",
     "j_af8979ec63f6",
@@ -7727,7 +7724,6 @@
     "j_e6eeaaa3c23a",
     "j_e6f893329465",
     "j_e7049a0991b8",
-    "j_e724c6658076",
     "j_e72dc1316f29",
     "j_e72e89865a99",
     "j_e73294fc1ddb",
@@ -8205,7 +8201,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5105
+   "rows": 5102
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"bc73a3def113cc49bc1d9f9e201b8f2179e33c74c592519e8422310fde49c4fe\"",
