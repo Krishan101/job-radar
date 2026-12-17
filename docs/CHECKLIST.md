@@ -108,9 +108,9 @@ A milestone is done only when its gate passes.
 - [x] Index ats keys alongside canonical URLs in ingest (lookup step 2) - K13
 - [x] One-time merge script: keep first-seen copy, merge fields, carry applied marks, remap `meta.json`, idempotent - K14 to K17
 - [x] Deliberate-break check on the key rules (e.g. drop the locale fix, merge different req ids)
-- [ ] Dry run on live data: report groups merged and per-day counts before/after (you review)
-- [ ] Apply merge, re-render, audit in Actions - K18
-- [ ] **G8**: 0 duplicate groups by job-system key; audit 0 problems; per-day counts reviewed (you)
+- [x] Dry run on live data: report groups merged and per-day counts before/after (you review)
+- [x] Apply merge, re-render, audit in Actions - K18 (2026-12-17: 1,628 merged; audit 6:05 PM ET 0 problems)
+- [x] **G8**: 0 duplicate groups by job-system key; audit 0 problems; per-day counts reviewed (you)
 
 ## v1.2 Website with Applied buttons (GitHub Pages)  ->  G7
 - [x] Plan, checklist, tests written (PLAN 9c, TESTS W1 to W19)
