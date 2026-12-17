@@ -104,10 +104,10 @@ A milestone is done only when its gate passes.
 
 ## v1.1.1 Job-system ID matching + duplicate merge  ->  G8 (before v1.2)
 - [x] Plan, checklist, tests written (PLAN 7a, TESTS K1 to K18)
-- [ ] `ats_key()` for Workday, iCIMS, Greenhouse, Lever, Ashby - K1 to K12
-- [ ] Index ats keys alongside canonical URLs in ingest (lookup step 2) - K13
-- [ ] One-time merge script: keep first-seen copy, merge fields, carry applied marks, remap `meta.json`, idempotent - K14 to K17
-- [ ] Deliberate-break check on the key rules (e.g. drop the locale fix, merge different req ids)
+- [x] `ats_key()` for Workday, iCIMS, Greenhouse, Lever, Ashby - K1 to K12
+- [x] Index ats keys alongside canonical URLs in ingest (lookup step 2) - K13
+- [x] One-time merge script: keep first-seen copy, merge fields, carry applied marks, remap `meta.json`, idempotent - K14 to K17
+- [x] Deliberate-break check on the key rules (e.g. drop the locale fix, merge different req ids)
 - [ ] Dry run on live data: report groups merged and per-day counts before/after (you review)
 - [ ] Apply merge, re-render, audit in Actions - K18
 - [ ] **G8**: 0 duplicate groups by job-system key; audit 0 problems; per-day counts reviewed (you)

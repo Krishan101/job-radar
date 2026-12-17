@@ -73,3 +73,33 @@ def is_aggregator(url):
 def excluded(title, keywords):
     t = clean_text(title).casefold()
     return any(re.search(rf"\b{re.escape(k.casefold())}\b", t) for k in keywords)
+
+
+UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+
+
+def ats_key(url, company):
+    """Job-system key: the same posting behind differently formatted links (PLAN 7a). None if unknown."""
+    s = up.urlsplit(url.strip())
+    host = s.netloc.lower().removeprefix("www.")
+    path = s.path.lower()
+    q = {k.lower(): v for k, v in up.parse_qsl(s.query)}
+    if host.endswith((".myworkdayjobs.com", ".myworkdaysite.com")):
+        m = re.match(r"/(?:[a-z]{2}-[a-z]{2}/)?recruiting/([^/]+)/", path)
+        tenant = m.group(1) if m else host.split(".")[0]
+        m = re.search(r"/job/.*_([a-z0-9-]*\d[a-z0-9-]*)(?:/|$)", path)
+        return f"workday:{tenant}:{re.sub(r'(?<=\d)-\d{1,2}$', '', m.group(1))}" if m else None
+    if host.endswith((".icims.com", ".jibeapply.com")) or "icims" in q:
+        m = re.match(r"/jobs/(\d+)(?:/|$)", path)
+        return f"icims:{norm_company(company)}:{m.group(1)}" if m else None
+    if q.get("gh_jid", "").isdigit():
+        return f"greenhouse:{q['gh_jid']}"
+    if host.endswith("greenhouse.io"):
+        m = re.search(r"/jobs/(\d+)(?:/|$)", path)
+        jid = m.group(1) if m else q.get("token", "")
+        return f"greenhouse:{jid}" if jid.isdigit() else None
+    for name, domain in (("lever", "lever.co"), ("ashbyhq", "ashbyhq.com")):
+        if host.endswith(domain):
+            m = re.match(rf"/[^/]+/({UUID})(?:/|$)", path)
+            return f"{name}:{m.group(1)}" if m else None
+    return None
