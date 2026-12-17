@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"3da811afaa8321b6c6b3b84084a4a89b609bc1e87323a489bf60da06f33b00b0\"",
+   "etag": "\"25ec28a72b6c7e4794f92452a869fc50b4c2b552a683d4c90300cc62540ecc38\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -231,7 +231,6 @@
     "j_1489e48a1afa",
     "j_148da9661926",
     "j_14a474e4c74e",
-    "j_14a594e9d908",
     "j_14af633dd8af",
     "j_14cba6d8bf09",
     "j_14d1fbaa101f",
@@ -773,7 +772,6 @@
     "j_4083a905b6d3",
     "j_4083d7b77c7f",
     "j_40a091b144a0",
-    "j_40b0449dc4b3",
     "j_40df55cf2092",
     "j_40fa23f80501",
     "j_40fc177029ab",
@@ -1150,7 +1148,6 @@
     "j_5e25ec3b8c37",
     "j_5e31cbe78c17",
     "j_5e374b233bd7",
-    "j_5e4c1458071d",
     "j_5e58746602b1",
     "j_5e8c2bcabe7f",
     "j_5e90956eabd8",
@@ -1750,7 +1747,6 @@
     "j_8ee109291988",
     "j_8ee30ee4beea",
     "j_8ee37458bf66",
-    "j_8ee9f52ea182",
     "j_8ef371d49221",
     "j_8f2ac8883e63",
     "j_8f3a050e712a",
@@ -2254,7 +2250,6 @@
     "j_b724defc7968",
     "j_b72b117cda12",
     "j_b7561bd4e259",
-    "j_b77e823e61d8",
     "j_b7c1a79cc052",
     "j_b7e668c75d17",
     "j_b803df99149b",
@@ -3112,10 +3107,10 @@
     "j_ffbade484406",
     "j_fff2aa9d4412"
    ],
-   "rows": 3108
+   "rows": 3103
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"950c6f7b8f54121553d2fa7a396ad038d8b7fc7acc2800c57f7206f61901cad4\"",
+   "etag": "\"aff0d341f8e87a516c585f6013f268bc58904d436f4d46892364181e2dd0fef7\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -4721,7 +4716,6 @@
     "j_4de2caad1d7c",
     "j_4df378139d55",
     "j_4e0d7050ad1e",
-    "j_4e2a7363fc38",
     "j_4e3e148cda58",
     "j_4e469bb15412",
     "j_4e518bedc538",
@@ -8313,7 +8307,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5195
+   "rows": 5194
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"55dcfa15b1e307550e521ab84023a3da090ee02c21c216b34af40712f55b4038\"",
