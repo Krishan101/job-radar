@@ -408,3 +408,4 @@ In Actions the run summary is also written to the job summary page.
 - Mark jobs closed when gone from all sources
 - Daily digest (email / Telegram / Slack)
 - INTL listings, location filter
+- Website UI polish: make the v1.2 site look nice (visual design, layout, typography, mobile cards). Requested 2026-12-18; not started.

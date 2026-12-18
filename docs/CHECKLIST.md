@@ -132,3 +132,4 @@ A milestone is done only when its gate passes.
 - [ ] Mark closed jobs
 - [ ] Daily digest
 - [ ] INTL / location filter
+- [ ] Website UI polish (PLAN section 13)
