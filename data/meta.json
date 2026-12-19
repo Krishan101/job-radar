@@ -3001,7 +3001,7 @@
    "rows": 3053
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"aa6390c6164c714ccdc532c16a72df9c64b560df09bf03dce9acd656cf584aaf\"",
+   "etag": "\"b514aad7f61c7af94abca76ffe7a91d1bd7587d9959ff52cad2d671bf7fc7a92\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -4561,7 +4561,6 @@
     "j_4748287a12e3",
     "j_475533b9a997",
     "j_4762e00815be",
-    "j_4769723be0bc",
     "j_47746292e471",
     "j_4782230c5fca",
     "j_47830a38124b",
@@ -7997,17 +7996,16 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5156
+   "rows": 5155
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"71429af6449ca5eab848c99163a10370f3887c738ac7ee1f9d25180779890059\"",
+   "etag": "\"1902e72d459b772eebe6bc3badff861f93cc8feb2ad84c2744d2b27b9c6062c7\"",
    "job_ids": [
     "j_00b6d70a8ca0",
     "j_00f9159e47b1",
     "j_02b98c5c6a61",
     "j_043d47bf1aaa",
     "j_05567ad88b45",
-    "j_06f1a9d2f0c7",
     "j_07bfafc874a9",
     "j_0c120c22ec4e",
     "j_0d8dd53cbc81",
@@ -8048,7 +8046,6 @@
     "j_6bae90019709",
     "j_70ccbc563259",
     "j_710637ace0ec",
-    "j_712caf31e124",
     "j_71f8e02dbdd4",
     "j_786671c0564e",
     "j_79fcac1e9182",
@@ -8074,12 +8071,14 @@
     "j_b10e3df1f5bc",
     "j_b297d42bc2d5",
     "j_bd89d6156dee",
+    "j_bde9924350aa",
     "j_bf2b22bacf1f",
     "j_c1f6a5fd1437",
     "j_c20dca41ef11",
     "j_c33eeb97b1cd",
     "j_c6df2a7989dc",
     "j_ca1953adc6e4",
+    "j_caebcf4e45e9",
     "j_cca53b0ae48a",
     "j_d5db39ecdb33",
     "j_d936805e5a8d",
@@ -8102,7 +8101,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"8eec4b43e6be37e0c14257a97a7e35ce3e8d192d34ac775d606c1b09865087ae\"",
+   "etag": "\"2269e4202ccea39c6b35760011bd7935124f9d09ac04dea10b546b0efba2c127\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_00ad1389e3ab",
@@ -8358,6 +8357,7 @@
     "j_8ed02b219330",
     "j_8fee4ffd2a89",
     "j_902131cdb1bf",
+    "j_90245087238d",
     "j_905f6a10b5fc",
     "j_90e124326666",
     "j_914dae05cab5",
@@ -8557,7 +8557,6 @@
     "j_f5180e305c3b",
     "j_f522c11b0e57",
     "j_f5ab2d96988b",
-    "j_f6183de6a013",
     "j_f68d0b14f598",
     "j_f72dd5b772b5",
     "j_f73bf8c1a830",
