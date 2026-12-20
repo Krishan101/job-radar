@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"db730d4d49c3462cc6608978bc8894cba56bf4e94b01b6df9c94e6658f0c1a9d\"",
+   "etag": "\"a5dc82e19311e86cae49830a5d068cf7a7a4f255f18858834067229344051c78\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -2992,7 +2992,7 @@
    "rows": 3044
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"88d7e7ae5767760eb5210f3d1edb406e19c6ae588ae029f4ff671f28da63c2a9\"",
+   "etag": "\"dadb6ec917c0aa26b4c602a370bdc429824442d3438e3db8e71147f88cb0b50b\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -5606,6 +5606,7 @@
     "j_7c2a655a1ed5",
     "j_7c2c397b75a2",
     "j_7c36c2b8a598",
+    "j_7c3c9c35076b",
     "j_7c60f196a8a8",
     "j_7c79e6caf2c4",
     "j_7c7b31d4115e",
@@ -7982,7 +7983,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5150
+   "rows": 5151
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"82ad0b690f29cd2455e7d0b5d392858b2df995450e82d67e1890adbb666dac50\"",
@@ -8091,7 +8092,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"1f06b48c717e9bef97ae302dcd9c28450fa56f0f33c593273e60cfb2aa13c39c\"",
+   "etag": "\"c9c16b4061b34efe5a82dc4c2dbea6b8eb43cd0fa658c127a7fdef20a27a1183\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_00ad1389e3ab",
@@ -8206,6 +8207,7 @@
     "j_35d0478f60bd",
     "j_3691bde032db",
     "j_36c2dc8b3139",
+    "j_378731eca938",
     "j_389171be628e",
     "j_389684f93f47",
     "j_38e3065fe8d5",
@@ -8518,6 +8520,7 @@
     "j_e2dc798d37c1",
     "j_e37798fbe1cb",
     "j_e3bdda812744",
+    "j_e42e1b4ae33d",
     "j_e4c0e39dc013",
     "j_e575d2500f7b",
     "j_e583edc3e3e2",
@@ -8588,7 +8591,7 @@
     "j_ff7aee0f59d1",
     "j_ff9fdb923b2b"
    ],
-   "rows": 535
+   "rows": 538
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"f22145345d8b0efa4efc14a26593b3ac109ff842fa200fb5af6553e639c836af\"",
