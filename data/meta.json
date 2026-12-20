@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"89054363c6e22de5a8202ac0b456ff3308a47df0bd2b58a2ba4ef0df75f5c95d\"",
+   "etag": "\"cce63830e1936ba4e7aecd3b7360c402c70a84be9755986c622c3c7fe7c37851\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -993,7 +993,6 @@
     "j_519c3aa27e8b",
     "j_51b49584fe68",
     "j_51ce3ff94edf",
-    "j_51fc030d8dfa",
     "j_5204da676985",
     "j_5207c914e05b",
     "j_520b35e93886",
@@ -1387,6 +1386,7 @@
     "j_7182ac25bf70",
     "j_71b0c37fa025",
     "j_71ec6ffbd138",
+    "j_7208ab3660db",
     "j_72171c544d44",
     "j_7222c1576602",
     "j_722488cf3748",
