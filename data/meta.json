@@ -8100,7 +8100,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"0d2cff35bb2cf42aa32eccecdb6943fcd61dec94d910f9fa675b2f9321470569\"",
+   "etag": "\"7e91a577f79f9063ded848e2be25733e025407ccc2da2b9abdddf2840fa53244\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_00ad1389e3ab",
@@ -8287,6 +8287,7 @@
     "j_5ee2435af08d",
     "j_61806496c913",
     "j_621af4067473",
+    "j_622727e2d38d",
     "j_63f8f1af3579",
     "j_64e8e6306814",
     "j_64f42d86d26e",
@@ -8584,7 +8585,7 @@
     "j_ff7aee0f59d1",
     "j_ff9fdb923b2b"
    ],
-   "rows": 522
+   "rows": 524
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"f22145345d8b0efa4efc14a26593b3ac109ff842fa200fb5af6553e639c836af\"",
@@ -12294,7 +12295,7 @@
    "rows": 926
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"edfce9e89792c2856589dcd1124a23b481b8254bcdae6c779d62cf7061c048dc\"",
+   "etag": "\"2fcd0d0621b462fc0d0904ebf96b1bf2ca4d90043294ac0ed0826a149bb4daa4\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
