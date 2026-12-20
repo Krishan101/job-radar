@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"ff20aa6cc457161edd99913e6bf033b829c83d256a9b36dbc4c5c0756fc39a7f\"",
+   "etag": "\"7db2deb3c546a676b722a79d0e4c3b1a68a4e1403477b66986f1a91dafe3439f\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -2203,7 +2203,6 @@
     "j_b717647269a5",
     "j_b724defc7968",
     "j_b72b117cda12",
-    "j_b7561bd4e259",
     "j_b7c1a79cc052",
     "j_b7e668c75d17",
     "j_b803df99149b",
@@ -2996,10 +2995,10 @@
     "j_ffed48b53142",
     "j_fff2aa9d4412"
    ],
-   "rows": 3051
+   "rows": 3050
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"7d9fe9597cfc7a27be7442aeafbaec37b51d128b55f380ea58a34f042c150310\"",
+   "etag": "\"3d2a639ce897f6f7f2a3cede76e83b59b7deaeacb5c419151403ef18459678dc\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -8100,7 +8099,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"7e91a577f79f9063ded848e2be25733e025407ccc2da2b9abdddf2840fa53244\"",
+   "etag": "\"adfa497b163d90b89e57a106cb6ebb7e67555f7c3c74556d86ce9ef997f0bdbd\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_00ad1389e3ab",
