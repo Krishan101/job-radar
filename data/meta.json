@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"9ccf39afcda55b903984b6193785e6851604e0881a8e0705e33a5fac82aecbe1\"",
+   "etag": "\"6ad799912970f8b5bfeb3448ee5a6985f66ae462647bebb9006a298177eb8e1c\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -1256,7 +1256,6 @@
     "j_66ce4f3160ef",
     "j_66e0fdf55267",
     "j_66ff20f23da0",
-    "j_6702224412f7",
     "j_670d6e849fcd",
     "j_6764707f996b",
     "j_676b3ffb04ec",
@@ -2985,10 +2984,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3040
+   "rows": 3039
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"94948a3590ad3cb57b37d6e95ec51356d04177736e95870c1d8aa8a289345b2a\"",
+   "etag": "\"b046065f9b825d8c6d9a8df75052b02da6298f8df5b7c6447711201c1e1ad82c\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3964,7 +3963,6 @@
     "j_2b549500eb3c",
     "j_2b55678f7fe8",
     "j_2b67c1af8c76",
-    "j_2b7e8c96faf1",
     "j_2b9225e83c80",
     "j_2baa3ec51b59",
     "j_2be88a1bef76",
@@ -7963,7 +7961,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5131
+   "rows": 5130
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"4be3b2f0e5a74a03c000542198d58e0d70ab3ce46937172587292204edbc7959\"",
@@ -8070,7 +8068,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"184f441209054d486cc24031e8f6d58924a39c5b897f82571d00db65c45c65ba\"",
+   "etag": "\"734de941ab7fd983cc5b1589885007ee2dc8bc8e3b85716d485125237b7ac6a2\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_00ad1389e3ab",
@@ -8149,6 +8147,7 @@
     "j_26280ce9c1c6",
     "j_26974261d92e",
     "j_26e5322c117e",
+    "j_27294f40c85e",
     "j_27471c128334",
     "j_276975644725",
     "j_283df4ab59fe",
@@ -8555,7 +8554,7 @@
     "j_ff7aee0f59d1",
     "j_ff9fdb923b2b"
    ],
-   "rows": 521
+   "rows": 522
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"d341fc35aad1274215b473dfd2f5ec2d3c217f406789b3f34597dbb3fc11a342\"",
