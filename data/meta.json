@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"b5869b39ef94cd55db509054e79c6e7af2af74d7b3841e7f98f68826362a8553\"",
+   "etag": "\"1de2f0feaec888dff17ba045a635892817ebe8c37f78cc0ed08ba938614a4aec\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -1212,7 +1212,6 @@
     "j_6326a5456001",
     "j_633cf4ffad9b",
     "j_6368806509ba",
-    "j_6371cf9582ff",
     "j_63a54775eb61",
     "j_63a81e575202",
     "j_63e285f305fd",
@@ -1246,7 +1245,6 @@
     "j_666574250d82",
     "j_66715552c58c",
     "j_66887a41cc5f",
-    "j_66912a252718",
     "j_669a5e10ce79",
     "j_66af394d8950",
     "j_66c8e60c5783",
@@ -2983,10 +2981,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3038
+   "rows": 3034
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"d7293f9b662f8e18b74c48e0d5017d24e04c4dc91f48028c96cdf4f4bfa4d4b3\"",
+   "etag": "\"ff5fea3f4db835e6903355df6d9214effd68320d9c641a3a8edcce591c5c407b\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3277,6 +3275,7 @@
     "j_0ba09df4e644",
     "j_0ba1648dd158",
     "j_0ba2285b9a9f",
+    "j_0bbeaf32105c",
     "j_0bc00ab0686e",
     "j_0bc83214d73d",
     "j_0bcde1a06887",
@@ -5695,7 +5694,6 @@
     "j_82668f78a341",
     "j_82769d68d5b2",
     "j_828593f23fe6",
-    "j_82ab53a51e9a",
     "j_82ac991d437f",
     "j_82ba9820f9ef",
     "j_82bf006d0f05",
@@ -12244,7 +12242,7 @@
    "rows": 926
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"d6196925931d1b2cddc0e7806b23913b1b8b53d9670daca6a1f8eb95056440fc\"",
+   "etag": "\"ccd10bb2a76f1dec1941663095f954fbe96420e19bb9a48a22d1c62cbbe6ebbb\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -13435,6 +13433,7 @@
     "j_62c3ecf4e8d4",
     "j_62cb58b7fe0b",
     "j_62de726eb6d4",
+    "j_62ed0c33d8d2",
     "j_62f519a8714f",
     "j_630790b150d0",
     "j_630add53179b",
@@ -15156,7 +15155,6 @@
     "j_fe6d4bbb1ede",
     "j_fe817abefc38",
     "j_fe9917b35927",
-    "j_fea91f94526e",
     "j_fead7a802518",
     "j_feb29fe2ef8e",
     "j_fec2abe54dd4",
