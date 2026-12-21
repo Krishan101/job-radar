@@ -12284,7 +12284,7 @@
    "rows": 926
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"dcf3686dc17845f5a95b71be3b43bbc88b9fc18764bbe5c75ebfed135bb278ac\"",
+   "etag": "\"500dd0e7eb857e42321fbca7e53c501487fd532e35bb52f932ae11dc56893145\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -13545,7 +13545,6 @@
     "j_6845923bf24f",
     "j_684b2dbc182b",
     "j_68bda1317b66",
-    "j_68ccee46e560",
     "j_68d7fff8d66d",
     "j_68dda5090d24",
     "j_68f5dbdb997c",
@@ -15221,7 +15220,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 2964
+   "rows": 2963
   }
  },
  "version": 1
