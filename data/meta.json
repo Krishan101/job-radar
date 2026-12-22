@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"5fac46f66c1a4203d69e26cab9b5435ed54ba5574d0b2ea9f6284a4ebe6f8df5\"",
+   "etag": "\"b4992a6104b85601e82d77cf22fbf611ae84f452d0ee4c5db05302e2b662e2cf\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -719,7 +719,6 @@
     "j_3b1facd3320a",
     "j_3b2ed06443c1",
     "j_3b3b16acc3b2",
-    "j_3b6b18ced3a4",
     "j_3b909d622dca",
     "j_3b9a8a6e580f",
     "j_3bace3ee4495",
@@ -1906,6 +1905,7 @@
     "j_9e8b242c1282",
     "j_9edb92ee8d3b",
     "j_9edfbe09955d",
+    "j_9efa2952ec2a",
     "j_9f04cfffca72",
     "j_9f0ba0ec4683",
     "j_9f1c1868069b",
@@ -2793,6 +2793,7 @@
     "j_ee1fd2785148",
     "j_ee319741a09b",
     "j_ee357a78250a",
+    "j_ee3d8858b47b",
     "j_ee5ec99efd58",
     "j_ee6823a13e23",
     "j_ee8646269be3",
@@ -2922,6 +2923,7 @@
     "j_fa28914c6bcc",
     "j_fa43cb03d6fd",
     "j_fa464fa99366",
+    "j_fa614768ac45",
     "j_fa77137dcb85",
     "j_fa9d4c1f2443",
     "j_faaabee4f775",
@@ -2989,10 +2991,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3042
+   "rows": 3044
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"f4ba57122ed9acf57f97aca7b2fac8767df61580901c9cad882373214c2461a1\"",
+   "etag": "\"7db0f9a8e1979faf23985a400c56b562d88df7b39c2cedb331a46292472e0955\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -4327,6 +4329,7 @@
     "j_3d127f0eddb4",
     "j_3d14fc5a9efd",
     "j_3d1d3c3d2667",
+    "j_3d25f30b0da1",
     "j_3d417b6ce449",
     "j_3d4c69a853f8",
     "j_3d5533925a47",
@@ -5448,7 +5451,6 @@
     "j_745fa48b2325",
     "j_74973f7e49e6",
     "j_7499ddb401b5",
-    "j_749cb32e18c2",
     "j_74a02efb38a4",
     "j_74ab47f6beee",
     "j_74ad9e2baac0",
@@ -6030,7 +6032,6 @@
     "j_934bb7c9f1b4",
     "j_93564689278f",
     "j_9367f44a824f",
-    "j_937016b0fb48",
     "j_93756070e9ff",
     "j_939c420e4548",
     "j_93a17f66b0e7",
@@ -7448,6 +7449,7 @@
     "j_e02f600143b1",
     "j_e037d4c03635",
     "j_e03f2e8114f6",
+    "j_e0418c976266",
     "j_e049a611a365",
     "j_e049b9f2e05f",
     "j_e059a9c4b6e0",
@@ -7781,6 +7783,7 @@
     "j_f25473d492ae",
     "j_f25d322170b2",
     "j_f26a2eb48b6d",
+    "j_f2711cf4aabc",
     "j_f2a10af7f462",
     "j_f2b92ccdb8a8",
     "j_f2c6c97973ce",
