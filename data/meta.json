@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"b93ad21700be25feedd57ccbef5acca80879716de7b79f51b978c7253a2217d1\"",
+   "etag": "\"5eb7fed9bd05ae542e634e5409565c9fb1b7acc61ec2806e251ff504a003387c\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -633,7 +633,6 @@
     "j_33ec500ed7fe",
     "j_342fa8fa316d",
     "j_344e9b3740e1",
-    "j_3492133d7c4f",
     "j_349591e04fd7",
     "j_3498fac96d8a",
     "j_349f9a0cb683",
@@ -2983,10 +2982,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3036
+   "rows": 3035
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"d19c2846427146e87f56ddc6c7bcc474a8df0b1d66fd812b07d668c2a5addf22\"",
+   "etag": "\"89105e195b32117203536fae6d4a514582482e7ce6d68f561702add6aaf5fabe\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -4301,7 +4300,6 @@
     "j_3c2112bc8dee",
     "j_3c2231a48b9d",
     "j_3c33700339c5",
-    "j_3c468ba01cc2",
     "j_3c5553d98634",
     "j_3c7f9aa6167b",
     "j_3c8d9bba68c0",
@@ -4429,7 +4427,6 @@
     "j_42682c249f81",
     "j_427040468112",
     "j_427444c9532b",
-    "j_427e1d7f4bd7",
     "j_428408827d7f",
     "j_429c32523bfa",
     "j_42a112e01f5a",
@@ -6808,6 +6805,7 @@
     "j_bcdf2b617ee8",
     "j_bce55628974d",
     "j_bced062c73bd",
+    "j_bcfd582bc7af",
     "j_bd04eccbe73e",
     "j_bd0fc3ca81fe",
     "j_bd16c538e929",
@@ -7094,7 +7092,6 @@
     "j_cc78253592b4",
     "j_cc7df5caa155",
     "j_cc915c9135c8",
-    "j_ccac8ae2477b",
     "j_ccd492b87470",
     "j_cce3a66da1f8",
     "j_cce42237ed9b",
@@ -7977,7 +7974,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5144
+   "rows": 5143
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"fb6070d146bd4b15f01efa6260f9160c59d7f81e1e3e075ddf37bd9d4c1a2a73\"",
