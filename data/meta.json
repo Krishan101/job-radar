@@ -2989,7 +2989,7 @@
    "rows": 3039
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"57b5efd9e30dff9e97bae25ca96f0e56d3e9f60f0836d275ddd8e041fe38661b\"",
+   "etag": "\"7e5c83172a06d6e87bf3437e37ff20d085c37fa4ee685a357de2dc6599e185db\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3202,7 +3202,6 @@
     "j_08627f2ab62a",
     "j_086638687dd5",
     "j_086d7dfe10f6",
-    "j_0872f2b720f4",
     "j_087d821a96ed",
     "j_087fa081d933",
     "j_088187bcb4c9",
@@ -3281,7 +3280,6 @@
     "j_0ba09df4e644",
     "j_0ba1648dd158",
     "j_0ba2285b9a9f",
-    "j_0bbeaf32105c",
     "j_0bc00ab0686e",
     "j_0bc83214d73d",
     "j_0bcde1a06887",
@@ -3725,7 +3723,6 @@
     "j_2008c29d3617",
     "j_200fc6ce257b",
     "j_20161143c9a3",
-    "j_2020067e5498",
     "j_2025c826c97a",
     "j_20293b570707",
     "j_2036dbfd7aa1",
@@ -4661,7 +4658,6 @@
     "j_4d6f38094a97",
     "j_4d727d391c27",
     "j_4d78302dbcc1",
-    "j_4d8025342d52",
     "j_4d851d48cbcc",
     "j_4d926c754afa",
     "j_4db40ee2c9c5",
@@ -7001,7 +6997,6 @@
     "j_c6295172ff96",
     "j_c63371854e82",
     "j_c6338de2c76e",
-    "j_c6493c24bdbc",
     "j_c6561e862639",
     "j_c665384d1452",
     "j_c667a32ce353",
@@ -7987,7 +7982,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5151
+   "rows": 5146
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"fb6070d146bd4b15f01efa6260f9160c59d7f81e1e3e075ddf37bd9d4c1a2a73\"",
