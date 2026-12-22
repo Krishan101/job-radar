@@ -8079,7 +8079,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"344fdbf6af0d4e6a46f3b35c54aca8da968a79c95f746beff1ec36fa31551b31\"",
+   "etag": "\"562aad7436178511ec4511c307d2a960459fec3a94167325e9bcf0ac45ff4b7e\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_00716fd6f0ae",
@@ -8122,7 +8122,6 @@
     "j_16dc38a35995",
     "j_16ea28d79bb4",
     "j_16ffa0da6f52",
-    "j_180e2ae1e210",
     "j_18737e86a8a0",
     "j_188c0e73b48c",
     "j_18e54f66bb14",
@@ -8132,6 +8131,7 @@
     "j_1a75d252b136",
     "j_1ae60a4074ad",
     "j_1bfd419b2225",
+    "j_1c1e3762a355",
     "j_1f2e5e2c0dc4",
     "j_1f7ecca98ec6",
     "j_1f9fad90874b",
@@ -8187,7 +8187,6 @@
     "j_32538c71c925",
     "j_32f771fccac8",
     "j_338011cc314a",
-    "j_33d2438a1dcb",
     "j_33eecf4d36e2",
     "j_345ee2ceda78",
     "j_34be48a02bee",
@@ -8235,6 +8234,7 @@
     "j_49d74e45dbe4",
     "j_49f73122c777",
     "j_4a2ff7506f8a",
+    "j_4a368580061d",
     "j_4a66e629325d",
     "j_4aacf8335862",
     "j_4ad847ec6fe2",
@@ -8266,6 +8266,7 @@
     "j_5b24a6aa93be",
     "j_5b615964789a",
     "j_5bb6b0cfc89b",
+    "j_5cdf61f70f86",
     "j_5e2582abc0a1",
     "j_5e4f77ad8dde",
     "j_5e51dffc3cdf",
@@ -8312,7 +8313,6 @@
     "j_74c70fe2ec67",
     "j_74d5b826ea4b",
     "j_7563bf85c3ce",
-    "j_7569edd52533",
     "j_76cd78f46441",
     "j_76ee0fbe0c02",
     "j_77000cc47b09",
@@ -8345,7 +8345,6 @@
     "j_847bec4c2efb",
     "j_848c09a521de",
     "j_8510c7f36f7e",
-    "j_867e43ab2dc7",
     "j_86bd4e03b167",
     "j_86cf8332dcfa",
     "j_880ff024fb9c",
@@ -8363,7 +8362,6 @@
     "j_8f91abc9a60d",
     "j_902131cdb1bf",
     "j_90245087238d",
-    "j_905f6a10b5fc",
     "j_90b3ab7238e3",
     "j_914dae05cab5",
     "j_91bfd810fd1d",
@@ -8511,7 +8509,6 @@
     "j_e045a7228315",
     "j_e0c3740e9d0b",
     "j_e0cbf7ff7329",
-    "j_e0d27fe3d391",
     "j_e1003fb0381a",
     "j_e163fc579778",
     "j_e1a37787979d",
@@ -8582,7 +8579,7 @@
     "j_ff7aee0f59d1",
     "j_ff9fdb923b2b"
    ],
-   "rows": 542
+   "rows": 539
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"0b518b194194fc4fa76fd5ebf9faacee35bfbf685b5a435b19284b835ea3e1ae\"",
