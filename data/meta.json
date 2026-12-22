@@ -7936,17 +7936,16 @@
    "rows": 5109
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"153aebd8ab6385d8545f9d3485505d6e39d715a64a968b92222830ff9cb7a811\"",
+   "etag": "\"de5fe3234fe43b4a4a29a0d128fc259c24b17185788c29c4f5c3737f000c1b2a\"",
    "job_ids": [
-    "j_00f2c87a3b1c",
     "j_03700584da36",
     "j_0420bd6c8ff6",
     "j_08d4fe6a5479",
     "j_092b71411c67",
     "j_0c00cd6c9ea4",
     "j_0c615b2b9bcf",
+    "j_0d35687d1184",
     "j_0e1a32a20730",
-    "j_0f61d22b55a8",
     "j_1335f7afd08d",
     "j_17a37d828a89",
     "j_184c2cc05c73",
@@ -7956,10 +7955,9 @@
     "j_30a62e4b628d",
     "j_36d1f73594af",
     "j_37e934801878",
-    "j_385535370206",
+    "j_394b76516144",
     "j_39803c6b54df",
     "j_3ac546a0c50e",
-    "j_3f054d3e4ff9",
     "j_400b71bdc583",
     "j_41124f53c8a8",
     "j_450e097021f6",
@@ -7973,6 +7971,7 @@
     "j_5f7e8e86bdfc",
     "j_63bbccee5010",
     "j_6459633fbd02",
+    "j_651308fecfc9",
     "j_6610c53718f4",
     "j_677884c41fe2",
     "j_67bd28e6df02",
@@ -7984,10 +7983,10 @@
     "j_7a6801ef03fc",
     "j_7a6dfb218e12",
     "j_7d8b2c2bf313",
-    "j_7d953854be8c",
     "j_82de6dd69acc",
     "j_847e81615597",
     "j_859beafe61a4",
+    "j_87d02a994116",
     "j_885c99f60d23",
     "j_8b87757390bd",
     "j_8e9f4e56e4eb",
@@ -8006,6 +8005,7 @@
     "j_b24947a23e3a",
     "j_b3d8985e1c4f",
     "j_b46b24e0eb41",
+    "j_b7061040d01a",
     "j_b950178c55f5",
     "j_bb6451c75124",
     "j_c066465b4fa4",
@@ -8017,7 +8017,6 @@
     "j_d07702146abc",
     "j_d8a968696bdb",
     "j_dbff0dea7d55",
-    "j_dda20f256558",
     "j_e34c34b0842a",
     "j_e36a0fa07e07",
     "j_e6970bf841c7",
@@ -8031,6 +8030,7 @@
     "j_f03a1fc38f8b",
     "j_f76c32c4f889",
     "j_fa3e534f80d0",
+    "j_fb021b48fa39",
     "j_fc2c629951f1",
     "j_fe80e4e62fa4",
     "j_ff01b30042ac",
@@ -11324,7 +11324,7 @@
    "rows": 685
   },
   "vanshb03/New-Grad-2027/.github/scripts/listings.json": {
-   "etag": "\"6d2958b39e2bf5d18030f328079c066cab33265262dbf9ee6569d775f89873ec\"",
+   "etag": "\"f508501547cfa9a9761e95f8f1ddf2b0c0a7e616363a4c3060b4a8450263d3c4\"",
    "job_ids": [
     "j_0022d2e2c0aa",
     "j_009734afbadf",
@@ -11713,6 +11713,8 @@
     "j_6ded0aef4684",
     "j_6e688170a296",
     "j_6e8257df7e6f",
+    "j_6ebfc500303d",
+    "j_6ed67919d0d6",
     "j_6ef622a61a77",
     "j_6f131c9e1e1b",
     "j_70bfaa7798ba",
@@ -12231,10 +12233,10 @@
     "j_ff2dd91534b0",
     "j_ffa24a668abe"
    ],
-   "rows": 928
+   "rows": 930
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"ca201e9fdd766e60c2e7f72e0ad552391f1bc724a9cd7d8367552c89d14f2dea\"",
+   "etag": "\"10d5685e601fb0fcac096c2154c6d8555ea974c5d5d86893c4434f5262e7b018\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -12483,6 +12485,7 @@
     "j_13b4742764aa",
     "j_13d862034674",
     "j_13e531359639",
+    "j_13ea06531a9f",
     "j_13f8d40961c0",
     "j_1403f7088e8a",
     "j_1428f9e4a335",
@@ -13289,6 +13292,7 @@
     "j_56886f8c505e",
     "j_569a1afdc3a4",
     "j_56a2eb0830f3",
+    "j_56f6de5bbb1a",
     "j_57018221bade",
     "j_570f534bb5e6",
     "j_5719fca5c54d",
@@ -13629,7 +13633,6 @@
     "j_74bef29a8b5b",
     "j_74d00cb0a3ac",
     "j_74e99d37c934",
-    "j_7503ac479397",
     "j_7528b77aa9cd",
     "j_753336110260",
     "j_7534e2f06ac5",
@@ -15161,7 +15164,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 2950
+   "rows": 2951
   }
  },
  "version": 1
