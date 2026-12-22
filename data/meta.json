@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"d427c31388236e285cde4dd96645d865d009286091b6e59b3462653d904d8ae9\"",
+   "etag": "\"ac9917414c937fe0356fce9808fc0c974103f1c6cb52911daaffc0af64380993\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -345,6 +345,7 @@
     "j_1bdf8bf89470",
     "j_1be23be8fef1",
     "j_1bed70eddaa6",
+    "j_1c2612edaa10",
     "j_1c264fc651b0",
     "j_1c3186774233",
     "j_1c3f1012e026",
@@ -2538,6 +2539,7 @@
     "j_d6d05a3bc35d",
     "j_d6d4018f9858",
     "j_d700ffa8b2be",
+    "j_d70c166630f6",
     "j_d711cfc33d7c",
     "j_d7262b3e41bb",
     "j_d74f8ac3e341",
@@ -2820,6 +2822,7 @@
     "j_f169fc1a5077",
     "j_f1d033d9cbc4",
     "j_f1ea3e5b5b50",
+    "j_f1f079debe5c",
     "j_f20e2cefb636",
     "j_f20e6572ddf4",
     "j_f20edb6ffb42",
@@ -2982,10 +2985,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3034
+   "rows": 3037
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"7c098de3f8aee927a958e190867bc019dcd1456ea841475a89ca6b956106980f\"",
+   "etag": "\"8573ab23d7708f14bc3c677d37c1a13c09fdb85ddf7a601f8fb7912897e76267\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3744,6 +3747,7 @@
     "j_2159226ba677",
     "j_215fa1b888be",
     "j_21630a8fa21b",
+    "j_2190e9b303fe",
     "j_21bc702a7a2e",
     "j_21caa547abc3",
     "j_21cc44eb167f",
@@ -7128,7 +7132,6 @@
     "j_ceda55956790",
     "j_cef36a3d133c",
     "j_cf1a892de3ae",
-    "j_cf205145e15f",
     "j_cf258b21d7ba",
     "j_cf2ead83263d",
     "j_cf31003e3752",
@@ -7183,6 +7186,7 @@
     "j_d222b53c9439",
     "j_d22c758eb85b",
     "j_d23aeda45d26",
+    "j_d23beaa08027",
     "j_d24559cf307f",
     "j_d24f613d247e",
     "j_d27188f92c77",
@@ -7972,7 +7976,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5141
+   "rows": 5142
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"cff6137de0f3542a4e74fab6b0d7bbe44e594336d5ae45a84623e6e7eb96f7b7\"",
