@@ -7979,13 +7979,14 @@
    "rows": 5148
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"dddcb31e327b29ce06434bf55a37242c788c562e8db5d3148e04682985d4ea54\"",
+   "etag": "\"306679dd585fe9a825ce965c6f04402d05b0001823acc4079580a9c0c723a865\"",
    "job_ids": [
     "j_0363b4c7d568",
     "j_043177bca1ff",
     "j_086d7dfe10f6",
     "j_0898994bcfee",
     "j_0abc4b3d1a64",
+    "j_0b7101924f13",
     "j_0d35687d1184",
     "j_12d292062f33",
     "j_13e6ce09f4fc",
@@ -8038,7 +8039,6 @@
     "j_81dd9cc5d05b",
     "j_87d02a994116",
     "j_8a2814eda68a",
-    "j_8e3619b2a231",
     "j_8ea27a4663e9",
     "j_8f542c470ba2",
     "j_925cea474e42",
