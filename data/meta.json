@@ -8096,7 +8096,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"8adcce4135b87fc1d96ba8ac1ae61654d3834999dc6a12bb261c5e562af6c288\"",
+   "etag": "\"388ecb8c5ff981fab270334dd50977d4ef7a53c4f43b9c4a7e1046c3a924e88c\"",
    "job_ids": [
     "j_0052381f020d",
     "j_005645a91b21",
@@ -8128,6 +8128,7 @@
     "j_1046454b659a",
     "j_110fa1727ea7",
     "j_11c0d458c3db",
+    "j_11fd97c32d8d",
     "j_12057a887fef",
     "j_12198c3a4d45",
     "j_12f53157b81a",
@@ -8175,7 +8176,6 @@
     "j_283df4ab59fe",
     "j_28485499b0a6",
     "j_28e8da7e0931",
-    "j_2909ee033a16",
     "j_29693669f889",
     "j_298666474bab",
     "j_29c4c3854b19",
@@ -8511,6 +8511,7 @@
     "j_e960ad211594",
     "j_e97543c3833c",
     "j_ea305689759b",
+    "j_ea4b81e18184",
     "j_ea5ed81f239d",
     "j_eaefea34f9d5",
     "j_ecad72c16de3",
@@ -8538,10 +8539,10 @@
     "j_fc1b1c82ab7e",
     "j_fc498e4d2e77",
     "j_fc63d30d481c",
+    "j_fc721e1d7c28",
     "j_fca573a42c31",
     "j_fcf83d566ce3",
     "j_fd06e23231ef",
-    "j_fdc916009d8d",
     "j_fdcd110f8679",
     "j_fe76d392ae61",
     "j_fe8f6862b809",
@@ -8550,7 +8551,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 482
+   "rows": 483
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"52a9d4ec195a2a05139a413d654b25259de84bf09d1878dabdd70aede3b36e92\"",
@@ -12198,7 +12199,7 @@
    "rows": 937
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"51926242c7e265397efb58eef534e29ff20e4ac3fab51dd98f5643990ee6bc52\"",
+   "etag": "\"b9e679a5fd5dd64df8e29af426aebe095813c8a5380f6fa67bd3cca753c8c7b9\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -14614,6 +14615,7 @@
     "j_cc4fe6ad0e92",
     "j_cc532c1300d3",
     "j_cc77e96d9ca2",
+    "j_cc89c4f6a55e",
     "j_cc915c9135c8",
     "j_cc942543b73f",
     "j_cd1182e92c87",
@@ -15180,7 +15182,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 3006
+   "rows": 3007
   }
  },
  "version": 1
