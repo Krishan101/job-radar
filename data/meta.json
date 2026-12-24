@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"75539b460b25debaf92157fc1245d5da5065d2cf213ef8e5ddae368b6d3bb703\"",
+   "etag": "\"10a7768c70c500524633550e4597b3b8b2d7b12a52a58700c02f698e38cde82e\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -422,6 +422,7 @@
     "j_23394353ef20",
     "j_234295b07713",
     "j_234c04aec976",
+    "j_23675f49d25f",
     "j_236b70ef64e1",
     "j_239e31e58a9d",
     "j_23ad4a830521",
@@ -1918,7 +1919,6 @@
     "j_a09232479405",
     "j_a0952d6ba175",
     "j_a0dff5a9cf0f",
-    "j_a0e7fa426c94",
     "j_a0faa724a6b7",
     "j_a10c56bbdb39",
     "j_a151081c9bf5",
@@ -2428,6 +2428,7 @@
     "j_cdc60b84f9cd",
     "j_cdeeb38bc141",
     "j_ce1ce003ea71",
+    "j_ce1e2e1da9da",
     "j_ce2067ec59f2",
     "j_ce29b6b8fd23",
     "j_ce3065dc3b01",
@@ -2975,7 +2976,7 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3022
+   "rows": 3023
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
    "etag": "\"8840322a3ce92a1cef62c5895537fdb154e6a19008aebcab45acd02b58936f31\"",
