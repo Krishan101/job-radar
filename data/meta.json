@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"f07f4ca1dfab78c320e866aa926d2ebadac51ec63d8f4017a12f843c3669fb99\"",
+   "etag": "\"5ae5a88894f927af13cc39e9fb9df42eeb685df1d3f01232b6f6cf823faaf4c3\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -2874,6 +2874,7 @@
     "j_f6b67242c34d",
     "j_f6b8688feb53",
     "j_f6da6ba55abb",
+    "j_f6ddedd68dc8",
     "j_f6e9929d805d",
     "j_f703c4d42408",
     "j_f70d6e5a9964",
@@ -2974,10 +2975,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3021
+   "rows": 3022
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"8745aa1ec2791973fba47e6436a792fb377c29e48a9118aee4d48493d9b42427\"",
+   "etag": "\"a15474dfea9fda3fe7b3c5cc353a6b856a2d1ec418daa936c659eaffede7595c\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -7747,7 +7748,6 @@
     "j_f225c30b6aa2",
     "j_f25473d492ae",
     "j_f26a2eb48b6d",
-    "j_f26f708d8e4b",
     "j_f2711cf4aabc",
     "j_f2a10af7f462",
     "j_f2b92ccdb8a8",
@@ -7966,7 +7966,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5143
+   "rows": 5142
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"ec6c75442a766600f29dc57813e82080d697f38721ac5225c26562620edd974b\"",
@@ -12163,7 +12163,7 @@
    "rows": 935
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"e8c6aa58034e15d59ebaaacabf95c80e4544deb5163c6a11f8ef3bcefd93b32d\"",
+   "etag": "\"6306eacced730427d18b31f00a63b0716012dd9a27f49a5f1fd032ba4ad2a1a3\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -14757,6 +14757,7 @@
     "j_de93636dfe1b",
     "j_dee44ce462e5",
     "j_dee6d5fc2823",
+    "j_deea8621bd43",
     "j_deed88512275",
     "j_def898504702",
     "j_df4e6a4ba1fb",
@@ -15128,7 +15129,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 2988
+   "rows": 2989
   }
  },
  "version": 1
