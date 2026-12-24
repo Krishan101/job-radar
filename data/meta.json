@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"123e4e2f8cfb7297b037c71dae5674b8ace837ceadd174849f3a4c3c838a0433\"",
+   "etag": "\"3d5ed621cf24087714fdab751cc432b4d08340718729cd5baea4879bd19f558b\"",
    "job_ids": [
     "j_00158bad46b8",
     "j_0025333fbfc4",
@@ -961,6 +961,7 @@
     "j_5043787d0077",
     "j_5063115c7291",
     "j_5071f0a8a8aa",
+    "j_508ed1080ec2",
     "j_5090623e9838",
     "j_50c4103be0e7",
     "j_50cc4a4b8770",
@@ -1410,6 +1411,7 @@
     "j_74dce3002890",
     "j_74e848e853a2",
     "j_7525fea130b1",
+    "j_7543c32a2e5c",
     "j_754585651978",
     "j_755f94b3bde6",
     "j_7562b5777f74",
@@ -1441,6 +1443,7 @@
     "j_77a4b78e872f",
     "j_77a8b0f1c07c",
     "j_77b2c0d75e82",
+    "j_77b54f3d9bab",
     "j_77f176c9a7f2",
     "j_77f247889035",
     "j_77f70fa53bdb",
@@ -2968,10 +2971,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3015
+   "rows": 3018
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"614e529bb9a679c2e21bc45cdf9b0d85b74e91f2e344b46cd669d8d8ed6aa059\"",
+   "etag": "\"50758ffe17b3c240e27466ecb94d7e2c171f0b4799378c77705bf0192526bc71\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -3666,6 +3669,7 @@
     "j_1d8cda0bc0ea",
     "j_1d960f9343e0",
     "j_1d977d8cc352",
+    "j_1d9f0f57cc4b",
     "j_1da36577cbeb",
     "j_1db1a4fa328e",
     "j_1db96ea582ca",
@@ -3820,6 +3824,7 @@
     "j_267db1e14f5a",
     "j_267f9e10c670",
     "j_26afc2da16c3",
+    "j_26b49685db52",
     "j_26bbd7d05ead",
     "j_26c538f4a5a0",
     "j_26daa588d976",
@@ -5843,6 +5848,7 @@
     "j_8b5b27f95d4b",
     "j_8b5c28767ee9",
     "j_8b7682a0733a",
+    "j_8b8130dc902a",
     "j_8b8457285633",
     "j_8b8f5e4bc1a6",
     "j_8bb73df2fbe6",
@@ -7760,6 +7766,7 @@
     "j_f364af5eaa50",
     "j_f388b4520b81",
     "j_f3ade5960877",
+    "j_f3bb42f82f2e",
     "j_f3bc143e6c85",
     "j_f3c08dba2257",
     "j_f3c3dfef3717",
@@ -7960,7 +7967,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5143
+   "rows": 5147
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"a5a564a9265ffbc5ce36489df430e0a075122ab8d1ba484bce756bacf78892f5\"",
@@ -8068,7 +8075,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"607ae8b8473562c72bc3a79367343d038ad1faf20ed72d631de51e8bf51eb3ed\"",
+   "etag": "\"6e3019417d427c937589281481169aec433a009fd7a0f3ba12aef969026513aa\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -8081,7 +8088,6 @@
     "j_032da058e50d",
     "j_032ecd4d4334",
     "j_035860fac3b5",
-    "j_039fd021e137",
     "j_04c37f5f4100",
     "j_04d7203806bb",
     "j_0527cbb002a8",
@@ -8194,7 +8200,6 @@
     "j_352fa67adaea",
     "j_3555cbafcc72",
     "j_3594410da93a",
-    "j_36c2dc8b3139",
     "j_36eba1e17840",
     "j_378731eca938",
     "j_37a2666d5fd9",
@@ -8248,10 +8253,12 @@
     "j_51fb199b6f10",
     "j_52395784aedb",
     "j_52b98358dd71",
+    "j_5346e92b2477",
     "j_535c6d7820e8",
     "j_53a89c7b2aa6",
     "j_53f074a1df4a",
     "j_5473e9738382",
+    "j_54a59cc64d4f",
     "j_54c1977e24ce",
     "j_55020cd199d7",
     "j_56051f91f220",
@@ -8279,6 +8286,7 @@
     "j_65e6f00f189c",
     "j_660a05102311",
     "j_6698671bf7b5",
+    "j_6842fdb81dd6",
     "j_685e9ffad10b",
     "j_68691c1da3ea",
     "j_68dd31daf5b3",
@@ -8402,7 +8410,6 @@
     "j_aeba23e69dcb",
     "j_afd8045ef157",
     "j_b0056e665dbe",
-    "j_b02cd4c132db",
     "j_b05788c42f60",
     "j_b0e21ed96007",
     "j_b106ea69ffac",
@@ -8472,7 +8479,6 @@
     "j_d31524474ba1",
     "j_d325cf686127",
     "j_d3c92019c51f",
-    "j_d3dd12e255a0",
     "j_d435f61c2460",
     "j_d44b066fb712",
     "j_d61ca2ec532b",
@@ -8554,7 +8560,7 @@
     "j_ff9fdb923b2b",
     "j_ffa58d05ab32"
    ],
-   "rows": 529
+   "rows": 526
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"45fd5ad169d9f73d467751a73e64f892ef2660ff49b5b4c271dab3b462d08d09\"",
