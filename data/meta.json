@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"08f693a02117d47bc6d51afcc906925c4f2491b61931ddfecc88a3d6ec9622a8\"",
+   "etag": "\"6b1c4eaca45b888d1208e845821abde13d38934199aa6e8adf2d78dcaff554b6\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -1222,6 +1222,7 @@
     "j_65929f82f9e3",
     "j_65a48a4c5c27",
     "j_65c69a60fea9",
+    "j_65c754cd3d6a",
     "j_65c822820926",
     "j_65ca73c6ad49",
     "j_65eb04eaaef7",
@@ -2283,6 +2284,7 @@
     "j_c002bdbf52d9",
     "j_c0060a7a00c3",
     "j_c02068f6bf84",
+    "j_c028b305ebee",
     "j_c02e683dd7bc",
     "j_c03050f654a1",
     "j_c062784f80d0",
@@ -2986,10 +2988,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3035
+   "rows": 3037
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"e6f72b806aeff9ce8b2f44c934346d0f4492f02c42174f846919da1272597f7b\"",
+   "etag": "\"b86f94d08433bb2980b52b26136b921cd6d880bcfee5bccd140bbb05b564545c\"",
    "job_ids": [
     "j_0006fc2e3df9",
     "j_001b730a97ea",
@@ -4454,6 +4456,7 @@
     "j_43bb535b56b9",
     "j_43c1decaf934",
     "j_43c5a28fbd0f",
+    "j_43c8ee3a640a",
     "j_43d6e49725a4",
     "j_43dfa738e128",
     "j_43e58120f4ce",
@@ -5612,6 +5615,7 @@
     "j_7d4db43dd772",
     "j_7d4e6e1743e6",
     "j_7d5ca5cb04f5",
+    "j_7d617b34215f",
     "j_7d6266ba23bd",
     "j_7d8fe9b434ad",
     "j_7d9b1bad5061",
@@ -5782,6 +5786,7 @@
     "j_867033b5310a",
     "j_868b1a50aed7",
     "j_8690a7ef3830",
+    "j_869537552528",
     "j_869bd5c45e34",
     "j_86b1c77a7d4b",
     "j_86b82333250a",
@@ -6686,6 +6691,7 @@
     "j_b51d76f650c2",
     "j_b52be3cbb025",
     "j_b53404138a11",
+    "j_b547850c7dea",
     "j_b54a2de2dd88",
     "j_b55b2e46e7e1",
     "j_b56d99722519",
@@ -6910,6 +6916,7 @@
     "j_c0fcebc46245",
     "j_c0ff6ea31a36",
     "j_c1003e99b6d2",
+    "j_c10625912ea6",
     "j_c117ae8e65d1",
     "j_c122149ed06f",
     "j_c156cfdd5cc9",
@@ -8000,7 +8007,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5165
+   "rows": 5170
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"06397efceea202caa01c1d2feb720f7d7b45fe5a358f56c4ada162321789d913\"",
@@ -8106,7 +8113,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"1ce80ae0e27eec06fdddcd85c248252a96416527dc03bc8e693e560cf4720986\"",
+   "etag": "\"9aada6e62fc37106c516d07d06e689d944cc913c641f6814ddae1709c917bb56\"",
    "job_ids": [
     "j_0052381f020d",
     "j_005645a91b21",
@@ -8137,6 +8144,7 @@
     "j_1046454b659a",
     "j_110fa1727ea7",
     "j_11c0d458c3db",
+    "j_11fd97c32d8d",
     "j_12057a887fef",
     "j_12198c3a4d45",
     "j_12f53157b81a",
@@ -8207,7 +8215,6 @@
     "j_32538c71c925",
     "j_32f771fccac8",
     "j_3310a55c1d26",
-    "j_338011cc314a",
     "j_33eecf4d36e2",
     "j_3451da50e453",
     "j_36eba1e17840",
@@ -8226,6 +8233,7 @@
     "j_3fb11fcca551",
     "j_401407d85cdb",
     "j_4060de4213a6",
+    "j_40ada2173bb6",
     "j_40c60aebe503",
     "j_415134535509",
     "j_42b7b8feb4d1",
@@ -8429,6 +8437,7 @@
     "j_b5a4fd2d2659",
     "j_b688a7a1d169",
     "j_b73d25c7a6c6",
+    "j_b74f5d36739c",
     "j_b812b5d89df6",
     "j_b83c290e5e05",
     "j_b8bb77c3d6af",
@@ -8545,7 +8554,6 @@
     "j_fca573a42c31",
     "j_fcf83d566ce3",
     "j_fd06e23231ef",
-    "j_fdc916009d8d",
     "j_fdcd110f8679",
     "j_fe76d392ae61",
     "j_fe8f6862b809",
@@ -8554,7 +8562,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 477
+   "rows": 479
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"52a9d4ec195a2a05139a413d654b25259de84bf09d1878dabdd70aede3b36e92\"",
@@ -12202,7 +12210,7 @@
    "rows": 937
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"405baa221234715f381a610a71aaefc1ad09505e32ecf555f0b8d78ae59e46c4\"",
+   "etag": "\"5662fa9b029a164359db7d1ec22513bcd259cea44d008929cef95f6c242360a0\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -14483,6 +14491,7 @@
     "j_c0fb37594caa",
     "j_c0fdf9bba790",
     "j_c1003e99b6d2",
+    "j_c10625912ea6",
     "j_c122149ed06f",
     "j_c1258a313071",
     "j_c139a686156e",
@@ -15185,7 +15194,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 3007
+   "rows": 3008
   }
  },
  "version": 1
