@@ -8010,7 +8010,7 @@
    "rows": 5170
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"06397efceea202caa01c1d2feb720f7d7b45fe5a358f56c4ada162321789d913\"",
+   "etag": "\"ed31d9f1371c76f373f857a55dc90c67387bc076e7475d8b995729371f3cecbb\"",
    "job_ids": [
     "j_00b6d70a8ca0",
     "j_0350c93fa413",
@@ -8022,7 +8022,6 @@
     "j_15d6e3f8640e",
     "j_163a8ace1904",
     "j_166b756e2918",
-    "j_18a9d937cee6",
     "j_19dc99de53c5",
     "j_1d48e662670e",
     "j_1fae69ed8cdb",
@@ -8030,6 +8029,7 @@
     "j_26d878397fd1",
     "j_2748b29a1aad",
     "j_293dc1b36c2c",
+    "j_2b92630d5613",
     "j_2be0a6af1bcc",
     "j_2c7de0b7e7c8",
     "j_2ccc06df2a01",
@@ -8037,7 +8037,6 @@
     "j_31ec0e0ae782",
     "j_346931ce0289",
     "j_34b4b8f46a39",
-    "j_34c29da6c740",
     "j_41b013e1c985",
     "j_41de72e7d568",
     "j_4365206917dc",
@@ -8045,10 +8044,11 @@
     "j_4662e6b28076",
     "j_49baf68469b5",
     "j_4ad03c0563aa",
-    "j_4d3b78a99d27",
+    "j_4e91774b3ead",
     "j_54864aeefd76",
     "j_566067d6fc9d",
     "j_59554e22d094",
+    "j_5aceccf747a3",
     "j_601d94540519",
     "j_64384ed471c5",
     "j_6459633fbd02",
@@ -8077,17 +8077,17 @@
     "j_b7e8bc13bae5",
     "j_bb1b0d96e09a",
     "j_bb42af9a75be",
-    "j_bc8f338d3346",
     "j_bdde474684e5",
     "j_c396969208ca",
     "j_c41e48ce648c",
+    "j_c924f3a86a2e",
     "j_c926aa479723",
     "j_c962650a395b",
     "j_ca147d157a83",
-    "j_cabc11c6848c",
     "j_cca53b0ae48a",
     "j_cd37cacd5dc1",
     "j_ce795e4d023e",
+    "j_d40632ee5e3c",
     "j_d6e0fff3bbc9",
     "j_da86cb1f75ab",
     "j_daf0724deed0",
@@ -8098,7 +8098,6 @@
     "j_e254291dfcc5",
     "j_e27d4da7609d",
     "j_e55d80a5950b",
-    "j_e79f8dab25d9",
     "j_e83976149237",
     "j_ef93c69f987b",
     "j_f27d33dcf35d",
@@ -12208,7 +12207,7 @@
    "rows": 935
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"5662fa9b029a164359db7d1ec22513bcd259cea44d008929cef95f6c242360a0\"",
+   "etag": "\"a7b6327656b483d1a62218bf652a6f6e18b284bf3e91b643dd5585b188df1fac\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -13061,6 +13060,7 @@
     "j_4526d1bddfaa",
     "j_453d29e654ee",
     "j_4552e0836a2b",
+    "j_4553acbc7919",
     "j_45812cf7880f",
     "j_458161d6d8ec",
     "j_45a934772455",
@@ -15192,7 +15192,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 3008
+   "rows": 3009
   }
  },
  "version": 1
