@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"65c51dcbe92922a2e7e31a2d79eab4b80f9bee4af8f38ae22a145925c5dac83a\"",
+   "etag": "\"4ee3d5bca42b0c90f8d92d855cdbece95cee81d8a7b1123d0e351dd1a184025d\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -83,6 +83,7 @@
     "j_06c3e9046554",
     "j_072528ded4fe",
     "j_0728f50c88fd",
+    "j_075436028cea",
     "j_075806f09744",
     "j_075ba4a02b0c",
     "j_0776514d3662",
@@ -3102,10 +3103,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3151
+   "rows": 3152
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"fbbc63cf2c1fb361f4ede1f9cd0109813c7bd0490a71112d6b026172dd70258b\"",
+   "etag": "\"76bda5d6298ed872db47000563b6146ee152d399111ac01ec07288e8455253ea\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -3576,6 +3577,7 @@
     "j_131959a65f47",
     "j_132b6b75eeb3",
     "j_132eccac8862",
+    "j_133adf48abb1",
     "j_133d7299e349",
     "j_1341e848edda",
     "j_1341f28ddd3b",
@@ -7759,6 +7761,7 @@
     "j_e2010a95cca1",
     "j_e2300ccb68ef",
     "j_e27c0c2c95fc",
+    "j_e289047b665f",
     "j_e2bac9969b15",
     "j_e2c04f7cdb22",
     "j_e2c1969db966",
@@ -8293,10 +8296,10 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5341
+   "rows": 5343
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"2c1b36a58a771bc6ff9e91b99444d11d8c040eb888e7294352011666105926ac\"",
+   "etag": "\"aab16214127bc267df5057140044f461667a2e4d170ef87d8e41f033ddb144a2\"",
    "job_ids": [
     "j_0350c93fa413",
     "j_0a95ab060d4f",
@@ -8320,7 +8323,6 @@
     "j_31ec0e0ae782",
     "j_32ed5728ae3f",
     "j_32fbc8f1276a",
-    "j_3438afc9f42d",
     "j_346931ce0289",
     "j_34b4b8f46a39",
     "j_35622434796f",
@@ -8364,14 +8366,15 @@
     "j_a88b7bd6837c",
     "j_ad63b921e842",
     "j_ae9c6b46b258",
+    "j_afc34cf1f129",
     "j_b0a16747b6c5",
-    "j_b6ffca718f0b",
     "j_b7e8bc13bae5",
     "j_bb42af9a75be",
     "j_bdde474684e5",
     "j_bde659d54d3b",
     "j_bf140d25cfb7",
     "j_bfe879a5d34d",
+    "j_c41e48ce648c",
     "j_c8e2b35fa170",
     "j_c924f3a86a2e",
     "j_c962650a395b",
