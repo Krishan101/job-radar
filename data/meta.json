@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"5662b40f0f2a88ced0d74b1edb4fddd7b768c137f5a62fbead80d86a140172b2\"",
+   "etag": "\"cee3bdf9b4cf97a258e74ed849623957d842334d8d3a9b7594e76994aa1ab8dc\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -2073,7 +2073,6 @@
     "j_a1e84fe5703b",
     "j_a1fb1cdbc5bf",
     "j_a2051d99663c",
-    "j_a211f21ccf0e",
     "j_a2129c048379",
     "j_a24b00defbd4",
     "j_a260f5381d20",
@@ -3195,7 +3194,7 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3243
+   "rows": 3242
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
    "etag": "\"e46e2290b4bc82a969294067b9c2918cc812789b882407fe1ec48536d4ba8e17\"",
@@ -8725,7 +8724,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"a2844697c9429d42c8f3010ae3035c82f76307f7d1d71b71b7e601c4d73f389b\"",
+   "etag": "\"6e69b1951096692afd03eec3a603a23383fb5d516e6bba19ba8521ecae35f0b7\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -8771,6 +8770,7 @@
     "j_19c7d32846a6",
     "j_1a75d252b136",
     "j_1b327c899350",
+    "j_1b6ef7672123",
     "j_1c1e3762a355",
     "j_1c8f3878c918",
     "j_1ea6150b33a8",
@@ -8953,6 +8953,7 @@
     "j_887f7fdbaa2b",
     "j_88bf961b4f6b",
     "j_898d499c8e09",
+    "j_8a3912ea8c59",
     "j_8b30ed1f9a20",
     "j_8b5e45845359",
     "j_8bf72ff79d4d",
@@ -8971,7 +8972,6 @@
     "j_92fdfe128bf3",
     "j_935e30f42c51",
     "j_9391733f14d1",
-    "j_93f6cb0dde3b",
     "j_94700152445f",
     "j_94779f0d1171",
     "j_947bd8f03b37",
@@ -9106,6 +9106,7 @@
     "j_f502361ba701",
     "j_f5606205fc26",
     "j_f788808f1aa6",
+    "j_f9a95247471c",
     "j_fbb1949d9273",
     "j_fc1b1c82ab7e",
     "j_fc498e4d2e77",
@@ -9121,7 +9122,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 417
+   "rows": 419
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"2420f3a3bafaac3b0039ab78473ee889a333ad21a791d7b905c20cb2694d4da2\"",
