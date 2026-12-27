@@ -8940,18 +8940,22 @@
    "rows": 5724
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"53c400b2a3258964270313949271b89d310c8a5f4be27445ec151915b4e906aa\"",
+   "etag": "\"f0ce13d300c8fd076e72c5c23245c98eb05b403fca7c9ffddf99e303bcaae16d\"",
    "job_ids": [
     "j_00b6d70a8ca0",
     "j_017098b35ada",
     "j_02b98c5c6a61",
     "j_043d47bf1aaa",
+    "j_077b73416301",
     "j_0a0a5469bcdb",
     "j_0a120268b8fd",
+    "j_0b576c9cef1e",
     "j_103429b2c97c",
     "j_106cf98649e6",
     "j_10df1da4b99d",
     "j_12af543b206a",
+    "j_17e4218aadba",
+    "j_1acd77f6189b",
     "j_1e2af5d27ffa",
     "j_1f855caee011",
     "j_27eb5b24051a",
@@ -8961,7 +8965,6 @@
     "j_2e6f12e3f95f",
     "j_2f688d7fd4da",
     "j_34c29da6c740",
-    "j_35622434796f",
     "j_3b3f933e46bb",
     "j_3c3ea5026c3e",
     "j_4224fe87fe56",
@@ -8973,16 +8976,16 @@
     "j_4aed1365a391",
     "j_4b18c9ea1a3f",
     "j_51d029968f38",
+    "j_521b8c7e15e4",
     "j_53f6ab0daffd",
     "j_54318c8c0097",
-    "j_54864aeefd76",
     "j_54d7984429c1",
     "j_551eebd30ddd",
     "j_5872aa3e9536",
     "j_6220bf5c200b",
     "j_63b9e4c63e05",
-    "j_66281c44938d",
     "j_6a54fc70e9c2",
+    "j_6aa2f38178fd",
     "j_6bd3f4ebfb50",
     "j_6e714bdf27a7",
     "j_73042e0d5f4c",
@@ -9009,7 +9012,6 @@
     "j_afcd78a39072",
     "j_b564867822e8",
     "j_b9f855541af9",
-    "j_bf140d25cfb7",
     "j_c41e48ce648c",
     "j_c4bd75ce2b35",
     "j_c6ae583a65f3",
@@ -9027,9 +9029,7 @@
     "j_ecef6906c5fd",
     "j_f0b20de533ad",
     "j_fbcc073956b2",
-    "j_fc4ac531ee9d",
-    "j_fea7c81ae467",
-    "j_ff04c85418ea"
+    "j_fc4ac531ee9d"
    ],
    "rows": 100
   },
@@ -13117,7 +13117,7 @@
    "rows": 946
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"2d30cf77a4a96a21e2c35db92e2641303c32ba2f1e93d090022bb9d3cbbda8b5\"",
+   "etag": "\"2d64fb5862ea45dee1ba5f3bffee2d9a2ac72c4d7294f2890b76db99e7f9c177\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -14096,6 +14096,7 @@
     "j_4c5fd3e4069b",
     "j_4c65a22a0f75",
     "j_4c7685c23f42",
+    "j_4c8e0036c625",
     "j_4c94f0f4d48a",
     "j_4c96aea22bd0",
     "j_4ca47290168a",
@@ -14607,6 +14608,7 @@
     "j_77bca460a255",
     "j_7801529d1c10",
     "j_7806c98a7b72",
+    "j_780901e4bb80",
     "j_780cdde81118",
     "j_781293bf9e86",
     "j_782b4c0a57ac",
@@ -15038,6 +15040,7 @@
     "j_9b60e56400be",
     "j_9b8ae5c4fc17",
     "j_9b9ebf4f7ce0",
+    "j_9bb5b1eac654",
     "j_9bdf84092dde",
     "j_9c0657e79394",
     "j_9c1db1784fa6",
@@ -15438,6 +15441,7 @@
     "j_bd764a88d568",
     "j_bd7fd6c3b0de",
     "j_bd7fee896a6c",
+    "j_bdb534603f1f",
     "j_bdcbe6aecbd9",
     "j_bdd15e2eb35f",
     "j_bdf959a5f263",
@@ -16206,7 +16210,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 3114
+   "rows": 3118
   }
  },
  "version": 1
