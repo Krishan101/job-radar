@@ -8942,7 +8942,7 @@
    "rows": 5725
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"80ea02676b963a67bffea91ec4175d9d8a9e06084dbe6bbeb8b3957b9acf9d7f\"",
+   "etag": "\"8a6add8d8f97bf0551800fabf3f684c5c83f2cbde1ac70a2c0e1816c43a54c45\"",
    "job_ids": [
     "j_00b6d70a8ca0",
     "j_017098b35ada",
@@ -8971,6 +8971,7 @@
     "j_2e6f12e3f95f",
     "j_2f688d7fd4da",
     "j_33b85b2cd9f6",
+    "j_351dc55cc29b",
     "j_38d80e089ca9",
     "j_3c3ea5026c3e",
     "j_42c50a6b753c",
@@ -8987,7 +8988,6 @@
     "j_6220bf5c200b",
     "j_63b9e4c63e05",
     "j_652525b62b61",
-    "j_6a54fc70e9c2",
     "j_6aa2f38178fd",
     "j_6bd3f4ebfb50",
     "j_6e714bdf27a7",
@@ -8996,10 +8996,10 @@
     "j_79720edbdacd",
     "j_7b94d4896f5e",
     "j_848206cf6a7c",
-    "j_8520b4c634e1",
     "j_8bdfe4457737",
     "j_8d556bf6951c",
     "j_8e7abb722ebd",
+    "j_9102c5f8695f",
     "j_975441547563",
     "j_987249a9a9a6",
     "j_9be51c17693b",
@@ -9034,7 +9034,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"7a9d9ceb292c3eba84c776d7861c7fe0ccec6d78984f44372f35fba2ee51b33b\"",
+   "etag": "\"842667a3937ef29c1c661a4a672f76ceb98a6a908a53190027f9ff359153e788\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -9061,7 +9061,6 @@
     "j_1046454b659a",
     "j_110fa1727ea7",
     "j_117a5c89295b",
-    "j_11fd97c32d8d",
     "j_12057a887fef",
     "j_12198c3a4d45",
     "j_12a28e011d11",
@@ -9289,7 +9288,6 @@
     "j_92fdfe128bf3",
     "j_935e30f42c51",
     "j_9391733f14d1",
-    "j_93f6cb0dde3b",
     "j_94700152445f",
     "j_947bd8f03b37",
     "j_95de65bbb3d4",
@@ -9442,6 +9440,7 @@
     "j_fc721e1d7c28",
     "j_fcf83d566ce3",
     "j_fd06e23231ef",
+    "j_fdc916009d8d",
     "j_fdcd110f8679",
     "j_fe76d392ae61",
     "j_fe8f6862b809",
@@ -9449,7 +9448,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 436
+   "rows": 435
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"c1e6a244be78e8fa2e264d596f6856d38a796f5f4a1c34008124800e84f2efea\"",
@@ -12280,7 +12279,7 @@
    "rows": 693
   },
   "vanshb03/New-Grad-2027/.github/scripts/listings.json": {
-   "etag": "\"23b65d5f93fb94bc0c3a1e433e003f713b7acecc650565ff96f3078146001c24\"",
+   "etag": "\"4910e747b92b2f57916b2514faed7e7cae6e22eb8f9b0f5446c29eea26d3a324\"",
    "job_ids": [
     "j_0022d2e2c0aa",
     "j_009734afbadf",
