@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"f3025e8893db5ba158f1f385a751b8c8b16c0df8ad2cb4df9a78f9b457b5176c\"",
+   "etag": "\"ec1dbe3fa4d6d55dead97f107e571b9a61db9dcc39717073ace6e32db1ffc461\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -267,6 +267,7 @@
     "j_1460258411c3",
     "j_148393cb5ed2",
     "j_1489e48a1afa",
+    "j_148c9e9e7d8d",
     "j_148da9661926",
     "j_149e126df083",
     "j_14a474e4c74e",
@@ -3365,10 +3366,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3413
+   "rows": 3414
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"672a4966996df0e15b688d90615b09f997b36cb20b2e61a267b8d5832e8baa8b\"",
+   "etag": "\"5b6261e2f9d4188a1b84053f8de01ec29b99fd4b5d47b8a22fc3e38795ec929a\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -5049,7 +5050,6 @@
     "j_4748287a12e3",
     "j_475533b9a997",
     "j_4762e00815be",
-    "j_4769723be0bc",
     "j_47746292e471",
     "j_4782230c5fca",
     "j_47830a38124b",
@@ -7365,6 +7365,7 @@
     "j_b1b1012d6ae0",
     "j_b1ccc6ebd1dd",
     "j_b1cd7ee386e3",
+    "j_b1d0d4beddc1",
     "j_b1d3db624e4a",
     "j_b1dac42501db",
     "j_b1e55091fd82",
@@ -9035,7 +9036,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"99b9949fc76af576f098b05377e562fd53b8abb47db65f6a333fbb0580ae336d\"",
+   "etag": "\"aad2f60e1ebfe4c2afdb1f4f0ae3bb3dd701617adcf63d36c4b81cb1632d3139\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -9117,7 +9118,6 @@
     "j_302d4085ac90",
     "j_31133f020e9e",
     "j_31c336d9cc3c",
-    "j_32f771fccac8",
     "j_3310a55c1d26",
     "j_340c131aa64f",
     "j_3451da50e453",
@@ -9449,7 +9449,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 435
+   "rows": 434
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"788527434b69fc6e0045f6df904b67ef5f801b30c7fe7c1c4dbbdc5b9e618630\"",
