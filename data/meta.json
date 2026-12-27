@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"499e72f95de25399603ce172c938cc3eb4da750dd3a08e54acce6b1fb23f8f6e\"",
+   "etag": "\"76edd17fe36ce9cb13464c505d05817f2cb511c8ba21d75f148991dbc2fed59c\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -3361,7 +3361,7 @@
    "rows": 3406
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"b060bd082f7c99a18a3c3b6e10e5f250c8c6761f766b0497797b46cf7e75808f\"",
+   "etag": "\"48e15ff86421b47fc1c497049588db0a602caa319625c88d97225ae7ce97ab2b\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -9016,7 +9016,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"14401bc67b28ee51577a04187f497c267c58a103f236e857c578bb20c276e7c4\"",
+   "etag": "\"d1f4f6ef0297ed623ef2a0123103b5c8e540373778fe2defcd638ed254d1d05b\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -9177,6 +9177,7 @@
     "j_5ac6e49a94cb",
     "j_5af8937e2752",
     "j_5b24a6aa93be",
+    "j_5b6c29052612",
     "j_5badb70c6d72",
     "j_5c0fd26142b8",
     "j_5c4d11acc3ff",
@@ -9438,7 +9439,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 443
+   "rows": 444
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"788527434b69fc6e0045f6df904b67ef5f801b30c7fe7c1c4dbbdc5b9e618630\"",
