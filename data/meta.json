@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"488f2ac036cb436640e724ef9829db72aa7cee63204fe6c7307f58f3a48bd76b\"",
+   "etag": "\"8f42d73e853b684f9e40a84f4f5f2bce3d14f8fd49f718eecc352602f4e3a17f\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -862,6 +862,7 @@
     "j_40ada2173bb6",
     "j_40b3c6674956",
     "j_40bef7584a97",
+    "j_40cb8c97b2de",
     "j_40df55cf2092",
     "j_40fa23f80501",
     "j_40fc177029ab",
@@ -1834,6 +1835,7 @@
     "j_87219a941cb6",
     "j_8722184e2fbc",
     "j_872513487966",
+    "j_873391c1e6a6",
     "j_875cb0986f8c",
     "j_877782d08bae",
     "j_879901187371",
@@ -3361,7 +3363,7 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3409
+   "rows": 3411
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
    "etag": "\"aef7afcbc6e6cc582c009b3ead13ef31b958edf5d17db0aad2404e2754cc076c\"",
@@ -9034,7 +9036,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"b0e9f35210d6811c5d2094e9d4eb4d14f2282c4bb51afe8c63f0a5c5f92baca3\"",
+   "etag": "\"16592b9c619b7136e65a0d8444976a7ba78757ebf6b27cf8cd5a38467f64b29a\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -9061,6 +9063,7 @@
     "j_1046454b659a",
     "j_110fa1727ea7",
     "j_117a5c89295b",
+    "j_11fd97c32d8d",
     "j_12057a887fef",
     "j_12198c3a4d45",
     "j_12a28e011d11",
@@ -9302,6 +9305,7 @@
     "j_a23257af57d7",
     "j_a2a271659067",
     "j_a31de5df5088",
+    "j_a40093fdaca9",
     "j_a4ff4c36166f",
     "j_a5570c9a58c9",
     "j_a665b925f6b2",
@@ -9430,7 +9434,6 @@
     "j_fc721e1d7c28",
     "j_fcf83d566ce3",
     "j_fd06e23231ef",
-    "j_fdc916009d8d",
     "j_fdcd110f8679",
     "j_fe76d392ae61",
     "j_fe8f6862b809",
@@ -9438,7 +9441,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 425
+   "rows": 426
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"788527434b69fc6e0045f6df904b67ef5f801b30c7fe7c1c4dbbdc5b9e618630\"",
