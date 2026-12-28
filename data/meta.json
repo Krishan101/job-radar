@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"86e075a4df6eaa7dc6c2a294e708cce668c3af604e55ae42cc923cb0bb5715a0\"",
+   "etag": "\"6f02ff2758ca3da3aa28fd06aa386d395c77ba3f07f6811a87064b2ae92979ae\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -398,7 +398,6 @@
     "j_1c5c6ede8dd2",
     "j_1c824c0a6849",
     "j_1cb69728a4b8",
-    "j_1cc3ff9f60db",
     "j_1cd2b98e05a3",
     "j_1cfb2a452603",
     "j_1d021c4201d3",
@@ -445,7 +444,6 @@
     "j_21445b6103d8",
     "j_21604a36ab4a",
     "j_217e9d1d129a",
-    "j_2182f957971b",
     "j_218c86ee6aae",
     "j_21bb7c40e7ff",
     "j_21edf40390cc",
@@ -2307,7 +2305,6 @@
     "j_abba3183c404",
     "j_abc7c91549b8",
     "j_abc800968833",
-    "j_abe59af78946",
     "j_ac054c5ce091",
     "j_ac0832fcf6a6",
     "j_ac1bda2d008e",
@@ -3371,10 +3368,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3419
+   "rows": 3416
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"06ac181a041ef4ef3ad44c57d0fc87de81a0e5a7f6fe47725a52ac9e8249f792\"",
+   "etag": "\"73dfe947ae86aa9577124b3947c9fdb95f79c6407b769951417239518042178d\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -3721,7 +3718,6 @@
     "j_0cc0bd5ecfb1",
     "j_0cc2d22c951a",
     "j_0cdc4f0b1aa4",
-    "j_0cdee8cd0cdd",
     "j_0ce4973107c4",
     "j_0ce5c876fde4",
     "j_0ce9568455d2",
@@ -5529,7 +5525,6 @@
     "j_5d01085481f6",
     "j_5d044ccc2342",
     "j_5d28524cd825",
-    "j_5d3148d20d6f",
     "j_5d36ff763074",
     "j_5d51cdefae49",
     "j_5d76bae66e49",
@@ -8486,7 +8481,6 @@
     "j_e7f7fc9944f9",
     "j_e7f8dac5b40a",
     "j_e8028cb36ef8",
-    "j_e8098de79dd1",
     "j_e82ace166414",
     "j_e82cc331f235",
     "j_e830b70342cf",
@@ -8960,10 +8954,10 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5756
+   "rows": 5753
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"b1bff3b584be1438161074dee4cc311896475d65342c7680edf79fc252f7481e\"",
+   "etag": "\"064620cce4eb2ed4144af6b7eaec01a9d55a8f53aa2d17a2f540cd16d6a9577d\"",
    "job_ids": [
     "j_00b6d70a8ca0",
     "j_077b73416301",
