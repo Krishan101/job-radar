@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"fd054faf8cfa844ea64458cadd21723622f737e19b80a74e954cfcd3c4148559\"",
+   "etag": "\"eb46320f4ed608d3f659f73dd235251904bff732d8a106c4f63b9964d81f1068\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -2204,7 +2204,6 @@
     "j_a34a951d63f0",
     "j_a35d7ec6a540",
     "j_a36d4691a11a",
-    "j_a374c9482204",
     "j_a3804df07f6d",
     "j_a3a52243f50e",
     "j_a3a5ee3bb6d9",
@@ -3372,10 +3371,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3420
+   "rows": 3419
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"844a38ae7fe0cfd03acd7028a77f9f041764fa77ada0274b44ccd5850bb47e48\"",
+   "etag": "\"e6d8a1dd22e7e471552e87df23e4974a895ea4bd21168a2333bb208fe0ff4e05\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -5288,7 +5287,6 @@
     "j_51f4932f5ef6",
     "j_51f59b8fc987",
     "j_5204f435139d",
-    "j_520709bbc075",
     "j_520f198bee21",
     "j_5210a73ae7ac",
     "j_521e3805667b",
@@ -8958,7 +8956,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5738
+   "rows": 5737
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"4c1f2a13a72954007315c34eae8b60fbac0dc6ccfa11f975b58052126e836d1e\"",
@@ -9055,7 +9053,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"f4eb121a632288e286f748309f0818c49ec1aad6b1ff115643c8ce87e6cd334a\"",
+   "etag": "\"23c66e9e05e32577ff54e969dd45ccd17f2be0d5d7a14512eae310b37765d6fa\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -9079,9 +9077,9 @@
     "j_0c34cf1d5db4",
     "j_0dc1d0144afa",
     "j_0e1e8a6f471a",
-    "j_1046454b659a",
     "j_110fa1727ea7",
     "j_117a5c89295b",
+    "j_11fd97c32d8d",
     "j_12057a887fef",
     "j_12198c3a4d45",
     "j_12a28e011d11",
@@ -9139,7 +9137,6 @@
     "j_31133f020e9e",
     "j_31c336d9cc3c",
     "j_3310a55c1d26",
-    "j_338011cc314a",
     "j_340c131aa64f",
     "j_3451da50e453",
     "j_36c2dc8b3139",
@@ -9190,6 +9187,7 @@
     "j_4efa8a5c4cf4",
     "j_4f37d2b67660",
     "j_4f649ada991c",
+    "j_50d29bae5288",
     "j_51fb199b6f10",
     "j_5346e92b2477",
     "j_5473e9738382",
@@ -9453,7 +9451,6 @@
     "j_fc721e1d7c28",
     "j_fcf83d566ce3",
     "j_fd06e23231ef",
-    "j_fdc916009d8d",
     "j_fdcd110f8679",
     "j_fe76d392ae61",
     "j_fe8f6862b809",
