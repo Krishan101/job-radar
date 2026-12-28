@@ -3409,7 +3409,7 @@
    "rows": 3454
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"17e25f885567695535a5fa3ae4c993f90e60d236c1b7df3e1bc12b309705b9b4\"",
+   "etag": "\"30bdfbd96d370ac944f4acb1ea21dfdbd1f6242d066acbabcc4a52cbcf152654\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -4143,7 +4143,6 @@
     "j_1c652546abbe",
     "j_1c6e53221727",
     "j_1c707cb9a9fa",
-    "j_1c72058562f5",
     "j_1c74a247cfa8",
     "j_1c78b8350bf4",
     "j_1c7d1caadb38",
@@ -6593,7 +6592,6 @@
     "j_8b3e84dc68ca",
     "j_8b4fa0996a27",
     "j_8b5521841a6c",
-    "j_8b574f0bc54a",
     "j_8b5b27f95d4b",
     "j_8b5c28767ee9",
     "j_8b7682a0733a",
@@ -9049,10 +9047,10 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5809
+   "rows": 5806
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"76429b6130e274068a394a23bde47ee36547167da18a54b2b9e979b736ba3043\"",
+   "etag": "\"e761d23d61f81e80a66d986d649febfde832b1e2503efdb046770a525d7006ed\"",
    "job_ids": [
     "j_00b6d70a8ca0",
     "j_024f84af9610",
@@ -9084,10 +9082,11 @@
     "j_39c01fbc8c77",
     "j_3a9f970c0c6e",
     "j_3c3ea5026c3e",
+    "j_40a11fe11c68",
     "j_4677b8e27236",
+    "j_496adacc4d03",
     "j_521b8c7e15e4",
     "j_54864aeefd76",
-    "j_54d7984429c1",
     "j_56d0f8c15683",
     "j_5b03bfd3204a",
     "j_5fa6ae2615c3",
@@ -9118,19 +9117,18 @@
     "j_98fb4e27cda5",
     "j_9ced343c9e77",
     "j_a15283381e8f",
-    "j_a197d8e468e3",
     "j_a7125127192f",
     "j_a812b3990c35",
     "j_a8216e9e3b24",
     "j_aac0bb4d2c96",
     "j_ac8fa4076ff6",
+    "j_ad660bc05591",
     "j_ae03169d79f9",
     "j_af64f31bc4a4",
     "j_b104e1d65b70",
     "j_b564867822e8",
     "j_b9f855541af9",
     "j_bb8587dc0b59",
-    "j_bea58db0b9e2",
     "j_c4bd75ce2b35",
     "j_c6ae583a65f3",
     "j_cdcbb0494d51",
@@ -9149,7 +9147,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"360ed8f18013d4952435961f0ed663576b54612a198d9ae7b0b853b386e9c7bf\"",
+   "etag": "\"d9e86651210e4f4ed2acf7a5129304bf56dd96597a825c29ef281ed55e988fe0\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -9210,7 +9208,6 @@
     "j_294982a3f30a",
     "j_29693669f889",
     "j_298666474bab",
-    "j_29c4c3854b19",
     "j_29ddc8381fbe",
     "j_2a033da03459",
     "j_2a139f4d4f96",
@@ -9294,7 +9291,6 @@
     "j_5f40ba538558",
     "j_5f796d367663",
     "j_5fb003a0d1fd",
-    "j_6009beb1342e",
     "j_60fb37273c17",
     "j_61e66d37a853",
     "j_6282087231fb",
@@ -9374,7 +9370,6 @@
     "j_905f6a10b5fc",
     "j_90942c4e9822",
     "j_90b3ab7238e3",
-    "j_91eef5bc4dba",
     "j_92fdfe128bf3",
     "j_935e30f42c51",
     "j_9391733f14d1",
@@ -9384,6 +9379,7 @@
     "j_95de65bbb3d4",
     "j_95ff300407af",
     "j_967cc6801b70",
+    "j_968073ebc022",
     "j_96a1f483402f",
     "j_97cc1967539f",
     "j_97ee0c40b631",
@@ -9436,7 +9432,6 @@
     "j_bb573b729fdb",
     "j_bb577dd31990",
     "j_bbc353b134b8",
-    "j_bce58eb18879",
     "j_bd5843da5607",
     "j_bfd9effbfd61",
     "j_bfdc8f620f33",
@@ -9530,7 +9525,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 399
+   "rows": 396
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"c1e6a244be78e8fa2e264d596f6856d38a796f5f4a1c34008124800e84f2efea\"",
@@ -12361,7 +12356,7 @@
    "rows": 693
   },
   "vanshb03/New-Grad-2027/.github/scripts/listings.json": {
-   "etag": "\"96a5ce6521e30fd802c3bb438d49083cc2134ac9369ef4718d5bf0c0bd8338ed\"",
+   "etag": "\"1fbec15f2a642a2ef1916a363ecb6e0dfbe34b741ceb54e5820590f7a2228e5c\"",
    "job_ids": [
     "j_0022d2e2c0aa",
     "j_009734afbadf",
@@ -12381,6 +12376,7 @@
     "j_0436927e2a0d",
     "j_04ec411b4e80",
     "j_0566a6925a2a",
+    "j_05e87c19757b",
     "j_0619e99b23c1",
     "j_0663f94fd133",
     "j_07fa2b3797e3",
@@ -13290,7 +13286,7 @@
     "j_ff2dd91534b0",
     "j_ffa24a668abe"
    ],
-   "rows": 950
+   "rows": 951
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
    "etag": "\"4c597935fde59d5bcc8dae922a3f990d79a8b98d74ebc3699c5300e189e556bd\"",
