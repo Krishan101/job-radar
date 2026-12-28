@@ -3374,7 +3374,7 @@
    "rows": 3419
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"f898058f02edf63cc8c582fc5e5c9b9a6d0c2af525602253c3963d5c86c974fa\"",
+   "etag": "\"a0995882882090180d9e01505e209e26bb6fde9a6689d90ffe6a9932448cc1e7\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -8302,6 +8302,7 @@
     "j_df4885f793b9",
     "j_df63100ff1ce",
     "j_df6711d82c8c",
+    "j_df745d889733",
     "j_df8549a7730b",
     "j_df9d8a6d70f3",
     "j_df9e93be6b3d",
@@ -8965,7 +8966,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5748
+   "rows": 5762
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"ad09766fe3afe05612bf5fd4cc6dd4e4595f50ee9c25cc7950bb8dc2ff79056b\"",
