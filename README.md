@@ -6,7 +6,7 @@ New internship and new-grad tech postings, collected every 15 minutes from 8 com
 
 | Date | New | Internships | Full-time | Applied |
 |---|---|---|---|---|
-| [2026-12-29](jobs/2026-12-29.md) | 182 | 86 | 96 | 0 |
+| [2026-12-29](jobs/2026-12-29.md) | 183 | 87 | 96 | 0 |
 | [2026-12-28](jobs/2026-12-28.md) | 349 | 186 | 163 | 0 |
 | [2026-12-27](jobs/2026-12-27.md) | 137 | 77 | 60 | 0 |
 | [2026-12-26](jobs/2026-12-26.md) | 667 | 392 | 275 | 0 |
