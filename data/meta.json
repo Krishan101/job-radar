@@ -9104,11 +9104,12 @@
    "rows": 5824
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"61ecad929e37a78234ad5af2efe7cd44e4d6b3073583757ccf0fc01532c69219\"",
+   "etag": "\"2e35c89b11ad025a6d11dc0c63be726866303b311506713df0a630d15cddad4d\"",
    "job_ids": [
     "j_0060108ca37a",
     "j_024f84af9610",
     "j_03ebf9cee477",
+    "j_041f4e9aa957",
     "j_0532a80e64a1",
     "j_07c558fe8dcd",
     "j_0a710db35964",
@@ -9118,7 +9119,6 @@
     "j_17e4218aadba",
     "j_1868de068fe0",
     "j_18c1b14ad31a",
-    "j_1e2af5d27ffa",
     "j_1f855caee011",
     "j_2341888f98dd",
     "j_2489a91defe8",
@@ -9153,7 +9153,6 @@
     "j_6b7aa2e05df1",
     "j_6d789cd9cb80",
     "j_6e714bdf27a7",
-    "j_786671c0564e",
     "j_7a6dfb218e12",
     "j_7bbe33927d40",
     "j_8182f3d19988",
@@ -9164,8 +9163,8 @@
     "j_928658b58241",
     "j_94f6c8c916a2",
     "j_95ea44582141",
-    "j_975441547563",
     "j_983e67800f46",
+    "j_98fb4e27cda5",
     "j_9ced343c9e77",
     "j_9f99206ea3f5",
     "j_a027b8ade067",
@@ -9177,6 +9176,8 @@
     "j_ac8fa4076ff6",
     "j_ac95608c9e5e",
     "j_acf969f59ae8",
+    "j_ad7fc6c7e0ab",
+    "j_ae3dc3775f82",
     "j_af64f31bc4a4",
     "j_b104e1d65b70",
     "j_bb8587dc0b59",
@@ -9194,8 +9195,7 @@
     "j_fa2b669fea4f",
     "j_fb09acd1fdf6",
     "j_fb4ab0476f8d",
-    "j_fd12942706b3",
-    "j_ff566120855b"
+    "j_fd12942706b3"
    ],
    "rows": 100
   },
