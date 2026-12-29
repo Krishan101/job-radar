@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"9732a12b62ef449d92db719719250a723a72a91b489d8ac3031a44281973a7d0\"",
+   "etag": "\"2d0868487ae0a285a300e91f6ab5098233d725693b6361e60732776e69038a3a\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -943,6 +943,7 @@
     "j_44bf768ac700",
     "j_44cf6abd453d",
     "j_44d71250ec2e",
+    "j_44e14ea77a63",
     "j_44f689ec11d1",
     "j_44fc9914fb97",
     "j_4500b985942f",
@@ -3451,7 +3452,7 @@
    "rows": 3496
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"6be5c02e1d70285bba8c1f73e984f7d9b40ce61574b1f18e29741aaf59816f4b\"",
+   "etag": "\"7bcd8245e8ace88290f34c3662577ed866af0df557cf8f20a5ebc9f9a8c0e22b\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -4163,7 +4164,6 @@
     "j_1b266921907c",
     "j_1b28274d8786",
     "j_1b38d5557ae3",
-    "j_1b3e13f31844",
     "j_1b3e28680b33",
     "j_1b4ad79884b6",
     "j_1b52b3342bdd",
@@ -9112,7 +9112,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5830
+   "rows": 5829
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"f070239217bd38252aadb9abf12dbfb0ea64837b665948828ed4dfef63b0a6d9\"",
@@ -9212,7 +9212,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"22aea9ef26fb9ca79ad7adfc7f6bb1ed6a714291360d8c9748cbd95eb9b02323\"",
+   "etag": "\"ec61b97821b607a0500d19dbcb8f465ab62934a74df69294de2964cf75386046\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_0052381f020d",
@@ -9237,16 +9237,15 @@
     "j_0bd3ca925d5a",
     "j_0bf884981923",
     "j_0c34cf1d5db4",
-    "j_0e1e8a6f471a",
     "j_110fa1727ea7",
     "j_117a5c89295b",
+    "j_11fd97c32d8d",
     "j_12057a887fef",
     "j_12198c3a4d45",
     "j_12a28e011d11",
     "j_12f53157b81a",
     "j_13da2d91b222",
     "j_16c00fb73e02",
-    "j_16ffa0da6f52",
     "j_1720f73c15bb",
     "j_172f58dbf512",
     "j_180c0af05c0c",
@@ -9283,6 +9282,7 @@
     "j_302d4085ac90",
     "j_31133f020e9e",
     "j_31c336d9cc3c",
+    "j_338011cc314a",
     "j_340c131aa64f",
     "j_3451da50e453",
     "j_36c2dc8b3139",
@@ -9355,7 +9355,6 @@
     "j_60fb37273c17",
     "j_61e66d37a853",
     "j_6282087231fb",
-    "j_649738feac22",
     "j_65536db9736b",
     "j_65a48a4c5c27",
     "j_660a05102311",
@@ -9370,7 +9369,6 @@
     "j_6c5985349286",
     "j_6c7bde101649",
     "j_6d9166e82dff",
-    "j_6d9ef4ee82a6",
     "j_6dd41b489a6e",
     "j_6f506e861bfd",
     "j_70cd9a4e1bf7",
@@ -9426,7 +9424,6 @@
     "j_8dae38f365d9",
     "j_902131cdb1bf",
     "j_90245087238d",
-    "j_905f6a10b5fc",
     "j_90942c4e9822",
     "j_90b3ab7238e3",
     "j_92fdfe128bf3",
@@ -9470,6 +9467,7 @@
     "j_af70a70855dc",
     "j_b0056e665dbe",
     "j_b05788c42f60",
+    "j_b079255fad64",
     "j_b0d9fd9243c3",
     "j_b170006cf952",
     "j_b27b518d4d6a",
@@ -9487,7 +9485,6 @@
     "j_bb4404d9e208",
     "j_bb45c88e6d6e",
     "j_bb4d0104d70e",
-    "j_bb573b729fdb",
     "j_bb577dd31990",
     "j_bbc353b134b8",
     "j_bd5843da5607",
@@ -9501,7 +9498,6 @@
     "j_c3ac1acfe1da",
     "j_c49415f31005",
     "j_c4ed02c872cf",
-    "j_c571a37b6d7a",
     "j_c5ab8a731b79",
     "j_c63d7ccff049",
     "j_c8299d811476",
@@ -9517,7 +9513,6 @@
     "j_d31524474ba1",
     "j_d325cf686127",
     "j_d36fce633b6c",
-    "j_d3c92019c51f",
     "j_d684ca51c5de",
     "j_d69dbaf373b8",
     "j_d7719c2b0278",
@@ -9530,6 +9525,7 @@
     "j_dee8e2a77feb",
     "j_df4a4b05e160",
     "j_dfdb5b9992e4",
+    "j_e09cdfe9996f",
     "j_e11c09b20e42",
     "j_e1a37787979d",
     "j_e258ef525f3d",
@@ -9573,7 +9569,6 @@
     "j_fc721e1d7c28",
     "j_fcf83d566ce3",
     "j_fd06e23231ef",
-    "j_fdc916009d8d",
     "j_fdcd110f8679",
     "j_fe76d392ae61",
     "j_fe8f6862b809",
@@ -9581,7 +9576,7 @@
     "j_ff5d25b2038b",
     "j_ffa58d05ab32"
    ],
-   "rows": 382
+   "rows": 376
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"80a7d5a526573b075c8e924f5b8b8ae70db28541ac8721c320a3ed4571039e10\"",
