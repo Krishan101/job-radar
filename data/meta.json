@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"d8c1858e1ceda350036bd512cf8de412b8da3553d2ecfaa9ad3b935b4f037ff3\"",
+   "etag": "\"16d30fc73d9ef5b17774624ed039541a0177a94e8b70dfba62769a9c1f99fc74\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -1503,7 +1503,6 @@
     "j_6cd95f3bfe19",
     "j_6cf16c0de486",
     "j_6cfacde53c0f",
-    "j_6d4e3d87dcdd",
     "j_6d4f4daaa5ad",
     "j_6d55b87f993b",
     "j_6d55ca63426d",
@@ -1706,6 +1705,7 @@
     "j_7ad0d25a3af1",
     "j_7ae340df49ab",
     "j_7aef23e8baa5",
+    "j_7afb1b5d3f99",
     "j_7b0e1add6a72",
     "j_7b104d81f44c",
     "j_7b307857d947",
@@ -2264,6 +2264,7 @@
     "j_a4bac9cd22a3",
     "j_a4c09fa54b2e",
     "j_a4da77981444",
+    "j_a4f40380449e",
     "j_a51aa2e05e09",
     "j_a53166352efd",
     "j_a53c2d0a4b15",
@@ -3395,6 +3396,7 @@
     "j_fd2bff2a2e48",
     "j_fd51d49512c9",
     "j_fd6b81a5129e",
+    "j_fd6d73b55a08",
     "j_fd70999306f7",
     "j_fd749cf93994",
     "j_fd92fd0e33dd",
@@ -3428,10 +3430,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3477
+   "rows": 3479
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"36fc8d51ac63478b06a7a48cd16266b310b2944425826f034addf28a0a543bff\"",
+   "etag": "\"a36ffe386c221931a945e65af906be6ed3e1ed834d43cf2520b2ed954b4ca08a\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -3685,6 +3687,7 @@
     "j_08e419212559",
     "j_08e4f9100edf",
     "j_08f2f44c64f6",
+    "j_08fb009c37ea",
     "j_091b82288db3",
     "j_092148ee7593",
     "j_0933d63ecd06",
@@ -4342,6 +4345,7 @@
     "j_2550307f9f45",
     "j_25503fca62b9",
     "j_256377855920",
+    "j_25767f2f5187",
     "j_2576ad5e117a",
     "j_25781ba70acb",
     "j_2582fc837a36",
@@ -4546,6 +4550,7 @@
     "j_2db7c4b21277",
     "j_2dbde674d38b",
     "j_2dc37df53296",
+    "j_2dddd3a61c0b",
     "j_2ddef1198818",
     "j_2df52749083d",
     "j_2df68ee6d00e",
@@ -5853,6 +5858,7 @@
     "j_68c4bdd280c9",
     "j_68ccee46e560",
     "j_68dda5090d24",
+    "j_68e210035eb6",
     "j_68eb5ab561f6",
     "j_68f0bb43b3be",
     "j_68fe6999d9b9",
@@ -6090,6 +6096,7 @@
     "j_7343865bbfbd",
     "j_7374c660eaa0",
     "j_737d00afcb3b",
+    "j_73825f6945e3",
     "j_738f31232728",
     "j_739a0e230a67",
     "j_73adfa44b541",
@@ -6144,6 +6151,7 @@
     "j_75f148531a0d",
     "j_75ffb6a763e9",
     "j_76081686301c",
+    "j_761844139430",
     "j_7638e5834389",
     "j_765e1795110e",
     "j_766d15ab9509",
@@ -6388,6 +6396,7 @@
     "j_816ee615c16b",
     "j_819489ce2912",
     "j_819cfce3631c",
+    "j_819dfee1296b",
     "j_81aa175c9a74",
     "j_81bb9b837284",
     "j_81c20324fdca",
@@ -6974,6 +6983,7 @@
     "j_9c85c7f7f47b",
     "j_9c8d5386f101",
     "j_9c8e8a11ddc5",
+    "j_9ca0ad2e50da",
     "j_9ca6675186ec",
     "j_9cb74898f702",
     "j_9cbb21136911",
@@ -7067,6 +7077,7 @@
     "j_a0421c8b6842",
     "j_a05e5bc4b457",
     "j_a06c910bc709",
+    "j_a0753eb5bef5",
     "j_a078b70df1f9",
     "j_a079d8467dfd",
     "j_a09c770244f1",
@@ -7650,6 +7661,7 @@
     "j_ba05aa53a4e2",
     "j_ba0d783d89ae",
     "j_ba0f2a8114ea",
+    "j_ba14df8cacb6",
     "j_ba2867809bee",
     "j_ba2a184a807b",
     "j_ba3153ca8bbb",
@@ -7679,6 +7691,7 @@
     "j_bb4c93b8a783",
     "j_bb4f3534fb6a",
     "j_bb53b765a5fb",
+    "j_bb5c15d4d19f",
     "j_bb6451c75124",
     "j_bb6b40f0b9cd",
     "j_bb6b8c8eba47",
@@ -8645,6 +8658,7 @@
     "j_ea375f617a7f",
     "j_ea497b651853",
     "j_ea6cfff27d71",
+    "j_ea742411ad22",
     "j_ea86b5af6e03",
     "j_ea8d2d46d002",
     "j_ea8ea10fee07",
@@ -8891,6 +8905,7 @@
     "j_f57ae7dde2d2",
     "j_f57ba020ea30",
     "j_f57e52c9ac57",
+    "j_f5989dce6d6d",
     "j_f59c5cca016a",
     "j_f59ebb4f6876",
     "j_f59fed73b4be",
@@ -9082,7 +9097,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5818
+   "rows": 5831
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"426c66cbd319dbdaa1417b565490c0bdd302ff138d0282bca432cd577d603c8d\"",
