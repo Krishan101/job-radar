@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"e4003c006abc0d81c2aa43ce3fb5f96eedf8190f1793fd67a3a2361d33989d1f\"",
+   "etag": "\"bf7b93d30dcfb34bb2e334b131bcd1edc7b31e18659a9dca16f560fdc710be4c\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -498,7 +498,6 @@
     "j_2452c6741e59",
     "j_247663adf920",
     "j_24794e0562d9",
-    "j_247ad095b606",
     "j_24935bae9aac",
     "j_24990b990659",
     "j_249da5b7264b",
@@ -1385,7 +1384,6 @@
     "j_63e285f305fd",
     "j_641633190083",
     "j_6416869500b0",
-    "j_641910d9dd1a",
     "j_643e58b72fc2",
     "j_64ac1a861c17",
     "j_64bebd1449ae",
@@ -3435,10 +3433,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3484
+   "rows": 3482
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"bef72913d2dae5bc643531411662dfdb12cc0ed6fc22159c8acb83339040cc1b\"",
+   "etag": "\"45453f19016d7e81586b6f419b34c1ec508e936cfa786f7089bbeb0c62203451\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -5894,7 +5892,6 @@
     "j_6a2fdff079b7",
     "j_6a362b093f71",
     "j_6a38dad705f4",
-    "j_6a42614fa252",
     "j_6a45c54220eb",
     "j_6a45cd490331",
     "j_6a54fc70e9c2",
@@ -9092,10 +9089,10 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5821
+   "rows": 5820
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"739fc92c0d8c0fb2c5d299612fcb3d982586837520978811c153cb32eb412417\"",
+   "etag": "\"31f2e8109183df171e463b4c2cc734638052f90b5ff80dd87441db94c1950350\"",
    "job_ids": [
     "j_0060108ca37a",
     "j_024f84af9610",
@@ -9105,9 +9102,7 @@
     "j_0532a80e64a1",
     "j_0620ed734999",
     "j_070a53d95ace",
-    "j_07c558fe8dcd",
     "j_12d292062f33",
-    "j_155e4d27e17f",
     "j_15d425bfa9b6",
     "j_1868de068fe0",
     "j_18c6970fab7d",
@@ -9116,6 +9111,7 @@
     "j_1c5ec5c2a7c7",
     "j_1f855caee011",
     "j_2489a91defe8",
+    "j_24a70b62f04f",
     "j_2561de0e19b5",
     "j_2748b29a1aad",
     "j_2cfe8ef6643a",
