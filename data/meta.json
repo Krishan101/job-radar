@@ -12315,7 +12315,7 @@
    "rows": 686
   },
   "vanshb03/New-Grad-2027/.github/scripts/listings.json": {
-   "etag": "\"ff033f9296258edcb43789a37fed5030957952bee73d6dab1e83688dce17f5be\"",
+   "etag": "\"17c86f51f7b30536877b2eab250911cc4908e5b95eb6a613214c89fe51a12d5d\"",
    "job_ids": [
     "j_0022d2e2c0aa",
     "j_009734afbadf",
@@ -12330,7 +12330,6 @@
     "j_032769ced9cf",
     "j_032ecd4d4334",
     "j_034d666c3ffd",
-    "j_036e8cf5a84d",
     "j_03feb6074325",
     "j_04141d9b2f81",
     "j_0436927e2a0d",
@@ -13248,7 +13247,7 @@
     "j_ff2dd91534b0",
     "j_ffa24a668abe"
    ],
-   "rows": 953
+   "rows": 952
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
    "etag": "\"b8ca101933b7dbc8945ca5439b2a9f5f260d60f5683ed5aef478351710d5e674\"",
