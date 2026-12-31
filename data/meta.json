@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"83d65ca3b4aa515be8b1fb73c93542f98725481f558cc1fd9f13c6bc0182b72d\"",
+   "etag": "\"617a25b6f8c3203dda728daec59a8f48a59ff5fd2f848dd798002e045975a33a\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -3405,7 +3405,7 @@
    "rows": 3450
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"609a2eb3ebe1bd9ef7920d62cfd0c48570fce4398ff27a5f9aaba81e2162fa1a\"",
+   "etag": "\"7f9e16123493c593a9fb9bf30ed931862c7c651c6a446be85946a9bc3fa8ae7f\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -8285,7 +8285,6 @@
     "j_da1e33823444",
     "j_da1edd63eb9f",
     "j_da29c8d97163",
-    "j_da3246a58bb8",
     "j_da3f2c82bb9e",
     "j_da4a57ed3f41",
     "j_da5ce19039bd",
@@ -9055,7 +9054,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5816
+   "rows": 5815
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"ce51faf97712cdba6f729ced2a9f296625298f4fabf5d13336c9cefbc35a42a5\"",
@@ -13437,7 +13436,7 @@
    "rows": 951
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"f32240eab116f45cbc0ecdfc288cc63bc7738c7f99e9875deb8317225027015f\"",
+   "etag": "\"78142f4af1ca3b72cce1bd1cd1b85b88957624e9d173a33e0b520f636d280504\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -13966,7 +13965,6 @@
     "j_288b1f3c0f76",
     "j_28a4ccd5a308",
     "j_28a7b432f341",
-    "j_28b3e0d6d104",
     "j_28c1f55947cf",
     "j_28ef45ace508",
     "j_290a8a1b2642",
@@ -14008,7 +14006,6 @@
     "j_2bd110ebba48",
     "j_2bd51a2b2454",
     "j_2c019eadc522",
-    "j_2c443d759bb0",
     "j_2c4f86558bdf",
     "j_2c513298ce4e",
     "j_2c672e75205c",
@@ -16317,7 +16314,6 @@
     "j_e8c89e1c109d",
     "j_e8ca7f802c2e",
     "j_e8d5182bdc22",
-    "j_e8d57d229b7d",
     "j_e91be206aaea",
     "j_e93896a354ae",
     "j_e94b88de3a25",
@@ -16603,7 +16599,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 3188
+   "rows": 3185
   }
  },
  "version": 1
