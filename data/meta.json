@@ -3426,7 +3426,7 @@
    "rows": 3471
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"f3e0c89e2804d5c1960780deb1e0b346cc5ab15519f42c9fe0ca73ef31961583\"",
+   "etag": "\"df8ea906bd3688ed58d52e8f43c7a1f754d5d1cdfe2933e310325bd7f62d9ca0\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -3646,6 +3646,7 @@
     "j_07f81a4e4fd2",
     "j_0808b81c1180",
     "j_080a6137b4ed",
+    "j_0810c1aba07c",
     "j_081b55e23471",
     "j_08230f4b3232",
     "j_0825dbe13bda",
@@ -5138,6 +5139,7 @@
     "j_4748287a12e3",
     "j_475533b9a997",
     "j_4762e00815be",
+    "j_4769723be0bc",
     "j_47746292e471",
     "j_4782230c5fca",
     "j_47830a38124b",
@@ -6552,7 +6554,6 @@
     "j_877f9b94aa36",
     "j_8786b6de58e0",
     "j_879a6714ef64",
-    "j_879e152386dc",
     "j_87a7883e2213",
     "j_87b1b5936c3a",
     "j_87ca231f380d",
@@ -6776,7 +6777,6 @@
     "j_924c27f75e46",
     "j_9275d3faa67e",
     "j_929a8a3db825",
-    "j_92a45e3d7f1b",
     "j_92c1ea086c9e",
     "j_92d2c4ee905e",
     "j_92d63d13c0df",
@@ -7480,6 +7480,7 @@
     "j_b0b948653df6",
     "j_b0b990144ab9",
     "j_b0cb0ad4c388",
+    "j_b0d2a950747d",
     "j_b0dc5c94edcc",
     "j_b0dc8ce92050",
     "j_b0e68eeb2f32",
@@ -8065,6 +8066,7 @@
     "j_cc2f6a202076",
     "j_cc3a50fefa53",
     "j_cc4507d605aa",
+    "j_cc45957b248a",
     "j_cc4b5e070cf3",
     "j_cc4fe6ad0e92",
     "j_cc532c1300d3",
@@ -9118,7 +9120,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5860
+   "rows": 5862
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"0bb95befa408e193d257b745e9a59b0f6bb305854dd7c93da300372247a60a57\"",
@@ -13274,7 +13276,7 @@
    "rows": 952
   },
   "vanshb03/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"4a8b1d2fc936cd0f186f3885adba55b65bd6d1ebb50be0981878c72bd2126d6a\"",
+   "etag": "\"4b3823fec2e756ca6913c7974cbc7e7ed770c64ff98e65d7ebc0c2fccd8f6d1a\"",
    "job_ids": [
     "j_0008a8082477",
     "j_001b35021f8e",
@@ -13375,6 +13377,7 @@
     "j_07bfcc399ac3",
     "j_07d6a78a5276",
     "j_07f4bb2798e8",
+    "j_0810c1aba07c",
     "j_082915a6025b",
     "j_08549aaeee7c",
     "j_085dc5a3293c",
@@ -16442,7 +16445,7 @@
     "j_ffec19144b8a",
     "j_fff1fe606f7d"
    ],
-   "rows": 3190
+   "rows": 3191
   }
  },
  "version": 1
