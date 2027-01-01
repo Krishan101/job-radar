@@ -113,6 +113,25 @@ def test_audit_fails_on_broken_source(root):
     assert "source jobright-swe-intern: README.md: job table header not found" in (root / "AUDIT.md").read_text()
 
 
+def one_source_down(**error):
+    from job_radar.fetch import FetchResult
+    real = fixture_fetcher()
+    return lambda src, e: {"README.md": FetchResult("error", **error)} if src["id"] == "jobright-swe-intern" else real(src, e)
+
+
+def test_audit_temporary_outage_is_a_warning(root):
+    cli(root, "run", "--seed", now=DAY1)
+    assert cli(root, "audit", fetcher=one_source_down(error="HTTP 503", temporary=True)) == 0
+    audit = (root / "AUDIT.md").read_text()
+    assert "Problems: **0**" in audit and "- source jobright-swe-intern: README.md: HTTP 503" in audit
+
+
+def test_audit_missing_source_still_fails(root):
+    cli(root, "run", "--seed", now=DAY1)
+    assert cli(root, "audit", fetcher=one_source_down(error="HTTP 404")) == 1
+    assert "Problems: **1**" in (root / "AUDIT.md").read_text()
+
+
 def test_audit_on_missing_state_fails_cleanly(root):
     assert cli(root, "audit") == 1
     assert "Every listing tracked by Job Radar: **FAIL**" in (root / "AUDIT.md").read_text()

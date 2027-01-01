@@ -65,7 +65,7 @@ def cmd_audit(cfg, root, args, fetcher, now):
     tz = ZoneInfo(cfg["timezone"])
     now = (now or datetime.now(tz)).astimezone(tz)
     h1 = h2 = "not run"
-    problems, late, result, pages = [], [], None, 0
+    problems, outages, late, result, pages = [], [], [], None, 0
     try:
         result = run(cfg, root / "data", now=now, fetcher=fetcher, seed_ok=False, ignore_etags=True)
         h1 = "FAIL" if result.all_failed else "pass"
@@ -74,7 +74,8 @@ def cmd_audit(cfg, root, args, fetcher, now):
         problems.append(str(e))
     if result and not result.all_failed:
         for sid, s in result.stats.items():
-            problems += [f"source {sid}: {e}" for e in s.errors]
+            problems += [f"source {sid}: {e}" for e in s.errors if e not in s.outages]
+            outages += [f"source {sid}: {e}" for e in s.outages]
         st = State.load(root / "data")
         for jid in result.new_ids:   # added only now although the source dated them >1 day ago
             j = st.jobs[jid]
@@ -96,9 +97,12 @@ def cmd_audit(cfg, root, args, fetcher, now):
              f"- Every listing tracked by Job Radar: **{h1}**",
              f"- Every day page complete ({pages} pages): **{h2}**",
              f"- Problems: **{len(problems)}**",
+             f"- Temporary source outages (retried next run): **{len(outages)}**",
              f"- Late catches (added only now, source date older than 1 day): **{len(late)}**", ""]
     if problems:
         lines += ["## Problems", "", *[f"- {p}" for p in problems], ""]
+    if outages:
+        lines += ["## Temporary source outages", "", *[f"- {o}" for o in outages], ""]
     if late:
         lines += ["## Late catches", "", *[f"- {l}" for l in late[:100]], ""]
     if result:

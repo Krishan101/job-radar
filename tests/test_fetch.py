@@ -56,7 +56,7 @@ def test_f2_sends_if_none_match_and_handles_304():
 def test_f3_404_is_error_without_retry():
     op = Opener(http_error(404))
     r = f.fetch(U, opener=op, sleep=NOSLEEP)
-    assert r.status == "error" and r.error == "HTTP 404" and len(op.requests) == 1
+    assert r.status == "error" and r.error == "HTTP 404" and len(op.requests) == 1 and not r.temporary
 
 
 def test_f4_retries_5xx_then_succeeds():
@@ -68,12 +68,12 @@ def test_f4_retries_5xx_then_succeeds():
 def test_f5_429_three_times_fails():
     op = Opener(http_error(429), http_error(429), http_error(429))
     r = f.fetch(U, opener=op, sleep=NOSLEEP)
-    assert r.status == "error" and r.error == "HTTP 429" and len(op.requests) == 3
+    assert r.status == "error" and r.error == "HTTP 429" and len(op.requests) == 3 and r.temporary
 
 
 def test_f6_timeout_fails_after_retries():
     r = f.fetch(U, opener=Opener(TimeoutError(), TimeoutError(), TimeoutError()), sleep=NOSLEEP)
-    assert r.status == "error" and "TimeoutError" in r.error
+    assert r.status == "error" and "TimeoutError" in r.error and r.temporary
 
 
 def test_f8_raw_url_and_timeouts():

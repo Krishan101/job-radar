@@ -3,7 +3,6 @@ name: job-radar
 on:
   schedule:
     - cron: "2,17,32,47 * * * *"   # every 15 min, off the top of the hour
-    - cron: "9 11 * * *"           # daily audit, 6:09 AM ET (7:09 AM during DST)
   issues:
     types: [opened]                # "applied:" / "unapply:" issues from the ☐ / ✅ links
   workflow_dispatch:
@@ -57,10 +56,8 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           INPUT_MODE: ${{ inputs.mode }}
-          SCHEDULE: ${{ github.event.schedule }}
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then mode="$INPUT_MODE"
-          elif [ "$SCHEDULE" = "9 11 * * *" ]; then mode=audit
           else mode=run; fi
           case "$mode" in
             seed)  args="run --seed" ;;

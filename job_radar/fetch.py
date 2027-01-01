@@ -21,6 +21,7 @@ class FetchResult:
     body: bytes = None
     etag: str = None
     error: str = None
+    temporary: bool = False   # outage worth retrying later (timeout, 429, 5xx), not a lasting problem
 
 
 def raw_url(repo, path):
@@ -35,7 +36,7 @@ def fetch(url, etag=None, timeout=30, opener=urllib.request.urlopen, sleep=time.
     headers = {"User-Agent": "job-radar"}
     if etag:
         headers["If-None-Match"] = etag
-    last_error = None
+    last_error, temporary = None, True
     for attempt in range(len(BACKOFF) + 1):
         if attempt:
             sleep(BACKOFF[attempt - 1])
@@ -47,10 +48,11 @@ def fetch(url, etag=None, timeout=30, opener=urllib.request.urlopen, sleep=time.
                 return FetchResult("unchanged", etag=etag)
             last_error = f"HTTP {e.code}"
             if e.code not in RETRY_STATUS:
+                temporary = False
                 break
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last_error = f"{type(e).__name__}: {getattr(e, 'reason', e)}"
-    return FetchResult("error", error=last_error)
+    return FetchResult("error", error=last_error, temporary=temporary)
 
 
 def fetch_source(source, etags, **kw):

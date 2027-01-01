@@ -28,6 +28,7 @@ class SourceStats:
     merged: int = 0
     skipped: int = 0
     errors: list = field(default_factory=list)
+    outages: list = field(default_factory=list)   # the subset of errors that are temporary
 
     def line(self, sid):
         st = ",".join(self.status)
@@ -216,6 +217,8 @@ def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_li
             r = results[path]
             if r.status == "error":
                 s.status.append("error"); s.errors.append(f"{path}: {r.error}"); failed_files += 1
+                if r.temporary:
+                    s.outages.append(s.errors[-1])
                 continue
             if r.status == "unchanged":
                 s.status.append("304")
