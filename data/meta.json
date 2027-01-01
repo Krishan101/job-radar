@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"4847bfdd1605c06bb7a2ff5afdab2d5f446ace5bf054e7dd288f47c5be69d2db\"",
+   "etag": "\"fbfb3499aae5e76b35cf3eda3a7c0b74c9c3699522b0f962a029614317f73a59\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -505,7 +505,6 @@
     "j_255425890128",
     "j_25570832cdd0",
     "j_258b949105ec",
-    "j_25a90c0053a5",
     "j_25c7ff205785",
     "j_25d7d0274c8f",
     "j_26038ac62716",
@@ -1022,7 +1021,6 @@
     "j_4b3ac9401db1",
     "j_4b3ff1db4858",
     "j_4b57f5250cf2",
-    "j_4b5a1eefc14d",
     "j_4b5e52a76c08",
     "j_4b5f1fbe15ad",
     "j_4b690e5f2d6c",
@@ -3406,10 +3404,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3454
+   "rows": 3452
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"c196a9d57c80b4fb414c8abcf7495e27e9994fcd80d81c4871efac878fb65889\"",
+   "etag": "\"959c4ca9edd8ed0f38826c78552f1c24419831876e4fb18b1e428a98bac7f526\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -4710,7 +4708,6 @@
     "j_36426a24801a",
     "j_364986a017ec",
     "j_3650366e5fd9",
-    "j_36627125ba4a",
     "j_3662f0a3e264",
     "j_3666b4a6c974",
     "j_3677f5a9f872",
@@ -5116,6 +5113,7 @@
     "j_4748287a12e3",
     "j_475533b9a997",
     "j_4762e00815be",
+    "j_4769723be0bc",
     "j_47746292e471",
     "j_4782230c5fca",
     "j_47830a38124b",
