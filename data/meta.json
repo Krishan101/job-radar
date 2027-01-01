@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"81117a44600084be05ca648ac9789a411364e97c75537ec18d30769fcb82a5cb\"",
+   "etag": "\"23708aee2edf151ae3661ecf78fdd78629d1a8016290ba1ec0fda633a5169f84\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -3389,7 +3389,7 @@
    "rows": 3434
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"6780f9fa039e188f52748e71677af56765726bf673fc130680fd2dcf0131e5bf\"",
+   "etag": "\"34d1d3f2ce8e58669f5123d0e78d4256f9695559332d31defdc85b164d7956dd\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -3873,7 +3873,6 @@
     "j_11dddd55959a",
     "j_11e253a50646",
     "j_11e35084c0c9",
-    "j_11e67929dc7a",
     "j_12088a163dd3",
     "j_12108666f538",
     "j_12176b2826b7",
@@ -8993,7 +8992,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5770
+   "rows": 5769
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"cecca47a59b2695e80090b7f498a421da364edfeaf73d060c8a2cac9bcf210a6\"",
@@ -9098,7 +9097,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"b6d34fc73247a3e0df7bfb806887ca1eca0e951d3b563a92b477df265f8c8735\"",
+   "etag": "\"16d6103c91931cb43af734e7d0246a88956cbae5aa5d1607d02f0be0d305d130\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_01a19b6672b9",
@@ -9143,6 +9142,7 @@
     "j_265e53f3cc7d",
     "j_276975644725",
     "j_284493d21ec6",
+    "j_28485499b0a6",
     "j_28ae734df0b2",
     "j_290d81242b4a",
     "j_294982a3f30a",
@@ -9371,7 +9371,6 @@
     "j_d1fa517c32fe",
     "j_d290a86462fd",
     "j_d31524474ba1",
-    "j_d36fce633b6c",
     "j_d3c92019c51f",
     "j_d4bf48990283",
     "j_d4d02b7a0756",
@@ -9411,7 +9410,6 @@
     "j_e72353958b94",
     "j_e7431a1a9764",
     "j_e809d204f660",
-    "j_e88c1e4aa196",
     "j_e94d5f4b757d",
     "j_e97b0af61a9a",
     "j_eaf121e109f7",
@@ -9424,6 +9422,7 @@
     "j_f07bd407c1be",
     "j_f0a5d2cf4612",
     "j_f0eb08dc76ca",
+    "j_f210e049ac06",
     "j_f2ba2f63ae8b",
     "j_f40a1e0c34f7",
     "j_f44457ccdde8",
