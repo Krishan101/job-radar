@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"fbfb3499aae5e76b35cf3eda3a7c0b74c9c3699522b0f962a029614317f73a59\"",
+   "etag": "\"3191687cf127bda33135cdc5f6fe97d43a23f2a110890f9a5c318c8c84a3cb29\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -61,7 +61,6 @@
     "j_0493897e1999",
     "j_04b67c26763e",
     "j_04becb12e1ee",
-    "j_04cd1d24b66b",
     "j_04d7203806bb",
     "j_04e3ecdf9668",
     "j_04e68ed2f460",
@@ -364,7 +363,6 @@
     "j_1ab433273951",
     "j_1ac0525cbda0",
     "j_1af42e56c15b",
-    "j_1b335d52f391",
     "j_1b35bff3a391",
     "j_1b35c13fb1a7",
     "j_1b6c46d72a19",
@@ -1850,7 +1848,6 @@
     "j_86da5ff6da9f",
     "j_86e976d09d9c",
     "j_86f3093d303a",
-    "j_870ff1491a7a",
     "j_871722fb5e5b",
     "j_87219a941cb6",
     "j_8722184e2fbc",
@@ -3404,7 +3401,7 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3452
+   "rows": 3449
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
    "etag": "\"bae25f153a1bbf8f452f84e968c826c636df3e322b6c8e4cdbc2210aedaa196b\"",
@@ -9050,7 +9047,7 @@
    "rows": 5806
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
-   "etag": "\"e3804dea5722c2994eb773d270db97696b67ae5be3728953052535898806e49c\"",
+   "etag": "\"c0af21e227858411894f6e1b0e5b10b05957bc8e7d2a2006d123f40428192160\"",
    "job_ids": [
     "j_01a5a25cfac9",
     "j_03ab7e9e5322",
@@ -9074,13 +9071,13 @@
     "j_403aecc20f9c",
     "j_43fc442bce08",
     "j_451ff83925cb",
-    "j_496adacc4d03",
     "j_51619abb816f",
     "j_54d7984429c1",
     "j_5a142830034c",
     "j_5b147e1bd347",
     "j_5c56c152a373",
     "j_6462cef0fb91",
+    "j_654b305cc5e6",
     "j_6656aba0d38c",
     "j_6bd3f4ebfb50",
     "j_6ca1992c5186",
@@ -9104,6 +9101,7 @@
     "j_93bcc4f53aa8",
     "j_9bffd3450a03",
     "j_9f99206ea3f5",
+    "j_a197d8e468e3",
     "j_a54ecda21e03",
     "j_a7fd8d767522",
     "j_a8ef75ad74d0",
@@ -9120,8 +9118,8 @@
     "j_ca3448fd9d0b",
     "j_cabc11c6848c",
     "j_cd8ed74d3e00",
-    "j_cf8f1971c7c9",
     "j_d01dc675affb",
+    "j_d34a0c3cfc42",
     "j_d5bdd22eadd8",
     "j_d7004b3f73ce",
     "j_d7583244b76d",
