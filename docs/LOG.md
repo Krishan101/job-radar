@@ -12,11 +12,13 @@ Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is 
 |---|---|---|
 | 18:59 | `396c82b` | Audit: a short source outage (timeout, HTTP 429, 5xx) is now a warning. A missing source, a changed format, a failed check or all sources down still fail. GitHub's duplicate daily audit schedule removed |
 | 19:11 | `9f839ab` | Checklist: old open items and the v2 plan merged into one list |
+| 19:16 | `8b6e7f5` | This log added |
 
 - **Review of the whole repo.** Pipeline healthy: 2 failed runs out of 2,320, 7,851 jobs on 25 day pages, all pages match the stored data. Main problems: non-tech jobs on the pages, some duplicates left, closed jobs still listed, website draws every job at once, browser tests skipped on GitHub.
 - **Failed runs explained.** Dec 16: a queued run started from an old commit and its push was rejected (already fixed on Dec 17). Dec 25: a speedyapply file answered HTTP 503 during an audit (fixed today).
 - **Decisions.** Two public repos: this one collects and posts jobs, a second one holds the website and application tracker. GitHub only, free, no API key. Status updates through GitHub issues, owner only. Status saving stays in one file so Firebase or Cloudflare can replace it later.
-- **Checked after the push.** 168 tests green on GitHub. Audit at 7:14 PM: 16,886 listings re-read, 0 problems. Next regular run green.
+- **Checked after the push.** 168 tests green locally, including browser tests; the GitHub test run is green too but still skips the browser tests (step 6). Audit at 7:14 PM: 16,886 listings re-read, 0 problems. Next regular run green.
+- **Still open.** Deleting the merged branch `v1.1.1-ats-dedupe` was refused (HTTP 403) from Claude's workspace, so Krishan deletes it on GitHub.
 
 ## 2026-12-25: failed audit run
 

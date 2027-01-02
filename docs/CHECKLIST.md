@@ -12,7 +12,7 @@ Two public repos: `job-radar` collects and posts jobs, a second repo holds the w
 - [x] Duplicate daily audit schedule removed from the workflow (cron-job.org keeps the 6:09 AM one)
 - [x] Pushed to `main`, tests green in Actions
 - [x] Next run and a manual audit pass (16,886 listings, 0 problems)
-- [ ] Merged branch `v1.1.1-ats-dedupe` deleted
+- [ ] Merged branch `v1.1.1-ats-dedupe` deleted (you: GitHub refused it from Claude's workspace)
 - [ ] Unused tokens `job-radar-site` and `colab-access` deleted (you)
 
 ### Step 2. Tech jobs only
