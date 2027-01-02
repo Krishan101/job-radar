@@ -6,7 +6,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from job_radar.chart import H, THEMES, W, full_days, scale, svg
+from job_radar.chart import DAYS, H, THEMES, W, full_days, scale, svg
 from job_radar.pages import readme
 
 
@@ -41,11 +41,12 @@ def test_odd_numbers_stay_readable():
     cases += [[(random.choice((0, 1, random.randrange(400))), random.choice((0, 2, random.randrange(4000)))) for _ in range(random.randrange(3, 60))] for _ in range(300)]
     for numbers in cases:
         for theme in THEMES:
-            root = ET.fromstring(svg(full_days(days(numbers), 30), theme))
+            root = ET.fromstring(svg(full_days(days(numbers), DAYS), theme))
             texts = [(float(e.get("x")), float(e.get("y")), "".join(e.itertext())) for e in root.iter() if e.tag.endswith("text")]
             assert all(0 <= x <= W and 8 <= y <= H for x, y, _ in texts), numbers
             a, b = sorted(y for _, y, t in texts if re.search("Internships|Full-time", t))
-            assert b - a >= 16.9 and b <= H - 20, numbers
+            assert b - a >= 16.9 and b <= H - 42, numbers
+            assert [t for _, y, t in texts if y == H - 8] == [f"{a + b:,}" for a, b in numbers[:-1][-DAYS:]] + ["Total"]
 
 
 def test_no_graph_before_there_are_two_full_days():

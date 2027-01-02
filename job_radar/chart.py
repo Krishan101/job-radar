@@ -1,8 +1,8 @@
-"""The graph in the README: new internships and full-time jobs per day, as SVG, one file for light and one for dark mode."""
+"""The graph in the README: new internships and full-time jobs per day with the daily total, as SVG, one file for light and one for dark mode."""
 from datetime import date, timedelta
 
-DAYS = 30
-W, H, LEFT, RIGHT, TOP, BOTTOM = 680, 250, 40, 118, 18, 30
+DAYS = 14                # with more days the totals would not fit
+W, H, LEFT, RIGHT, TOP, BOTTOM = 680, 272, 40, 118, 18, 52
 # Blue and green checked for colour blindness and contrast on GitHub's two backgrounds
 THEMES = {
     "light": {"ink": "#1f2328", "muted": "#59636e", "grid": "#e4e8ed", "internship": "#3f78c2", "full_time": "#1f9a7d", "ground": "#ffffff"},
@@ -54,8 +54,11 @@ def svg(days, theme):
            'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">', STYLE]
     for n in range(0, high + 1, step):
         out += [f'<path d="M{LEFT} {y(n)}H{W - RIGHT}" stroke="{c["grid"]}"/>', text(LEFT - 8, y(n) + 4, f"{n:,}", more=' text-anchor="end"')]
-    for i in range(last, -1, -7):
-        out.append(text(x(i), H - 8, f"{days[i][0]:%b} {days[i][0].day}", more=' text-anchor="middle"'))
+    for i, (day, counts) in enumerate(days):
+        month = f"{day:%b} " if i == 0 or day.day == 1 else ""
+        out += [text(x(i), H - 30, f"{month}{day.day}", more=' text-anchor="middle"'),
+                text(x(i), H - 8, f"{sum(counts.values()):,}", "ink", ' text-anchor="middle" font-weight="600"')]
+    out.append(text(W - RIGHT + 24, H - 8, "Total"))
     for kind in ("full_time", "internship"):
         points = " ".join(f"{x(i)},{y(counts[kind])}" for i, (_, counts) in enumerate(days))
         out += [f'<polyline class="line" pathLength="1" points="{points}" stroke="{c[kind]}"/>',
