@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"24f9563f7e259bc344dbeea93ce2eb036210e69afacff9aa350b364cabcf5e59\"",
+   "etag": "\"eaeec3e24462a38e00eafa3b08953bd464fb41d31ea6b319fd5cd532b5c0cf36\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -3357,7 +3357,7 @@
    "rows": 3405
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"1366d2dfed9660bc97bbb47983afdf5adc03274f3ecd4daa7f1bc57a35e57189\"",
+   "etag": "\"799cf40364cdc5b4c4399b95c49d6c3ec5db4e1bcb9a8cad81db1dde4f4810af\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -3816,7 +3816,6 @@
     "j_10872f0f6033",
     "j_10b551d3be69",
     "j_10b977520824",
-    "j_10c9b664da27",
     "j_10cdae94fb04",
     "j_10ce489a493e",
     "j_10d0f2958b3c",
@@ -8936,7 +8935,7 @@
     "j_fff99ab1fe76",
     "j_fffa0ab4b506"
    ],
-   "rows": 5754
+   "rows": 5753
   },
   "jobright-ai/2026-Software-Engineer-Internship/README.md": {
    "etag": "\"dfa189aab8f3cdd242b4fae095fbdbde4f6bf55cb60e4581369d488757a847dc\"",
@@ -9044,7 +9043,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"34eab300fe0bd1c2ce23f484012f84938d3bb219f3cc7f0250b54bbe21b5d5e3\"",
+   "etag": "\"825ed4b801ea4de9509340de1ec66909c8f99179c9e134d5eab828f13b2093f8\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_01a19b6672b9",
@@ -9156,7 +9155,6 @@
     "j_5ac6e49a94cb",
     "j_5ae7f439a4e8",
     "j_5b17ec2bcc59",
-    "j_5b6c29052612",
     "j_5bb5faa3dd10",
     "j_5be67f0f68b8",
     "j_5c8ec1811b76",
@@ -9226,7 +9224,6 @@
     "j_8b10c07ca603",
     "j_8b1b891fe490",
     "j_8c286b8d27d1",
-    "j_8c61ea529dc6",
     "j_8d9ced945c94",
     "j_8dae38f365d9",
     "j_8eaed72997d5",
@@ -9391,7 +9388,7 @@
     "j_fd19967a1511",
     "j_ff9fdb923b2b"
    ],
-   "rows": 365
+   "rows": 363
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"97e4de562062f852a3e963418161e6df3e50ce71c4aa995089bd3941a12a18ef\"",
