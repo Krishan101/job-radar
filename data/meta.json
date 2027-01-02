@@ -1,7 +1,7 @@
 {
  "files": {
   "SimplifyJobs/New-Grad-Positions/.github/scripts/listings.json": {
-   "etag": "\"3963de4c29473db7553c9c96856d67cc769bedc8e3c5750e1c4b47819771a51b\"",
+   "etag": "\"e621d7932b9cec2f47f2371fd36c00032412deca314e36080509a84a7ed9f277\"",
    "job_ids": [
     "j_0025333fbfc4",
     "j_00485e4ba87d",
@@ -174,7 +174,6 @@
     "j_0d0bf54a72d7",
     "j_0d2af47798ed",
     "j_0d5984a37b18",
-    "j_0d6a4f08d622",
     "j_0d7d043c6b98",
     "j_0da4eefef811",
     "j_0dbd593cee2f",
@@ -3356,10 +3355,10 @@
     "j_ffacd91cf4c3",
     "j_ffed48b53142"
    ],
-   "rows": 3407
+   "rows": 3406
   },
   "SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json": {
-   "etag": "\"f7c40b9a0faeba516b8071fe7bca2dd4f0f9145b34317254ea4e66584273503f\"",
+   "etag": "\"b773d7ea60b1bd3795f52be65ee21312d4348885884e1a37c86f939f7969c85d\"",
    "job_ids": [
     "j_001b730a97ea",
     "j_0029309ee83f",
@@ -9055,7 +9054,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"b136de3885913a7db685d5b1f65bb30ec0d9813d0c6da11fa60cc91724e168d2\"",
+   "etag": "\"31a8dc773fd2097920cf9514a1de3f832ead21729a8669a7215481d135b6092b\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_01a19b6672b9",
@@ -9072,7 +9071,6 @@
     "j_0bf884981923",
     "j_0da5d7f1a050",
     "j_0e0fa163efe1",
-    "j_0ebfeb662880",
     "j_125c5f31bb35",
     "j_12a28e011d11",
     "j_14bb76d1c39d",
@@ -9094,7 +9092,6 @@
     "j_2273df8cdac2",
     "j_2432309a4160",
     "j_24db6fc43600",
-    "j_24dbeee74a81",
     "j_25e7376b62b8",
     "j_25f757f5a7fe",
     "j_2606d762e041",
@@ -9298,7 +9295,6 @@
     "j_b0d9fd9243c3",
     "j_b0edb95ce32b",
     "j_b11291826bf3",
-    "j_b27b518d4d6a",
     "j_b284d12a1255",
     "j_b5e72cadf768",
     "j_b6239291be1c",
@@ -9412,7 +9408,7 @@
     "j_fd19967a1511",
     "j_ff9fdb923b2b"
    ],
-   "rows": 376
+   "rows": 373
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"97e4de562062f852a3e963418161e6df3e50ce71c4aa995089bd3941a12a18ef\"",
