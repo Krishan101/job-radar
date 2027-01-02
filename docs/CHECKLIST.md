@@ -52,5 +52,8 @@ In [job-tracker's checklist](https://github.com/Krishan101/job-tracker/blob/main
 - [x] Stored jobs, pages and website files compared: no differences
 - [x] README, PLAN and TESTS rewritten for the final setup
 
+## Step 9. Presentable repo
+- [x] README: counts, graph of new jobs per day in light and dark, last 7 days, older days folded away
+
 ## Later
 - [ ] Renew the `job-radar-timer` token before 2027-12-10 (you)

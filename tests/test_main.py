@@ -65,7 +65,7 @@ def test_three_new_rows_land_on_todays_page(root):
     page = (root / "jobs" / "2026-12-09.md").read_text()
     assert all(f"New Software Role {i} Intern" in page for i in range(3))
     assert "9:17&nbsp;AM" in page
-    assert "| [2026-12-09](jobs/2026-12-09.md) |" in (root / "README.md").read_text()
+    assert "| [Wed, Dec 9](jobs/2026-12-09.md) |" in (root / "README.md").read_text()
 
 
 def test_dry_run_leaves_repo_untouched(root):

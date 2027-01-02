@@ -82,7 +82,7 @@ def test_index():
                       job(9, day="backlog", t="09:00")]
     text = pages.readme({d: [j for j in jobs if j["day"] == d] for d in ("2026-12-09", "2026-12-10")}, older=1)
     rows = [l for l in text.splitlines() if l.startswith("| [")]
-    assert rows == ["| [2026-12-10](jobs/2026-12-10.md) | 2 | 1 | 1 |", "| [2026-12-09](jobs/2026-12-09.md) | 2 | 2 | 0 |"]
+    assert rows == ["| [Thu, Dec 10](jobs/2026-12-10.md) | 2 | 1 | 1 |", "| [Wed, Dec 9](jobs/2026-12-09.md) | 2 | 2 | 0 |"]
     assert "1 listings from before the first day" in text and "**[Newest jobs](jobs/2026-12-10.md)**" in text
 
 

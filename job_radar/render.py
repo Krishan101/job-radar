@@ -1,9 +1,9 @@
-"""Writes everything that is made from the stored jobs: day pages, README, hidden jobs and the website's files."""
+"""Writes everything that is made from the stored jobs: day pages, README and its graph, hidden jobs and the website's files."""
 import csv
 import io
 from pathlib import Path
 
-from . import feed, pages
+from . import chart, feed, pages
 from .relevance import hidden_reason
 from .state import atomic_write
 
@@ -58,5 +58,9 @@ def render(state, root, days=None):
             written.append(old)
     write("jobs/hidden.csv", hidden_csv(hidden))
     write("site-data/index.json", feed.compact(feed.index(by_day)))
+    for theme in chart.THEMES:
+        graph = chart.svg(chart.full_days(by_day, chart.DAYS), theme)
+        if graph:
+            write(f"jobs/chart-{theme}.svg", graph)
     write("README.md", pages.readme(by_day, older))
     return written

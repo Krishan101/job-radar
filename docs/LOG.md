@@ -20,6 +20,11 @@ Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is 
 - **Added.** New README, PLAN and TESTS.
 - **How it was checked.** 317 tests green. All job rows identical except the 20 locations. 150 rounds of damaged job data. Live audit on a copy: 16,865 listings, 0 problems.
 
+## 2027-01-02: new README
+
+- **Graph (asked by Krishan).** New internships and full-time jobs per day for the last 30 full days, drawn by `job_radar/chart.py` after every run. It follows GitHub's light or dark mode, and a click opens the website. Today is left out, because an unfinished day always looks like a drop.
+- **Shorter.** The table shows 7 days, older days open with a click. The counts of the last 7 full days are at the top.
+
 ## 2027-01-02: second code check with tools
 
 - **Checked.** Unused code (vulture, ruff), copied code (pylint, jscpd) and which lines the tests run (96%).

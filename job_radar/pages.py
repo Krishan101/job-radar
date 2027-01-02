@@ -1,9 +1,11 @@
 """The Markdown pages: one per day, and the README with the list of days."""
 from datetime import date, datetime
 
+from . import chart
 from .labels import openings, places
 
 MAX_ROWS = 1000          # a longer day is split into parts: GitHub stops showing very large files
+SITE = "https://krishan101.github.io/job-tracker/"
 SECTIONS = [("internship", "Internships"), ("full_time", "Full-time")]
 HEADER = "| Company | Role | Location | Added | Apply |\n|---|---|---|---|---|"
 
@@ -107,17 +109,31 @@ def page_check(day, jobs, pages):
         raise PageCheckError("page check failed:\n  " + "\n  ".join(problems[:20]))
 
 
+def day_table(days, by_day, year=False):
+    lines = ["| Date | New | Internships | Full-time |", "|---|---|---|---|"]
+    for day in days:
+        d, jobs = date.fromisoformat(day), by_day[day]
+        n = {t: sum(j["type"] == t for j in jobs) for t, _ in SECTIONS}
+        lines.append(f"| [{d:%a, %b} {d.day}{f', {d.year}' if year else ''}](jobs/{day}.md) | {len(jobs)} | {n['internship']} | {n['full_time']} |")
+    return lines
+
+
 def readme(by_day, older):
     """by_day: {day: shown jobs}; older: number of listings from before the start date."""
-    newest = max(by_day, default=None)
-    lines = ["# Job Radar", "",
-             "New tech internships and new-grad jobs in the USA, collected every 15 minutes from 8 community job boards on GitHub. "
-             "Each job appears once, on the day it was first seen.", "",
-             (f"**[Newest jobs](jobs/{newest}.md)** | " if newest else "") + "**[Website and application tracker](https://krishan101.github.io/job-tracker/)** | [How it works](docs/PLAN.md)", "",
-             "## Jobs per day", "", "| Date | New | Internships | Full-time |", "|---|---|---|---|"]
-    for day, jobs in sorted(by_day.items(), reverse=True):
-        n = {t: sum(j["type"] == t for j in jobs) for t, _ in SECTIONS}
-        lines.append(f"| [{day}](jobs/{day}.md) | {len(jobs)} | {n['internship']} | {n['full_time']} |")
+    order = sorted(by_day, reverse=True)
+    week, month = (chart.full_days(by_day, n) for n in (7, chart.DAYS))
+    lines = ["# Job Radar", "", "New tech internships and new-grad jobs in the USA, collected every 15 minutes from 8 job boards on GitHub. Every job is listed once.", ""]
+    if week:
+        n = {t: sum(counts[t] for _, counts in week) for t, _ in SECTIONS}
+        lines += [f"**Last {len(week)} full days:** {sum(n.values()):,} new jobs, {n['internship']:,} internships and {n['full_time']:,} full-time", ""]
+    lines += [(f"**[Newest jobs](jobs/{order[0]}.md)** | " if order else "") + f"**[Website and application tracker]({SITE})** | [How it works](docs/PLAN.md)", "",
+              "## New jobs per day", ""]
+    if len(month) > 1:
+        alt = f"Line graph of new internships and full-time jobs per day, {month[0][0]:%b} {month[0][0].day} to {month[-1][0]:%b} {month[-1][0].day}. The numbers are in the table."
+        lines += [f'<a href="{SITE}"><picture><source media="(prefers-color-scheme: dark)" srcset="jobs/chart-dark.svg"><img src="jobs/chart-light.svg" width="100%" alt="{alt}"></picture></a>', ""]
+    lines += day_table(order[:7], by_day)
+    if order[7:]:
+        lines += ["", "<details>", "<summary>Older days</summary>", "", *day_table(order[7:], by_day, year=True), "", "</details>"]
     lines += ["", f"{older:,} listings from before the first day are stored, so they never show up as new, but not listed.", "",
               "## Good to know", "",
               "- Only tech roles in the USA are shown. Everything left out, with the reason, is in [jobs/hidden.csv](jobs/hidden.csv).",

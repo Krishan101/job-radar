@@ -50,6 +50,8 @@ flowchart TD
   render -->|day_pages, page_check, readme| pages
   render -->|day_rows, index| feed
   render -->|hidden_reason| relevance
+  render -->|svg, full_days| chart
+  pages -->|full_days| chart
   render -->|atomic_write| state
   pages -->|openings, places| labels
   feed -->|openings, places, seasons, is_hardware| labels
@@ -74,6 +76,7 @@ flowchart TD
 | `relevance.py` | Tech and USA rules |
 | `labels.py` | Season, software or hardware, US place first, which openings share a row |
 | `pages.py` | The Markdown pages and the README |
+| `chart.py` | The graph in the README |
 | `feed.py` | The website's files |
 | `render.py` | Writes all files made from the stored jobs |
 
