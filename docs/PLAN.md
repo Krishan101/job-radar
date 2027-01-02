@@ -123,7 +123,7 @@ Apply link: the company's page first, then the vanshb03 short link, then Jobrigh
 | Every run | No more than 2,000 new jobs at once | Nothing is saved, the run fails |
 | Every run | Every day page has every job and every link | The run fails |
 | Daily, 6:09 AM | Audit: all sources read from scratch, all pages checked | `AUDIT.md` shows it, the run fails |
-| By hand | `python scripts/check_sources.py`, which shares no code with the rest | It lists what is missing |
+| Daily, after the audit | `scripts/check_sources.py` compares the boards' data files and the pages people see on GitHub with the stored jobs. It shares no code with the rest | It reads again once, then lists what is missing and the run fails |
 
 A failed run sends an email from GitHub. A source that is briefly offline is a warning, not a failure.
 

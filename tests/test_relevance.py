@@ -85,3 +85,18 @@ def test_hidden_jobs_leave_pages_but_are_logged_and_kept(tmp_path):
 def test_day_with_only_hidden_jobs_keeps_an_empty_page(tmp_path):
     render(state_with([job(1, title="Cook")], tmp_path), tmp_path)
     assert "No new jobs yet today" in (tmp_path / "jobs" / "2026-12-09.md").read_text()
+
+
+@pytest.mark.parametrize("title", [
+    "PDK Engineer Intern", "GTM Engineer", "Engineer I-Applications", "Engineer II, Integration - New Grad - 6202", "Early Career Engineering Internships and New-Grad Roles",
+    "2027 Intern - Applied and Research Scientist/Engineer", "Engineering Intern, Pathfinding (Summer 2027)", "Technology Intern - Merchandising", "Data Collection Engineer Intern",
+    "Technical Support Engineer - Software - Application Support", "Research Intern - OneDrive - SharePoint", "Validation Intern", "Graduate Recruitment Opportunities (GRO) - Technology"])
+def test_tech_jobs_once_hidden_by_mistake(title):
+    assert check(title)[0]
+
+
+@pytest.mark.parametrize("title", [
+    "AI Data Collection Associate", "Technical Support Consultant Intern", "Sustainability Engineer Intern", "Implementation Specialist Level 1", "Infrastructure Engineering Intern - Civil / Mechanical",
+    "Engineering Technician", "Metal Casting - Research Scientist", "Technical Product Manager Intern"])
+def test_still_hidden(title):
+    assert not check(title)[0]

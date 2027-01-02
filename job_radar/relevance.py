@@ -29,10 +29,10 @@ NEVER = _any(
     r"technicians?", r"tech \d", r"(?:pharmacy|transit|assistant) tech", r"server repair", r"(?:motherboard|server) (?:mb )?tester", r"tester (?:[-–] )?server\b.*", r"motherboard", r"sort and settle", r"robot (?:pilot|teleoperator)", r"stormwater", r"energy management", r"railcar", r"barista", r"cook", r"cashier", r"store ?# ?\d*", r"front end (?:manager|entry level)", r"front end/pic",
     r"nurs(?:e|ing)", r"dietitian", r"hospitalist", r"\w*oncologist", r"paralegal", r"tax llm", r"executive assistant", r"category manager", r"sms manager", r"production artist", r"attorney", r"librarian",
     r"tutor", r"annotators?", r"annotation", r"trainer", r"teacher", r"instructor", r"correspondent", r"writer", r"news editor", r"post-?doc\w*", r"predoctoral", r"coordinator",
-    r"data (?:collection|entry)", r"contributors?", r"evaluators?", r"rater", r"record(?:ing)? videos", r"data researcher", r"quality control", r"hiring managers", r"content creator",
+    r"data (?:collection(?! engineer)|entry)", r"contributors?", r"evaluators?", r"rater", r"record(?:ing)? videos", r"data researcher", r"quality control", r"hiring managers", r"content creator",
     r"product (?:manager\w*|management|owner|marketing)", r"product line management", r"(?:program|project|change|account|sales|store|territory|office) (?:manager|management)",
     r"(?:job|career\w*|career services|business|content|curriculum|training|skill|community \w+|fragrance|email|creative) developer", r"business development", r"product developer",
-    r"help ?desk", r"service ?desk", r"desktop support", r"(?:it|technical|technology|customer|tech|user) support", r"support specialist", r"training and support",
+    r"help ?desk", r"service ?desk", r"desktop support", r"(?:it|technical|technology|customer|tech|user) support(?! engineer)", r"support specialist", r"training and support",
     r"sales (?:engineer|representative|associate|development)", r"security (?:guard|officer|supervisor)", r"personal banker", r"relationship rep",
 )
 CLEAR = _any(
@@ -47,6 +47,7 @@ CLEAR = _any(
     r"qa (?:engineer|analyst|tester|automation)\w*", r"quality assurance (?:test )?(?:engineer|analyst)\w*", r"test automation",
     r"business intelligence", r"(?:it|technology|technical|applications?|solutions?|product|implementation|integration|information|reporting|insights|digital|systems) (?:product |delivery )?analysts?",
     r"marketing (?:data|analyst|ai)", r"supply chain (?:data|artificial intelligence)", r"code audit",
+    r"tech(?:nology)? intern(?:ship)?", r"recruitment opportunities(?: \(\w+\))? - technology",
     r"compiler\w*", r"embedded", r"firmware", r"fpga", r"field-programmable gate arrays?", r"asics?", r"quantitative", r"quants?", r"operations research",
 )
 NOT = _any(
@@ -66,10 +67,14 @@ TECH = _any(
     r"(?:applications?|integration|interactive) development", r"(?:applications?|apps?) (?:delivery|integration|specialist|intern\w*)", r"mobile applications?", r"automation", r"automated", r"digitali[sz]ation", r"(?:member of )?technical staff", r"mts", r"multi-?modal", r"(?:foundation\w*|diffusion|language) models?", r"human machine", r"computer", r"developers?", r"oracle", r"salesforce", r"servicenow", r"sap", r"erp", r"m365", r"wordpress", r"react", r"java", r"python", r"ios", r"android", r"\.net", r"linux", r"blockchain", r"crypto\w*", r"extended reality", r"vr", r"ux", r"ui",
     r"product (?:\w+ )?engineer\w*", r"architectures?", r"datapath", r"computing", r"app dev", r"apps", r"application (?:& |professional )?design\w*", r"website", r"web", r"google workspace", r"mod ?sim", r"m&s", r"fgpa", r"video generation", r"imaging", r"audio", r"end-to-end driving", r"on-device", r"entity resolution", r"knowledge engineer", r"agile", r"business (?:analysis|systems|consultant|process)", r"applications? systems", r"engineering systems", r"systems (?:assistant|intern)", r"dev ?sec", r"hitl engineer",
     r"eng(?:ineer)? ?(?:sr |prin |\w{1,3} )*[-–,]? ?(?:sys|systems|test|applications|integration)",
+    r"^(?:\d{4} )?engineer(?:ing)? (?:intern(?:ship)?|new grad)(?= ?[-–,])", r"(?:gtm|optical|components?|servo|failure analysis|design evaluation|characterization|qubit|neural|e-?commerce(?: \S+){0,4}|its) engineer\w*",
+    r"engineer(?: i{1,3}| \d)? ?[-,] ?(?:integration|applications|layout)", r"integration specialist", r"technical (?:innovation|integration|enablement)", r"(?:mobility|government) tech(?:nologies)? engineering", r"techstart",
+    r"pdk", r"nvm", r"advanced packaging", r"device (?:integration|physics)", r"validation intern", r"(?:product|and) validation", r"mission (?:dev|applications)", r"finance engineering",
+    r"app spt", r"epic analyst", r"metadata", r"sharepoint", r"internet", r"information risk", r"financial systems", r"personalization", r"nvidia",
     r"security", r"secruity", r"identity (?:and|&) access\w*", r"threat intelligence", r"csoc", r"formal methods", r"analyse d.affaires",
 )
 VAGUE = set("""intern interns internship internships co op coop new grad graduate early career entry level junior jr senior associate assistant student trainee apprentice
-undergraduate college university phd masters master s ms bs md summer spring fall winter and or the of a to for program opportunities multiple teams track
+roles role applied undergraduate college university phd masters master s ms bs md summer spring fall winter and or the of a to for program opportunities multiple teams track
 i ii iii engineer engineers engineering technical technologist research researcher scientist development product design r d specialist analyst fellow general generalist core""".split())
 
 

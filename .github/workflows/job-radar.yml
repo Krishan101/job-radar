@@ -63,6 +63,16 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "exit code: $code"
 
+      - name: Independent check that no job of any board is missing
+        id: check
+        if: steps.mode.outputs.args == 'audit'
+        continue-on-error: true                 # commit first, then fail below
+        run: |
+          set -o pipefail
+          python scripts/check_sources.py && exit 0
+          echo "a board may have added a job seconds ago: read again, then check again"
+          python -m job_radar run && python scripts/check_sources.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Commit if anything changed
         id: commit
         if: always()
@@ -85,6 +95,12 @@ jobs:
             git diff --cached --quiet || git commit -q --amend --no-edit
           done
           echo "push failed after 3 tries"
+          exit 1
+
+      - name: Fail if a job is missing
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "jobs on a board are missing here, see the Independent check step"
           exit 1
 
       - name: Fail if the run failed

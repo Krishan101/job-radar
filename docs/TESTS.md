@@ -26,5 +26,5 @@ Samples: `tests/fixtures/sources/` has real lines from each source, `expected_co
 
 Checked by hand on live data after a larger change:
 
-1. `python scripts/check_sources.py` finds nothing missing.
+1. `python scripts/check_sources.py` finds nothing missing (it also runs daily on GitHub).
 2. `python -m job_radar audit --dry-run` reports 0 problems.

@@ -136,6 +136,6 @@ def readme(by_day, older):
               "| `data/` | Every job ever seen. Everything else is made from it |",
               "| `site-data/` | The same jobs for the website |",
               "| `job_radar/` | The code |",
-              "| `tests/`, `scripts/`, `docs/` | Tests, a manual check of the sources, and the plan, checklist, log and test list |", "",
+              "| `tests/`, `scripts/`, `docs/` | Tests, the daily check of the sources, and the plan, checklist, log and test list |", "",
               "_This page is written by the code (`job_radar/pages.py`). Changes made here by hand are overwritten._", ""]
     return "\n".join(lines)

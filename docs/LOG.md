@@ -9,13 +9,16 @@ Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is 
 ## 2027-01-02: step 7 (review of the whole repo)
 
 - **Sources.** An independent reader compared all 8 sources with the stored jobs: 16,870 listings, 0 missing. About 430 Simplify jobs had looked late. 169 were checked against Simplify's own history: none was missed.
-- **Same data everywhere.** 19,313 stored jobs = 11,719 from before Dec 8 + 5,785 shown + 1,809 hidden. Pages, README and website files agree.
+- **Board pages.** The pages people see on GitHub were compared as well: every open job is stored.
+- **Fixed: 67 tech jobs were hidden by mistake**, such as "PDK Engineer Intern" and "GTM Engineer". The title rules now know them. All hidden titles and places were read through; no other mistakes found.
+- **New daily check.** `scripts/check_sources.py` runs after the daily audit and GitHub sends an email if a job is missing. Tried by deleting 3 stored jobs: it found all 3.
+- **Same data everywhere.** 19,313 stored jobs = 11,719 from before Dec 8 + 5,785 shown + 1,809 hidden (5,852 and 1,742 after the fix above). Pages, README and website files agree.
 - **Decided once.** Season, software or hardware, and which openings share a row are now decided here (`labels.py`) and sent to the website. Before, the website had its own rules, which gave 5 more rows than the pages.
 - **Fixed.** A US location now comes first. 20 jobs showed a foreign city although they also have a US one.
 - **Split.** `render.py` became `pages.py` (Markdown), `feed.py` (website files) and `render.py` (writes them).
 - **Removed.** Two settings nobody used, the old title exclusion, a second command line in `fetch.py`, three one-time scripts, the weekly heartbeat (the daily audit does its job) and empty placeholder files.
-- **Added.** `scripts/check_sources.py`, the independent source check. New README, PLAN and TESTS.
-- **How it was checked.** 296 tests green. All job rows identical except the 20 locations. 150 rounds of damaged job data. Live audit on a copy: 16,865 listings, 0 problems.
+- **Added.** New README, PLAN and TESTS.
+- **How it was checked.** 317 tests green. All job rows identical except the 20 locations. 150 rounds of damaged job data. Live audit on a copy: 16,865 listings, 0 problems.
 
 ## 2027-01-02: seasons
 

@@ -46,6 +46,9 @@ In [job-tracker's checklist](https://github.com/Krishan101/job-tracker/blob/main
 - [x] Links between all files and functions drawn (PLAN, "Who uses what")
 - [x] Every file reviewed, unused settings, functions and scripts removed
 - [x] All 8 sources checked with an independent reader: nothing missing
+- [x] The boards' own pages on GitHub compared too: every open job is stored
+- [x] That comparison runs every day after the audit, and a missing job sends an email
+- [x] Hidden jobs reviewed: 67 tech jobs were hidden by mistake, now shown
 - [x] Stored jobs, pages and website files compared: no differences
 - [x] README, PLAN and TESTS rewritten for the final setup
 
