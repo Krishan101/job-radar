@@ -2,6 +2,7 @@
 import html
 import re
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 
 class FormatError(Exception):
@@ -26,6 +27,10 @@ def strip_tags(s):
 
 
 def is_http(url):
+    try:
+        urlsplit(url or "")          # "http://[abc" raises: skip that row, never crash the run
+    except ValueError:
+        return False
     return bool(re.match(r"^https?://[^\s/]+", url or ""))
 
 

@@ -10,7 +10,7 @@ Title rules are checked in order and the first match wins:
 No match: hidden."""
 import re
 
-from .normalize import clean_title
+from .normalize import STATES, clean_title
 
 
 def _any(*parts):
@@ -98,14 +98,22 @@ COUNTRIES = {"canada", "uk", "united kingdom", "england", "scotland", "wales", "
              "costa rica", "cayman islands", "london"}
 
 
+ABROAD = COUNTRIES | {"ontario", "british columbia", "quebec", "québec", "alberta", "manitoba", "saskatchewan", "nova scotia", "new brunswick",
+                      "on", "bc", "qc", "ab", "mb", "sk", "ns", "nb", "nl", "pei", "toronto", "vancouver", "montreal", "montréal", "ottawa", "calgary",
+                      "waterloo", "bengaluru", "bangalore", "hyderabad", "mumbai", "pune", "tel aviv", "mexico city", "paris", "berlin", "munich",
+                      "amsterdam", "zurich", "zürich", "sydney", "melbourne", "tokyo", "shanghai", "beijing"}
+IN_USA = {"us", "usa", "u.s.", "united states", "america"} | set(STATES) | set(STATES.values())
+
+
 def abroad(location):
-    loc = location.strip()
+    """Abroad when it names a foreign place and nothing in the USA ("Vancouver, WA" and "Paris, TX" are in the USA)."""
+    loc = location.strip().casefold()
     if re.search(r"\+\d+$", loc):            # "Toronto, Canada +2": the other places are not listed
         return False
-    remote = re.match(r"remote in (.+)", loc, re.I)
-    if remote:
-        return not re.search(r"\b(?:usa?|united states)\b", remote.group(1), re.I)
-    return loc.split(",")[-1].strip().casefold() in COUNTRIES
+    parts = {p.strip() for p in re.split(r"[,()/&;]| - | – |\bor\b|\band\b|\bremote in\b", loc)}
+    if parts & IN_USA:
+        return False
+    return bool(parts & ABROAD) or bool(re.match(r"remote in \S", loc))
 
 
 def hidden_reason(job):

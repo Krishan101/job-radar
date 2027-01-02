@@ -7,7 +7,7 @@ from job_radar.pipeline import Ingestor
 from job_radar.state import State
 
 ET = ZoneInfo("America/New_York")
-CFG = {"fuzzy_window_days": 7, "exclude_title_keywords": []}
+CFG = {"exclude_title_keywords": []}
 T0 = datetime(2026, 12, 9, 10, 0, tzinfo=ET)
 
 
@@ -64,12 +64,13 @@ def test_d5_different_cities_stay_separate(tmp_path):
     assert i.ingest(jr(loc="Seattle, WA, United States"))[0] == "new"
 
 
-def test_d6_d7_fuzzy_window(tmp_path):
+def test_d6_d7_title_window(tmp_path):
     st = State(tmp_path)
     ing(st).ingest(row(native="simplifyjobs:u1"))
     assert ing(st, T0 + timedelta(days=5)).ingest(jr(jid="b" * 24))[0] == "merged"
-    # last_seen_day is now day 5; 8 days after that the fuzzy match expires
-    assert ing(st, T0 + timedelta(days=13)).ingest(jr(jid="c" * 24))[0] == "new"
+    # last seen on day 5; a repost within 30 days is a repeat, later it is news again
+    assert ing(st, T0 + timedelta(days=35)).ingest(jr(jid="d" * 24))[0] == "merged"
+    assert ing(st, T0 + timedelta(days=66)).ingest(jr(jid="c" * 24))[0] == "new"
 
 
 def test_d8_job_stays_on_first_day(tmp_path):
@@ -126,14 +127,14 @@ def test_d14_type_conflict_keeps_first(tmp_path):
     assert st.jobs[jid]["type"] == "internship" and "type conflict" in i.warnings[0]
 
 
-def test_ambiguous_fuzzy_match_is_new(tmp_path):
+def test_jobright_copy_joins_one_of_several_openings(tmp_path):
     st2 = State(tmp_path)
     i2 = ing(st2)
     i2.ingest(row("simplify-newgrad", "Microsoft", "Software Engineer", "Redmond, WA", "https://careers.microsoft.com/1"))
     i2.ingest(row("simplify-newgrad", "Microsoft", "Software Engineer", "Redmond, WA", "https://careers.microsoft.com/2"))
     out = i2.ingest(row("jobright-swe-newgrad", "Microsoft", "Software Engineer", "Redmond, WA, United States",
                         "https://jobright.ai/jobs/info/" + "e" * 24, native="jobright:" + "e" * 24))
-    assert out[0] == "new" and len(st2.jobs) == 3
+    assert out[0] == "merged" and len(st2.jobs) == 2
 
 
 def test_seed_day_is_backlog(tmp_path):
@@ -188,3 +189,46 @@ def test_after_seed_placement_is_first_seen(tmp_path):
     _, a = i.ingest(Row("simplify-intern", "internship", "A", "SWE Intern", [], "https://a.com/1", "simplifyjobs:1",
                         extra={"posted_epoch": 1}))
     assert st.jobs[a]["day"] == "2026-12-09" and st.jobs[a]["first_seen"] == NOW.isoformat(timespec="seconds")
+
+
+# Attempts to break the matching (v2 step 3)
+import pytest
+from job_radar import normalize as nz
+
+
+@pytest.mark.parametrize("a,b", [("Data Engineer Intern - Spring 2027", "Data Engineer Intern - Summer 2027"), ("C++ Developer", "C# Developer"),
+                                 ("SWE Intern - Summer 2026", "SWE Intern - Summer 2027"), ("Software Engineer I", "Software Engineer II")])
+def test_lookalike_titles_stay_separate(tmp_path, a, b):
+    st = State(tmp_path)
+    i = ing(st)
+    i.ingest(row(title=a, native="simplifyjobs:u1"))
+    assert i.ingest(jr(title=b))[0] == "new"
+
+
+def test_title_without_a_season_matches(tmp_path):
+    i = ing(State(tmp_path))
+    i.ingest(row(title="Software Engineer Intern - Summer 2027", native="simplifyjobs:u1"))
+    assert i.ingest(jr(title="Software Engineer Intern"))[0] == "merged"
+
+
+def test_same_city_name_in_another_state_stays_separate(tmp_path):
+    i = ing(State(tmp_path))
+    i.ingest(row(loc="Columbus, OH", native="simplifyjobs:u1"))
+    assert i.ingest(jr(loc="Columbus, GA, United States"))[0] == "new"
+    assert i.ingest(jr(loc="Columbus, Ohio, United States", jid="b" * 24))[0] == "merged"
+    assert nz.same_place(["NYC"], ["New York, NY, United States"]) and nz.same_place(["SF"], ["San Francisco, CA"])
+
+
+def test_jobright_side_by_side_is_two_openings_a_repost_is_not(tmp_path):
+    st = State(tmp_path)
+    i = ing(st)
+    i.in_file = {"jobright:" + "a" * 24, "jobright:" + "b" * 24}
+    assert i.ingest(jr(jid="a" * 24))[0] == i.ingest(jr(jid="b" * 24))[0] == "new"
+    later = ing(st, T0 + timedelta(days=4))
+    later.in_file = {"jobright:" + "c" * 24}          # the first two are gone from the list
+    assert later.ingest(jr(jid="c" * 24))[0] == "merged"
+
+
+def test_malformed_link_is_skipped_not_a_crash():
+    from job_radar.adapters import is_http
+    assert not is_http("http://[abc/jobs/1") and not is_http("") and is_http("https://x.com/jobs/1")

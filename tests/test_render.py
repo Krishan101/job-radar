@@ -13,7 +13,7 @@ def job(i, type_="internship", company="Acme", title="Software Engineer Intern",
         locs=("Austin, TX",), url=None):
     return {"id": f"j_{i}", "company": company, "title": title, "locations": list(locs), "type": type_,
             "apply_url": url or f"https://jobs.lever.co/acme/{i}", "first_seen": f"{'2026-12-09' if day == 'backlog' else day}T{t}:00-05:00",
-            "day": day, "urls": [], "canonical_urls": [], "native_keys": [], "fuzzy_key": f"k{i}",
+            "day": day, "urls": [], "keys": [], "native_keys": [], "fuzzy_key": f"k{i}",
             "sources": [], "extra": {}, "last_seen_day": day}
 
 
@@ -49,7 +49,7 @@ def test_r2_idempotent(tmp_path):
 
 def test_r3_escaping_keeps_five_columns():
     evil = job(9, company="A|B", title="x `code` [link](y) <script> *b* \n next", locs=["C|D"])
-    line = rd.row_md(evil)
+    line = rd.row_md([evil])
     unescaped_pipes = sum(1 for i, ch in enumerate(line) if ch == "|" and (i == 0 or line[i - 1] != "\\"))
     assert unescaped_pipes == 6 and "\n" not in line and "<script>" not in line and "\\`code\\`" in line
 
@@ -105,7 +105,7 @@ def test_r10_backlog_not_rendered(tmp_path):
 
 def test_date_only_precision_shows_dash():
     j = dict(job(1), added_precision="date")
-    assert " | - | [Apply]" in rd.row_md(j) and " | 10:00&nbsp;AM | " in rd.row_md(job(2))
+    assert " | - | [Apply]" in rd.row_md([j]) and " | 10:00&nbsp;AM | " in rd.row_md([job(2)])
 
 
 def test_h2b_page_check_passes_on_real_render(tmp_path):
@@ -115,8 +115,8 @@ def test_h2b_page_check_passes_on_real_render(tmp_path):
 
 def test_h2a_page_check_catches_missing_job():
     pages = rd.day_pages("2026-12-09", SIX)
-    broken = [(n, t.replace(rd.row_md(SIX[2]) + "\n", "")) for n, t in pages]
-    with pytest.raises(rd.PageCheckError, match="5 rows rendered for 6 jobs") as e:
+    broken = [(n, t.replace(rd.row_md([SIX[2]]) + "\n", "")) for n, t in pages]
+    with pytest.raises(rd.PageCheckError, match="5 rows rendered, expected 6") as e:
         rd.page_check("2026-12-09", SIX, broken)
     assert "Zeta / Data Engineer Intern" in str(e.value)
 
@@ -134,3 +134,16 @@ def test_collapsible_sections_well_formed():
             assert lines[i + 1] == "" and lines[i + 2].startswith("| Company |")   # GitHub needs the blank line
         if l == "</details>":
             assert lines[i - 1] == ""
+
+
+def test_openings_share_a_row():
+    same = [dict(job(i, t=f"1{i}:00"), fuzzy_key="acme|swe") for i in (1, 2, 3)]
+    other_city = dict(job(4, locs=["Boston, MA"]), fuzzy_key="acme|swe")
+    (_, text), = rd.day_pages("2026-12-09", same + [other_city], applied={"j_2": {}}, site_repo="o/r")
+    row = next(l for l in text.splitlines() if "(3 openings)" in l)
+    assert "[Apply](https://jobs.lever.co/acme/3) [2](https://jobs.lever.co/acme/2) [3](https://jobs.lever.co/acme/1)" in row
+    assert row.count("[☐](") == 2 and row.count("[✅](") == 1 and "**4 new**" in text
+    assert sum(l.startswith("| Acme") for l in text.splitlines()) == 2
+    rd.page_check("2026-12-09", same + [other_city], [("x", text)])
+    with pytest.raises(rd.PageCheckError, match="missing"):
+        rd.page_check("2026-12-09", same + [other_city], [("x", text.replace("[2](https://jobs.lever.co/acme/2) ", ""))])

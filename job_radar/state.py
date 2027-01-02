@@ -35,7 +35,7 @@ class State:
         self.dir = Path(data_dir)
         self.jobs = {}
         self.meta = {"version": 1, "files": {}}
-        self.by_native, self.by_url, self.by_fuzzy = {}, {}, {}
+        self.by_native, self.by_key, self.by_title = {}, {}, {}
         self.dirty_months = set()
         self.is_new = True
 
@@ -80,9 +80,9 @@ class State:
         self.jobs[job["id"]] = job
         for k in job["native_keys"]:
             self.by_native[k] = job["id"]
-        for u in job["canonical_urls"]:
-            self.by_url[u] = job["id"]
-        self.by_fuzzy.setdefault(job["fuzzy_key"], []).append(job["id"])
+        for k in job["keys"]:
+            self.by_key[k] = job["id"]
+        self.by_title.setdefault(job["fuzzy_key"], []).append(job["id"])
 
     def new_id(self, key):
         base = "j_" + hashlib.sha1(key.encode()).hexdigest()[:12]
@@ -96,11 +96,11 @@ class State:
         self._index(job)
         self.touch(job)
 
-    def reindex(self, job, native_keys=(), canonical_urls=()):
+    def reindex(self, job, native_keys=(), keys=()):
         for k in native_keys:
             self.by_native[k] = job["id"]
-        for u in canonical_urls:
-            self.by_url[u] = job["id"]
+        for k in keys:
+            self.by_key[k] = job["id"]
 
     def touch(self, job):
         self.dirty_months.add(job["first_seen"][:7])

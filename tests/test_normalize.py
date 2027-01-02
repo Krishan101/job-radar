@@ -45,9 +45,7 @@ def test_n9_exclude_keywords_word_boundary():
     assert not nz.excluded("Seniority Analyst", ["senior"])
 
 
-def test_city_and_aggregator():
+def test_city():
     assert nz.city("Seattle, WA +8") == "seattle"
     assert nz.city("New York City, NY") == nz.city("New York, NY, United States") == "new york"
     assert nz.city("Remote in USA") == "remote"
-    assert nz.is_aggregator("https://jobright.ai/jobs/info/abc") and nz.is_aggregator("https://go.vansh.nyc/1VF")
-    assert not nz.is_aggregator("https://jobs.lever.co/x/1")

@@ -6,6 +6,7 @@ import urllib.parse
 from datetime import date, datetime
 from pathlib import Path
 
+from .normalize import cities, region, same_term
 from .relevance import hidden_reason
 from .state import atomic_write
 
@@ -57,14 +58,27 @@ def issue_link(site_repo, action, j):
     return f"https://github.com/{site_repo}/issues/new?{q}"
 
 
-def row_md(j, applied=None, site_repo=None):
-    line = (f"| {esc(j['company'])} | {esc(j['title'])} | {fmt_loc(j['locations'])} | "
-            f"{fmt_added(j)} | [Apply]({link(j['apply_url'])}) |")
-    if site_repo:
-        if applied and j["id"] in applied:
-            line += f" [✅]({issue_link(site_repo, 'unapply', j)}) |"
+def openings(jobs):
+    """Same type, company, title and cities: one row. Each opening has its own company job id, so its own link."""
+    groups = {}
+    for j in jobs:
+        same = groups.setdefault((j["type"], j["fuzzy_key"], frozenset(cities(j["locations"])), frozenset(map(region, j["locations"]))), [])
+        group = next((g for g in same if all(same_term(j["title"], o["title"]) for o in g)), None)
+        if group is None:
+            same.append([j])
         else:
-            line += f" [☐]({issue_link(site_repo, 'applied', j)}) |"
+            group.append(j)
+    return [g for same in groups.values() for g in same]
+
+
+def row_md(group, applied=None, site_repo=None):
+    j, n = group[0], len(group)
+    links = " ".join(f"[{'Apply' if i == 1 else i}]({link(o['apply_url'])})" for i, o in enumerate(group, 1))
+    line = (f"| {esc(j['company'])} | {esc(j['title'])}{f' ({n} openings)' if n > 1 else ''} | {fmt_loc(j['locations'])} | "
+            f"{fmt_added(j)} | {links} |")
+    if site_repo:
+        line += " " + " ".join(f"[✅]({issue_link(site_repo, 'unapply', o)})" if o["id"] in (applied or {})
+                               else f"[☐]({issue_link(site_repo, 'applied', o)})" for o in group) + " |"
     return line
 
 
@@ -79,7 +93,7 @@ def page_name(day, part):
 def day_pages(day, jobs, prev_day=None, applied=None, site_repo=None):
     """Returns [(filename, text)]. Split into parts of MAX_ROWS rows."""
     by_type = {t: sorted((j for j in jobs if j["type"] == t), key=sort_key) for t, _ in SECTIONS}
-    flat = [(t, j) for t, _ in SECTIONS for j in by_type[t]]
+    flat = [(t, g) for t, _ in SECTIONS for g in openings(by_type[t])]
     chunks = [flat[i:i + MAX_ROWS] for i in range(0, len(flat), MAX_ROWS)] or [[]]
     n_parts = len(chunks)
     is_backlog = day == "backlog"
@@ -104,11 +118,11 @@ def day_pages(day, jobs, prev_day=None, applied=None, site_repo=None):
             nav += [f"[Part {q}]({page_name(day, q)})" for q in range(1, n_parts + 1) if q != p]
         lines += [" | ".join(nav), ""]
         for t, label in SECTIONS:
-            rows = [j for tt, j in chunk if tt == t]
+            rows = [g for tt, g in chunk if tt == t]
             if rows:
                 lines += ["<details open>", f"<summary><h2>{label} ({len(by_type[t])})</h2></summary>", "",
                           HEADER_APPLIED if site_repo else HEADER,
-                          *(row_md(j, applied, site_repo) for j in rows), "", "</details>", ""]
+                          *(row_md(g, applied, site_repo) for g in rows), "", "</details>", ""]
         if not chunk:
             lines += ["No new jobs yet today.", ""]
         if not is_backlog:
@@ -121,14 +135,15 @@ def day_pages(day, jobs, prev_day=None, applied=None, site_repo=None):
 
 
 def page_check(day, jobs, pages):
-    """H2: rendered rows == jobs for the day, and every apply link is present."""
+    """H2: one row per group of openings, and every job's apply link is present."""
     text = "\n".join(t for _, t in pages)
     rows = [l for l in text.splitlines() if l.startswith("| ") and not l.startswith("| Company |")]
     problems = []
-    if len(rows) != len(jobs):
-        problems.append(f"{day}: {len(rows)} rows rendered for {len(jobs)} jobs")
+    expected = len(openings(jobs))
+    if len(rows) != expected:
+        problems.append(f"{day}: {len(rows)} rows rendered, expected {expected}")
     for j in jobs:
-        if f"[Apply]({link(j['apply_url'])})" not in text:
+        if f"]({link(j['apply_url'])})" not in text:
             problems.append(f"{day}: missing {j['company']} / {j['title']} ({j['id']})")
     if problems:
         raise PageCheckError("page check failed:\n  " + "\n  ".join(problems[:20]))

@@ -48,13 +48,17 @@ def test_vague_titles_are_shown(title):
 
 
 @pytest.mark.parametrize("loc", ["Toronto, ON, Canada", "London, UK", "London", "Remote in Canada", "Remote in Jersey", "Canada", "Hong Kong",
-                                 "Warwick, England, United Kingdom", "Bedford, NS, Canada", "Melbourne VIC, Australia"])
+                                 "Warwick, England, United Kingdom", "Bedford, NS, Canada", "Melbourne VIC, Australia",
+                                 "Toronto, ON", "Vancouver, BC", "Canada (Remote)", "Remote - Canada", "Toronto", "Bengaluru", "London, Ontario",
+                                 "Remote (UK)", "CAN Kanata (2), ON", "Hybrid - London, UK", "remote, canada"])
 def test_abroad(loc):
     assert abroad(loc)
 
 
 @pytest.mark.parametrize("loc", ["Little Canada, MN", "Los Alamos, New Mexico, United States", "New Mexico", "Georgia", "Indianapolis, IN", "NYC", "SF",
-                                 "Remote", "Remote in USA", "Cambridge, MA", "London, KY", "Remote - Toronto, Canada +2"])
+                                 "Remote", "Remote in USA", "Cambridge, MA", "London, KY", "Remote - Toronto, Canada +2",
+                                 "Vancouver, WA", "Ontario, CA", "Paris, TX", "Dublin, OH", "US or Canada", "New London, CT", "Washington, DC", "Puerto Rico",
+                                 "Melbourne, FL", "Waterloo, IA", "Berlin, NH", "Manchester (Hybrid)"])
 def test_usa_or_unclear(loc):
     assert not abroad(loc)
 

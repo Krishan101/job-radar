@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
-from . import normalize as nz
+from . import dedupe as dd, normalize as nz
 from .adapters import FormatError, get_adapter
 from .config import source_files
 from .fetch import fetch_source
@@ -63,34 +63,14 @@ def posted(row, now):
     return (d.replace(year=d.year - 1) if d > now.date() else d), None
 
 
-def url_rank(url):
-    return 1 if nz.is_aggregator(url) else 0
-
-
 class Ingestor:
     def __init__(self, state, cfg, now, seed, resolver):
         self.st, self.cfg, self.now, self.seed, self.resolver = state, cfg, now, seed, resolver
         self.today = now.date().isoformat()
-        self.window = cfg["fuzzy_window_days"]
         self.start = cfg.get("start_date")
         self.resolves = 0
+        self.in_file = set()     # source ids of every row in the file being read
         self.new_ids, self.changed_days, self.warnings = [], set(), []
-
-    def _fuzzy_match(self, fkey, locs, aggregator_only):
-        """The single matching job, or None. Ambiguous (2+ candidates) -> None: a duplicate beats a hidden job."""
-        found = []
-        for jid in self.st.by_fuzzy.get(fkey, []):
-            job = self.st.jobs[jid]
-            job_agg_only = all(nz.is_aggregator(u) for u in job["urls"])
-            if not (aggregator_only or job_agg_only):
-                continue  # both have direct links that differ: different jobs (D3)
-            if (date.fromisoformat(self.today) - date.fromisoformat(job["last_seen_day"])).days > self.window:
-                continue
-            a, b = nz.cities(locs), nz.cities(job["locations"])
-            if a and b and not (a & b):
-                continue
-            found.append(job)
-        return found[0] if len(found) == 1 else None
 
     def ingest(self, row):
         """Returns ('skipped'|'new'|'merged', job_id)."""
@@ -107,22 +87,21 @@ class Ingestor:
             target = self.resolver(row.url)
             if target:
                 urls.append(target)
-        canon = [nz.canonical_url(u) for u in urls]
-        canon += [k for k in (nz.ats_key(u, company) for u in urls) if k]   # 7a: indexed like a canonical URL
+        keys = set().union(*(dd.keys(u, company, title) for u in urls))
         if job is None:
-            job = next((self.st.jobs[self.st.by_url[c]] for c in canon if c in self.st.by_url), None)
-        fkey = nz.fuzzy_key(company, title)
+            job = next((self.st.jobs[self.st.by_key[k]] for k in sorted(keys) if k in self.st.by_key), None)
+        title_key = nz.fuzzy_key(company, title)
         if job is None:
-            agg_only = all(nz.is_aggregator(u) for u in urls)
-            job = self._fuzzy_match(fkey, locs, agg_only)
+            job = dd.same_listing(self.st, title_key, title, locs, urls, self.today,
+                                  lambda j: bool(self.in_file.intersection(j["native_keys"])))
 
         if job is None:
-            return "new", self._create(row, company, title, locs, urls, canon, fkey)
-        self._merge(job, row, urls, canon)
+            return "new", self._create(row, company, title, locs, urls, keys, title_key)
+        self._merge(job, row, urls, keys)
         return "merged", job["id"]
 
-    def _create(self, row, company, title, locs, urls, canon, fkey):
-        key = row.native_key or canon[0]
+    def _create(self, row, company, title, locs, urls, keys, title_key):
+        key = row.native_key or nz.canonical_url(row.url)
         first_seen, day, precision = self.now, self.today, "time"
         if self.seed:
             day = "backlog"   # recorded so it is never "new" later, but not shown
@@ -136,9 +115,9 @@ class Ingestor:
                     first_seen, precision = datetime.combine(pd, time(0), self.now.tzinfo), "date"
         job = {
             "id": self.st.new_id(key), "company": company, "title": title, "locations": locs,
-            "type": row.type, "apply_url": min(urls, key=url_rank), "urls": urls,
-            "canonical_urls": sorted(set(canon)), "native_keys": [row.native_key] if row.native_key else [],
-            "fuzzy_key": fkey, "sources": [row.source], "extra": row.extra,
+            "type": row.type, "apply_url": min(urls, key=dd.link_rank), "urls": urls,
+            "keys": sorted(keys), "native_keys": [row.native_key] if row.native_key else [],
+            "fuzzy_key": title_key, "sources": [row.source], "extra": row.extra,
             "first_seen": first_seen.isoformat(timespec="seconds"), "added_precision": precision,
             "day": day, "last_seen_day": self.today,
         }
@@ -147,7 +126,7 @@ class Ingestor:
         self.changed_days.add(job["day"])
         return job["id"]
 
-    def _merge(self, job, row, urls, canon):
+    def _merge(self, job, row, urls, keys):
         changed = False
         if row.source not in job["sources"]:
             job["sources"].append(row.source)
@@ -156,15 +135,15 @@ class Ingestor:
             self.warnings.append(f"type conflict for {job['id']}: kept {job['type']}, {row.source} says {row.type}")
         new_native = [row.native_key] if row.native_key and row.native_key not in job["native_keys"] else []
         new_urls = [u for u in urls if u not in job["urls"]]
-        new_canon = [c for c in canon if c not in job["canonical_urls"]]
-        if new_native or new_urls or new_canon:
+        new_keys = [k for k in keys if k not in job["keys"]]
+        if new_native or new_urls or new_keys:
             job["native_keys"] += new_native
             job["urls"] += new_urls
-            job["canonical_urls"] = sorted(set(job["canonical_urls"]) | set(new_canon))
-            self.st.reindex(job, new_native, new_canon)
+            job["keys"] = sorted(set(job["keys"]) | keys)
+            self.st.reindex(job, new_native, new_keys)
             changed = True
-        best = min(job["urls"], key=url_rank)
-        if url_rank(best) < url_rank(job["apply_url"]):
+        best = min(job["urls"], key=dd.link_rank)
+        if dd.link_rank(best) < dd.link_rank(job["apply_url"]):
             job["apply_url"] = best
             changed = True
         if changed:
@@ -186,7 +165,7 @@ def collection_check(st, stats, audit):
     for row, jid in audit:
         job = st.jobs.get(jid)
         found = job is not None and (row.native_key in job["native_keys"] if row.native_key
-                                     else nz.canonical_url(row.url) in job["canonical_urls"])
+                                     else row.url in job["urls"])
         if not found:
             problems.append(f"{row.source}: '{row.company} / {row.title}' not findable in state")
     if problems:
@@ -247,7 +226,7 @@ def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_li
                 continue
             s.status.append("ok")
             s.rows += len(rows)
-            ids = set()
+            ids, ing.in_file = set(), {row.native_key for row in rows if row.native_key}
             for row in rows:
                 outcome, jid = ing.ingest(row)
                 if outcome == "skipped":

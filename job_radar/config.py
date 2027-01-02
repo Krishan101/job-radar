@@ -30,7 +30,6 @@ def load_config(path="config.yaml"):
         ZoneInfo(cfg["timezone"])
     except (ZoneInfoNotFoundError, ValueError):
         raise ConfigError(f"unknown timezone: {cfg['timezone']}")
-    cfg.setdefault("fuzzy_window_days", 7)
     cfg.setdefault("exclude_title_keywords", [])
     sr = cfg.get("site_repo")
     if sr is not None and (not isinstance(sr, str) or sr.count("/") != 1):

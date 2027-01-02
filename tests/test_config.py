@@ -26,7 +26,6 @@ def test_real_config_loads():
 
 def test_defaults_and_files(tmp_path):
     cfg = load_config(write(tmp_path, GOOD))
-    assert cfg["fuzzy_window_days"] == 7
     assert source_files(cfg["sources"][0]) == [("x.json", "internship")]
     assert source_files(cfg["sources"][1]) == [("README.md", "internship"), ("NG.md", "full_time")]
 

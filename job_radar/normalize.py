@@ -1,13 +1,20 @@
-"""Text cleaning, canonical URLs and dedupe keys."""
+"""Text cleaning and canonical URLs."""
 import re
 import unicodedata
 import urllib.parse as up
 
 DROP_PARAMS = {"ref", "source", "src", "gh_src", "lever-source", "embed", "mobile", "needsredirect",
                "icims", "ats", "lang", "nl", "fr", "oga", "cid"}
-AGGREGATOR_HOSTS = {"jobright.ai", "go.vansh.nyc"}
 COMPANY_SUFFIXES = {"inc", "llc", "corp", "corporation", "incorporated", "ltd", "limited", "co", "plc", "gmbh"}
 CITY_ALIASES = {"nyc": "new york", "new york city": "new york", "sf": "san francisco"}
+STATES = {"alabama": "al", "alaska": "ak", "arizona": "az", "arkansas": "ar", "california": "ca", "colorado": "co", "connecticut": "ct",
+          "delaware": "de", "florida": "fl", "georgia": "ga", "hawaii": "hi", "idaho": "id", "illinois": "il", "indiana": "in", "iowa": "ia",
+          "kansas": "ks", "kentucky": "ky", "louisiana": "la", "maine": "me", "maryland": "md", "massachusetts": "ma", "michigan": "mi",
+          "minnesota": "mn", "mississippi": "ms", "missouri": "mo", "montana": "mt", "nebraska": "ne", "nevada": "nv", "new hampshire": "nh",
+          "new jersey": "nj", "new mexico": "nm", "new york": "ny", "north carolina": "nc", "north dakota": "nd", "ohio": "oh", "oklahoma": "ok",
+          "oregon": "or", "pennsylvania": "pa", "rhode island": "ri", "south carolina": "sc", "south dakota": "sd", "tennessee": "tn", "texas": "tx",
+          "utah": "ut", "vermont": "vt", "virginia": "va", "washington": "wa", "west virginia": "wv", "wisconsin": "wi", "wyoming": "wy",
+          "district of columbia": "dc", "puerto rico": "pr"}
 
 
 def clean_text(s):
@@ -22,7 +29,7 @@ def clean_title(s):
 
 
 def _fold(s):
-    s = clean_text(s).casefold().replace("&", " and ")
+    s = clean_text(s).casefold().replace("&", " and ").replace("c++", "cplusplus").replace("c#", "csharp")
     return re.sub(r"[^\w\s]", " ", s)
 
 
@@ -41,6 +48,15 @@ def norm_title(s):
     return " ".join(s.split())
 
 
+def same_term(a, b):
+    """False when two titles name different seasons or years ("Summer 2027" / "Fall 2027"). One without any fits both."""
+    for rule in (r"\b(spring|summer|fall|autumn|winter)\b", r"\b(20\d\d)\b"):
+        x, y = set(re.findall(rule, a.casefold())), set(re.findall(rule, b.casefold()))
+        if x and y and not x & y:
+            return False
+    return True
+
+
 def fuzzy_key(company, title):
     return f"{norm_company(company)}|{norm_title(title)}"
 
@@ -57,6 +73,24 @@ def cities(locations):
     return {city(l) for l in locations if l.strip()}
 
 
+def same_place(a, b):
+    """Two location lists share a city. The same city name in two states ("Columbus, OH" / "Columbus, GA") does not count."""
+    for x in a:
+        for y in b:
+            if city(x) == city(y):
+                rx, ry = region(x), region(y)
+                if not rx or not ry or rx == ry:
+                    return True
+    return False
+
+
+def region(location):
+    """State code, or the last part for other countries; "" when it is not given."""
+    parts = [p.strip() for p in re.sub(r"\s*\+\d+$", "", location).split(",")[1:]]
+    parts = [p for p in parts if p.casefold() not in ("united states", "usa", "us")]
+    return STATES.get(parts[0].casefold(), parts[0].casefold()) if parts else ""
+
+
 def canonical_url(url):
     s = up.urlsplit(url.strip())
     host = s.netloc.lower().removeprefix("www.")
@@ -66,40 +100,6 @@ def canonical_url(url):
     return host + s.path.rstrip("/") + (f"?{q}" if q else "")
 
 
-def is_aggregator(url):
-    return up.urlsplit(url).netloc.lower().removeprefix("www.") in AGGREGATOR_HOSTS
-
-
 def excluded(title, keywords):
     t = clean_text(title).casefold()
     return any(re.search(rf"\b{re.escape(k.casefold())}\b", t) for k in keywords)
-
-
-UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
-
-
-def ats_key(url, company):
-    """Job-system key: the same posting behind differently formatted links (PLAN 7a). None if unknown."""
-    s = up.urlsplit(url.strip())
-    host = s.netloc.lower().removeprefix("www.")
-    path = s.path.lower()
-    q = {k.lower(): v for k, v in up.parse_qsl(s.query)}
-    if host.endswith((".myworkdayjobs.com", ".myworkdaysite.com")):
-        m = re.match(r"/(?:[a-z]{2}-[a-z]{2}/)?recruiting/([^/]+)/", path)
-        tenant = m.group(1) if m else host.split(".")[0]
-        m = re.search(r"/job/.*_([a-z0-9-]*\d[a-z0-9-]*)(?:/|$)", path)
-        return f"workday:{tenant}:{re.sub(r'(?<=\d)-\d{1,2}$', '', m.group(1))}" if m else None
-    if host.endswith((".icims.com", ".jibeapply.com")) or "icims" in q:
-        m = re.match(r"/jobs/(\d+)(?:/|$)", path)
-        return f"icims:{norm_company(company)}:{m.group(1)}" if m else None
-    if q.get("gh_jid", "").isdigit():
-        return f"greenhouse:{q['gh_jid']}"
-    if host.endswith("greenhouse.io"):
-        m = re.search(r"/jobs/(\d+)(?:/|$)", path)
-        jid = m.group(1) if m else q.get("token", "")
-        return f"greenhouse:{jid}" if jid.isdigit() else None
-    for name, domain in (("lever", "lever.co"), ("ashbyhq", "ashbyhq.com")):
-        if host.endswith(domain):
-            m = re.match(rf"/[^/]+/({UUID})(?:/|$)", path)
-            return f"{name}:{m.group(1)}" if m else None
-    return None
