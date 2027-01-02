@@ -6,6 +6,18 @@ The bot's own commits (`RUN: ...`, `# Audit: ...`) are not listed. They only upd
 
 Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is the design, [TESTS](TESTS.md) is the test spec.
 
+## 2027-01-01: v2 step 2 (tech jobs in the USA only)
+
+| Time | Commit | Change |
+|---|---|---|
+| 19:42 | `4dacb97` | Only tech roles in the USA are shown. Rules are in `job_radar/relevance.py` and read the job title and locations |
+| 19:42 | `f69c51f` | All pages back to Dec 8 and the website data rebuilt with the filter |
+
+- **Result.** 7,855 listed jobs became 6,032. Hidden: 947 outside the USA, 450 unwanted roles, 341 with no tech word in the title, 85 in non-tech teams.
+- **Nothing is deleted.** Hidden jobs stay in `data/` and are listed with the reason in `jobs/hidden.csv`. Jobs marked as applied are never hidden.
+- **Decisions by Krishan.** Business analysts stay. Unclear titles such as "Engineering Intern" stay. General quality assurance is hidden. Hardware roles stay, with a software / hardware filter on the new website. USA only.
+- **How it was checked.** Trial runs reviewed before applying; 256 tests green. Audit at 7:43 PM: 16,890 listings re-read, 0 problems, 1 late catch (an old listing Simplify re-added).
+
 ## 2027-01-01: v2 planned, step 1 (cleanup)
 
 | Time | Commit | Change |

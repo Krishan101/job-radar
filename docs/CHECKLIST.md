@@ -15,12 +15,13 @@ Two public repos: `job-radar` collects and posts jobs, a second repo holds the w
 - [x] Merged branch `v1.1.1-ats-dedupe` deleted
 - [x] Unused tokens `job-radar-site` and `colab-access` deleted (you)
 
-### Step 2. Tech jobs only
-- [ ] Definition of "tech" confirmed (you)
-- [ ] Title rules written, with tests from real titles
-- [ ] Log of removed jobs
-- [ ] Dry run on live data: list and counts reviewed (you)
-- [ ] Applied to new and already listed jobs, audit 0 problems
+### Step 2. Tech jobs in the USA only
+- [x] Definition of "tech" confirmed (you): business analysts and hardware stay; product managers, technicians and general quality assurance are hidden
+- [x] Title rules written, with tests from real titles
+- [x] USA only: a job is hidden when every location is abroad
+- [x] Log of hidden jobs: `jobs/hidden.csv`
+- [x] Dry run on live data: list and counts reviewed (you)
+- [x] Applied to new and already listed jobs: 7,855 -> 6,032 shown, audit 0 problems
 
 ### Step 3. New dedupe
 - [ ] New matching rules designed and approved (you)
@@ -43,7 +44,7 @@ Two public repos: `job-radar` collects and posts jobs, a second repo holds the w
 ### Step 5. Website
 - [ ] New UI for laptop and phone
 - [ ] Recent days load first, older days through filters
-- [ ] Filters: type, date, status, location, season (January/spring)
+- [ ] Filters: type, date, status, location, season (January/spring), software / hardware
 - [ ] Checked on laptop and phone (you)
 
 ### Step 6. Browser tests
