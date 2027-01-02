@@ -23,7 +23,7 @@ Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is 
 ## 2027-01-02: new README
 
 - **Graph (chosen by Krishan out of three).** One bar per day with its number of new jobs, last 14 days, drawn by `job_radar/chart.py` after every run. It follows GitHub's light or dark mode, and a click opens the website. The newest day is lighter, because it is still filling up. A line graph was tried first and replaced.
-- **Shorter.** The table shows 7 days, older days open with a click. The counts of the last 7 full days are at the top.
+- **Shorter.** No folder list, sources as a list instead of a table. The table of days shows 7 days, older days open with a click. The counts of the last 7 full days are at the top.
 
 ## 2027-01-02: second code check with tools
 

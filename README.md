@@ -58,21 +58,9 @@ New tech internships and new-grad jobs in the USA, collected every 15 minutes fr
 
 ## Sources
 
-| Board | Repos |
-|---|---|
-| SimplifyJobs | [Summer2027-Internships](https://github.com/SimplifyJobs/Summer2027-Internships), [New-Grad-Positions](https://github.com/SimplifyJobs/New-Grad-Positions) |
-| vanshb03 | [Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships), [New-Grad-2027](https://github.com/vanshb03/New-Grad-2027) |
-| speedyapply | [2027-SWE-College-Jobs](https://github.com/speedyapply/2027-SWE-College-Jobs), [2027-AI-College-Jobs](https://github.com/speedyapply/2027-AI-College-Jobs) |
-| Jobright | [2026-Software-Engineer-Internship](https://github.com/jobright-ai/2026-Software-Engineer-Internship), [2026-Software-Engineer-New-Grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad) |
-
-## Folders
-
-| Folder | What is in it |
-|---|---|
-| `jobs/` | A page per day, and the hidden jobs |
-| `data/` | Every job ever seen. Everything else is made from it |
-| `site-data/` | The same jobs for the website |
-| `job_radar/` | The code |
-| `tests/`, `scripts/`, `docs/` | Tests, the daily check of the sources, and the plan, checklist, log and test list |
+- **Simplify:** [Internships](https://github.com/SimplifyJobs/Summer2027-Internships) and [New grad](https://github.com/SimplifyJobs/New-Grad-Positions)
+- **vanshb03:** [Internships](https://github.com/vanshb03/Summer2027-Internships) and [New grad](https://github.com/vanshb03/New-Grad-2027)
+- **speedyapply:** [Software engineering](https://github.com/speedyapply/2027-SWE-College-Jobs) and [AI and machine learning](https://github.com/speedyapply/2027-AI-College-Jobs)
+- **Jobright:** [Internships](https://github.com/jobright-ai/2026-Software-Engineer-Internship) and [New grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad)
 
 _This page is written by the code (`job_radar/pages.py`). Changes made here by hand are overwritten._
