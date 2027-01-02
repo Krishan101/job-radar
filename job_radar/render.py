@@ -160,9 +160,11 @@ def site_json(obj):
 
 
 def site_day(jobs):
-    """Compact rows for the website (PLAN 9c). added: ISO time, or just the date when only the date is known."""
+    """Compact rows for the website (PLAN 9c). added: ISO time, or just the date when only the date is known.
+    terms: the season, only when a source gives it."""
     return [{**{k: j[k] for k in SITE_FIELDS},
-             "added": j["first_seen"] if j.get("added_precision", "time") == "time" else j["first_seen"][:10]}
+             "added": j["first_seen"] if j.get("added_precision", "time") == "time" else j["first_seen"][:10],
+             **({"terms": j["extra"]["terms"]} if j["extra"].get("terms") else {})}
             for j in sorted(jobs, key=sort_key)]
 
 

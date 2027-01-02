@@ -63,6 +63,10 @@ def posted(row, now):
     return (d.replace(year=d.year - 1) if d > now.date() else d), None
 
 
+def has_year(terms):
+    return any(re.search(r"20\d\d", t) for t in terms)
+
+
 class Ingestor:
     def __init__(self, state, cfg, now, seed, resolver):
         self.st, self.cfg, self.now, self.seed, self.resolver = state, cfg, now, seed, resolver
@@ -145,6 +149,10 @@ class Ingestor:
         best = min(job["urls"], key=dd.link_rank)
         if dd.link_rank(best) < dd.link_rank(job["apply_url"]):
             job["apply_url"] = best
+            changed = True
+        terms, old = row.extra.get("terms"), job["extra"].get("terms")
+        if terms and (not old or (has_year(terms) and not has_year(old))):   # "Summer 2027" says more than "Summer"
+            job["extra"]["terms"] = terms
             changed = True
         if changed:
             self.changed_days.add(job["day"])

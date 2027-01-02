@@ -7,6 +7,14 @@ from . import FormatError, Row, is_http
 SHORT_LINK = re.compile(r"^https://go\.vansh\.nyc/[0-9A-Za-z]+$")
 
 
+def seasons(x):
+    """SimplifyJobs: terms ["Summer 2027"]. vanshb03: season "Summer". "N/A" and other values are dropped."""
+    terms = x.get("terms")
+    if not isinstance(terms, list):
+        terms = [x.get("season")]
+    return [t.strip() for t in terms if isinstance(t, str) and re.match(r"\s*(winter|spring|summer|fall|autumn)\b", t, re.I)]
+
+
 def parse(source, path, type_, body, warnings):
     try:
         data = json.loads(body)
@@ -31,7 +39,8 @@ def parse(source, path, type_, body, warnings):
                 locations=[l.strip() for l in x.get("locations") or [] if l.strip()],
                 url=url, native_key=f"{prefix}:{x['id']}",
                 short_link=bool(SHORT_LINK.match(url)),
-                extra={"sponsorship": x.get("sponsorship"), "posted_epoch": x.get("date_posted")},
+                extra={"sponsorship": x.get("sponsorship"), "posted_epoch": x.get("date_posted"),
+                       **({"terms": seasons(x)} if seasons(x) else {})},
             ))
         except (KeyError, AttributeError, TypeError) as e:
             warnings.append(f"{path}[{i}]: malformed entry ({e}), skipped")

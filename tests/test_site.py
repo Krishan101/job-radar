@@ -25,7 +25,7 @@ def test_w7_site_export_matches_state(root):  # noqa: F811
         assert d["new"] == len(rows) == len(shown[d["day"]])
         assert d["internship"] + d["full_time"] == d["new"]
         assert {r["id"] for r in rows} == {j["id"] for j in shown[d["day"]]}
-        assert all(set(r) == {"id", "company", "title", "locations", "type", "apply_url", "added"} for r in rows)
+        assert all(set(r) - {"terms"} == {"id", "company", "title", "locations", "type", "apply_url", "added"} for r in rows)
     assert not (root / "site-data" / "days" / "backlog.json").exists()
 
 
