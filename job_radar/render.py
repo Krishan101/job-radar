@@ -59,8 +59,6 @@ def render(state, root, days=None):
     write("jobs/hidden.csv", hidden_csv(hidden))
     write("site-data/index.json", feed.compact(feed.index(by_day)))
     for theme in chart.THEMES:
-        graph = chart.svg(chart.full_days(by_day, chart.DAYS), theme)
-        if graph:
-            write(f"jobs/chart-{theme}.svg", graph)
+        write(f"jobs/chart-{theme}.svg", chart.svg(by_day, theme))
     write("README.md", pages.readme(by_day, older))
     return written

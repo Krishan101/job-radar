@@ -50,8 +50,8 @@ flowchart TD
   render -->|day_pages, page_check, readme| pages
   render -->|day_rows, index| feed
   render -->|hidden_reason| relevance
-  render -->|svg, full_days| chart
-  pages -->|full_days| chart
+  render -->|svg| chart
+  pages -->|per_day| chart
   render -->|atomic_write| state
   pages -->|openings, places| labels
   feed -->|openings, places, seasons, is_hardware| labels

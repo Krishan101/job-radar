@@ -8,7 +8,7 @@ New tech internships and new-grad jobs in the USA, collected every 15 minutes fr
 
 ## New jobs per day
 
-<a href="https://krishan101.github.io/job-tracker/"><picture><source media="(prefers-color-scheme: dark)" srcset="jobs/chart-dark.svg"><img src="jobs/chart-light.svg" width="100%" alt="Line graph of new internships and full-time jobs per day, Dec 19 to Jan 1. The numbers are in the table."></picture></a>
+<a href="https://krishan101.github.io/job-tracker/"><picture><source media="(prefers-color-scheme: dark)" srcset="jobs/chart-dark.svg"><img src="jobs/chart-light.svg" width="100%" alt="Bar graph of the number of new jobs on each of the last 14 days"></picture></a>
 
 | Date | New | Internships | Full-time |
 |---|---|---|---|

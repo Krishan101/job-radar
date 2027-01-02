@@ -19,7 +19,7 @@ Rule: try to break the logic, not just confirm it.
 | `test_audit.py` | A lost listing stops the run before anything is saved |
 | `test_main.py` | The commands, exit codes and the daily audit |
 | `test_render.py` | Day pages and README; special characters; a page with a missing job is caught |
-| `test_chart.py` | The graph shows the right numbers, leaves today out, and stays readable with odd numbers |
+| `test_chart.py` | The graph shows the right numbers and stays readable with odd ones; the counts at the top of the README |
 | `test_feed.py` | The website's files equal the stored jobs; no unsafe values in workflow scripts |
 | `test_race.py` | Two changes pushed at the same moment both survive |
 
