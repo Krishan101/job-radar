@@ -1,0 +1,87 @@
+# Job Radar: Log
+
+What was done, when, and why. Newest first. Times are US Eastern.
+Built by Claude, directed and approved by Krishan. Entries before 2027-01-01 were written afterwards from commit messages, CHECKLIST, PLAN and the Actions history.
+The bot's own commits (`RUN: ...`, `# Audit: ...`) are not listed. They only update job data.
+
+Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is the design, [TESTS](TESTS.md) is the test spec.
+
+## 2027-01-01: v2 planned, step 1 (cleanup)
+
+| Time | Commit | Change |
+|---|---|---|
+| 18:59 | `396c82b` | Audit: a short source outage (timeout, HTTP 429, 5xx) is now a warning. A missing source, a changed format, a failed check or all sources down still fail. GitHub's duplicate daily audit schedule removed |
+| 19:11 | `9f839ab` | Checklist: old open items and the v2 plan merged into one list |
+
+- **Review of the whole repo.** Pipeline healthy: 2 failed runs out of 2,320, 7,851 jobs on 25 day pages, all pages match the stored data. Main problems: non-tech jobs on the pages, some duplicates left, closed jobs still listed, website draws every job at once, browser tests skipped on GitHub.
+- **Failed runs explained.** Dec 16: a queued run started from an old commit and its push was rejected (already fixed on Dec 17). Dec 25: a speedyapply file answered HTTP 503 during an audit (fixed today).
+- **Decisions.** Two public repos: this one collects and posts jobs, a second one holds the website and application tracker. GitHub only, free, no API key. Status updates through GitHub issues, owner only. Status saving stays in one file so Firebase or Cloudflare can replace it later.
+- **Checked after the push.** 168 tests green on GitHub. Audit at 7:14 PM: 16,886 listings re-read, 0 problems. Next regular run green.
+
+## 2026-12-25: failed audit run
+
+- The 12:38 PM audit failed because one speedyapply file answered HTTP 503. All other sources were processed and the next audit was clean. No code change that day.
+
+## 2026-12-18: plan update
+
+| Time | Commit | Change |
+|---|---|---|
+| 18:26 | `901e604` | Website UI polish added to the plan, not started |
+
+## 2026-12-17: v1.1.1 (duplicate merge) and v1.2 (website)
+
+| Time | Commit | Change |
+|---|---|---|
+| 18:02 | `74190d2` | Matching by job-system id (Workday, iCIMS, Greenhouse, Lever, Ashby) and a one-time merge script, built on a branch |
+| 18:05 | `1b76ece` | Branch `v1.1.1-ats-dedupe` merged into `main` |
+| 18:05 | `72e9200` | Merge applied after a reviewed dry run: 1,628 duplicate jobs merged, pages re-rendered |
+| 18:08 | `71f5068` | Checklist: v1.1.1 done, G8 passed (audit at 6:05 PM, 0 problems) |
+| 18:21 | `73d93a3` | Website with search, filters, sorting and Applied buttons; `mark` command; GitHub Pages deploy; runs now start from the latest `main` |
+| 18:21 | `efaebae` | First full export of website data |
+
+- The first Pages deploy failed. The site was live when checked on 2027-01-01.
+
+## 2026-12-16: failed run
+
+- Run #677 at 5:00 PM failed while pushing. No data was lost. The cause was fixed the next day in `73d93a3`.
+
+## 2026-12-14: health check
+
+| Time | Commit | Change |
+|---|---|---|
+| 13:30 | `81234f3` | Health check results and the v1.1.1 plan |
+
+- 455 runs since Dec 10, all green; 9 audits, 0 problems.
+- Found the same job listed under different link formats: about 181 duplicate rows on day pages and about 1,180 in the backlog.
+
+## 2026-12-10: external timer
+
+| Time | Commit | Change |
+|---|---|---|
+| 01:18 | `d486c02` | 58 catch-up jobs moved from the Dec 10 page to Dec 9 |
+| 01:23 | `6eef59d` | 246 catch-up jobs placed by the exact time they were added to their source repo |
+| 01:24 | `5a1ec16` | Checklist: external timer and gap fix |
+| 01:53 | `50edf77` | Docs: external timer verified |
+| 01:57 | `dd23350`, `6d3ca71` | Plan, checklist and tests for v1.2 written |
+
+- GitHub's own schedule ran only twice in about 19 hours, so cron-job.org now starts a run every 15 minutes and an audit at 6:09 AM.
+
+## 2026-12-09: project start, v1 and v1.1
+
+| Time | Commit | Change |
+|---|---|---|
+| 05:07 | `371c9ca` | Plan, checklist, test spec, config and real sample files from the 8 sources |
+| 05:10 | `475525a` | M1: config and download with retries; one failing source does not stop the rest |
+| 05:13 | `4c77c39` | M2: parsers for the 3 source formats |
+| 05:20 | `c3adaed` | M3: text cleaning, dedupe, stored data, main pipeline |
+| 05:23 | `66c6eb3` | Check that every listing read is accounted for |
+| 05:27 | `3b3c634` | M4: one page per day, index page, page completeness check, backfill from Dec 8 |
+| 05:28 | `59d9918` | Docs for the backfill |
+| 05:33 | `4eca908` | Collapsible sections, Added column no longer wraps |
+| 05:37 | `94d72e4` | M5: command line, dry run, daily audit |
+| 05:43 | `2dd4d07` | M6: GitHub Actions for runs, audit and tests |
+| 05:44 | `3697453` | First live run: 13,619 jobs tracked |
+| 05:55 | `bb70535` | Checklist: first run and audit passed on GitHub |
+| 06:07 | `ce7c262`, `cdeca8b` | v1.1: applied tracking through GitHub issues, Applied column on the pages |
+| 06:25 | `bed379f` | Applied tracking tested end to end with a real click |
+| 06:42 | `86ebc62` | Short-link lookup verified on GitHub |

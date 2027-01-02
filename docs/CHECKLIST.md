@@ -5,13 +5,13 @@ A milestone is done only when its gate passes.
 
 ## v2 (current work, agreed 2027-01-01)
 
-Two public repos: `job-radar` collects and posts jobs, a second repo holds the website and application tracker. Free services only. Tick items here; everything below this section is history.
+Two public repos: `job-radar` collects and posts jobs, a second repo holds the website and application tracker. Free services only. Tick items here; everything below this section is history. What was done and when is in [LOG.md](LOG.md), updated with every change.
 
 ### Step 1. Cleanup
 - [x] Audit: temporary source outages (timeout, 429, 5xx) are warnings; real problems still fail. 168 tests green locally
 - [x] Duplicate daily audit schedule removed from the workflow (cron-job.org keeps the 6:09 AM one)
-- [ ] Pushed to `main`, tests green in Actions
-- [ ] Next run and a manual audit pass
+- [x] Pushed to `main`, tests green in Actions
+- [x] Next run and a manual audit pass (16,886 listings, 0 problems)
 - [ ] Merged branch `v1.1.1-ats-dedupe` deleted
 - [ ] Unused tokens `job-radar-site` and `colab-access` deleted (you)
 
