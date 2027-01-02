@@ -1,7 +1,67 @@
-# Job Radar: Build Checklist (v3)
+# Job Radar: Checklist
 
 Companion to `PLAN.md` and `TESTS.md`. Edge-case IDs (A1, B3...) refer to PLAN section 9; test IDs (F1, P5...) to TESTS.md.
 A milestone is done only when its gate passes.
+
+## v2 (current work, agreed 2027-01-01)
+
+Two public repos: `job-radar` collects and posts jobs, a second repo holds the website and application tracker. Free services only. Tick items here; everything below this section is history.
+
+### Step 1. Cleanup
+- [x] Audit: temporary source outages (timeout, 429, 5xx) are warnings; real problems still fail. 168 tests green locally
+- [x] Duplicate daily audit schedule removed from the workflow (cron-job.org keeps the 6:09 AM one)
+- [ ] Pushed to `main`, tests green in Actions
+- [ ] Next run and a manual audit pass
+- [ ] Merged branch `v1.1.1-ats-dedupe` deleted
+- [ ] Unused tokens `job-radar-site` and `colab-access` deleted (you)
+
+### Step 2. Tech jobs only
+- [ ] Definition of "tech" confirmed (you)
+- [ ] Title rules written, with tests from real titles
+- [ ] Log of removed jobs
+- [ ] Dry run on live data: list and counts reviewed (you)
+- [ ] Applied to new and already listed jobs, audit 0 problems
+
+### Step 3. New dedupe
+- [ ] New matching rules designed and approved (you)
+- [ ] Built with tests: reposts merge, different openings with the same title stay separate
+- [ ] Old matching code removed
+- [ ] Dry run: before and after counts reviewed (you)
+- [ ] Applied, audit 0 problems
+- [ ] Empty-source drill: stored jobs are not wiped (A10, G1)
+- [ ] 3 day pages spot-checked (you), closes G6
+
+### Step 4. Two repos
+- [ ] Website repo name and statuses chosen (you)
+- [ ] Website repo created, GitHub Pages on
+- [ ] Status updates through GitHub issues, owner only, several jobs at once
+- [ ] Status reading and saving kept in one file, so Firebase or Cloudflare can replace it later
+- [ ] 4 applied marks moved
+- [ ] Website, Applied column, issue handling and `mark` removed from `job-radar`
+- [ ] One status update works end to end; `job-radar` run and audit still pass
+
+### Step 5. Website
+- [ ] New UI for laptop and phone
+- [ ] Recent days load first, older days through filters
+- [ ] Filters: type, date, status, location, season (January/spring)
+- [ ] Checked on laptop and phone (you)
+
+### Step 6. Browser tests
+- [ ] Updated for the new UI
+- [ ] Running in Actions, not skipped
+
+### Step 7. Docs
+- [ ] PLAN, TESTS and README match the final setup (wrong file names, old website and token sections)
+
+### Later
+- [ ] Closed jobs still listed
+- [ ] Private statuses (Firebase or Cloudflare)
+- [ ] Role categories (PLAN section 12)
+- [ ] Posted column
+- [ ] Daily digest
+- [ ] Renew the `job-radar-timer` token before 2027-12-10 (you)
+
+---
 
 ## G0. Plan
 - [x] Source repos analyzed (PLAN section 2)
@@ -82,10 +142,12 @@ A milestone is done only when its gate passes.
 - [x] External 15-min timer (cron-job.org -> workflow_dispatch) + daily audit timer set up 2026-12-10 1:09 AM; test runs passed
 - [x] One-off fix for the Dec 9 8:26 PM to Dec 10 1:09 AM gap: 246 jobs placed by the exact commit time they were added to their source repo (213 -> Dec 9, 28 -> Dec 10, 5 unchanged); audit in Actions after: 15,490 tracked, 0 problems
 - [x] Scheduled runs observed: GitHub's own cron is badly delayed for this new repo (2 runs in ~19h, one 14h late), so the external cron-job.org timer drives runs. Timer verified 2026-12-10: runs at 1:15, 1:30, 1:45 AM ET, all green; no-change runs made no commit, the 1:45 run committed 8 new jobs
-- [ ] Delete the `preview` branch (you: Branches page, trash icon)
-- [ ] Failure drill: fake repo, run completes (B4)
-- [ ] Failure drill: empty source, state not wiped (A10, G1)
-- [ ] **G6**: L7, L8, L9, 3 pages spot-checked (you)
+- [x] Delete the `preview` branch (confirmed gone 2027-01-01)
+- [x] Failed source does not stop the others (B4): seen live 2026-12-25, speedyapply answered 503 and all other sources were processed
+- Moved to v2 step 3: empty-source drill (A10, G1)
+- [x] L7 short links resolve, L9 audits clean
+- [x] L8 unattended: no failed run from 2026-12-25 to 2027-01-01
+- Moved to v2 step 3: 3 pages spot-checked (you), which closes **G6**
 
 ## v1.1 Applied tracking
 - [x] `applied.py`: parse, owner-only processing, close with comment - A1 to A6, A11, A12
@@ -122,14 +184,6 @@ A milestone is done only when its gate passes.
 - [x] `site/index.html`: list, search, filters, sort, token setup, Applied buttons with pending state + 3 s batching - W13 to W19
 - [x] Site checks in a headless browser with mocked GitHub (no network) - W13 to W19
 - [x] `pages.yml` deploy workflow; you enable Pages (Settings > Pages > Source: GitHub Actions)
-- [ ] You create a fine-grained token for the site (job-radar only, Actions read/write) and paste it into the site on each device
-- [ ] **G7**: L10 to L13 (you check on laptop and phone)
-- [ ] Decide: keep or remove the ☐ column on Markdown pages once the site works (you)
-
-## Later
-- [ ] Role categories (PLAN section 12)
-- [ ] Posted column
-- [ ] Mark closed jobs
-- [ ] Daily digest
-- [ ] INTL / location filter
-- [ ] Website UI polish (PLAN section 13)
+- Dropped: website token. v2 uses GitHub issues, no token
+- Replaced by v2 steps 4 and 5: **G7** checks (L10 to L13) are done on the new website
+- Decided 2027-01-01: the Applied column is removed from this repo (v2 step 4)
