@@ -11,9 +11,10 @@ Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is 
 - **Decided (Krishan).** Website repo name `job-tracker`. Statuses: Applied, Interviewing, Offer, Rejected.
 - **Changed 2027-01-02 (Krishan).** A status is saved in the browser as soon as it is picked. Syncing to GitHub is optional, with a reminder on the site when a change has waited 6 hours. The newest pick wins between devices. Firebase and a browser token were considered for automatic sync and not chosen.
 - **Planned (Krishan).** Firebase for automatic sync and private statuses is the last step, after the website works and its design is finished.
-- **Built and tested, not live yet.** `job-tracker`: website, one file for status reading and saving (`site/store.js`), owner-only saving through issues with several jobs at once, the 4 applied marks. 39 tests green, browser tests included.
+- **Live 2027-01-02.** [job-tracker](https://github.com/Krishan101/job-tracker) pushed, site at https://krishan101.github.io/job-tracker/. It has its own docs; the website steps of the checklist moved there.
+- **Built and tested.** `job-tracker`: website, one file for status reading and saving (`site/store.js`), owner-only saving through issues with several jobs at once, the 4 applied marks. 39 tests green, browser tests included.
 - **Prepared, not pushed.** Removal of the website, Applied column, issue handling and `mark` from `job-radar`. 270 tests green; on a copy, `site-data/` came out identical and a live audit had 0 problems (16,889 listings).
-- **Waiting for.** The `job-tracker` repo to be created. The removal goes in only after one status update works there.
+- **Waiting for.** One real sync by Krishan. The removal goes in only after one status update works there.
 
 ## 2027-01-01: v2 step 3 (new dedupe)
 

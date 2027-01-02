@@ -35,31 +35,18 @@ Two public repos: `job-radar` collects and posts jobs, a second repo holds the w
 
 ### Step 4. Two repos
 - [x] Website repo name (`job-tracker`) and statuses (Applied, Interviewing, Offer, Rejected) chosen (you)
-- [ ] Website repo created, GitHub Pages on
-- [ ] Statuses saved in the browser at once; optional sync through GitHub issues, owner only, several jobs at once; reminder after 6 hours
-- [ ] Status reading and saving kept in one file, so Firebase or Cloudflare can replace it later
-- [ ] 4 applied marks moved
+- [x] Website repo created, GitHub Pages on
+- [x] Statuses saved in the browser at once; optional sync through GitHub issues, owner only, several jobs at once; reminder after 6 hours
+- [x] Status reading and saving kept in one file, so Firebase or Cloudflare can replace it later
+- [x] 4 applied marks moved
 - [ ] Website, Applied column, issue handling and `mark` removed from `job-radar`
 - [ ] One status update works end to end; `job-radar` run and audit still pass
 
-### Step 5. Website
-- [ ] New UI for laptop and phone
-- [ ] Recent days load first, older days through filters
-- [ ] Filters: type, date, status, location, season (January/spring), software / hardware
-- [ ] Checked on laptop and phone (you)
-
-### Step 6. Browser tests
-- [ ] Updated for the new UI
-- [ ] Running in Actions, not skipped
+### Steps 5, 6 and 8. Website, browser tests, Firebase
+In [job-tracker's checklist](https://github.com/Krishan101/job-tracker/blob/main/docs/CHECKLIST.md).
 
 ### Step 7. Docs
 - [ ] PLAN, TESTS and README match the final setup (wrong file names, old website and token sections)
-
-### Step 8. Firebase (last, after the website is finished)
-- [ ] Firebase project on the free plan, no card (you)
-- [ ] Google sign-in, and rules that let only your account read or change statuses
-- [ ] Automatic sync; statuses moved over; GitHub issue sync and reminder removed
-- [ ] Attempts to read or change statuses without your login are refused
 
 ### Later
 - [ ] Closed jobs still listed
