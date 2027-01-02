@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 
 from job_radar.main import main
+from job_radar.relevance import hidden_reason
 from job_radar.state import State
 from tests.test_applied import NOW, first_dated_job
 from tests.test_main import DAY1, cli, root  # noqa: F401  (root is a fixture)
@@ -75,7 +76,7 @@ def test_w7_site_export_matches_state(root):  # noqa: F811
     index = json.loads((root / "site-data" / "index.json").read_text())
     shown = {}
     for j in st.jobs.values():
-        if j["day"] != "backlog":
+        if j["day"] != "backlog" and not hidden_reason(j):
             shown.setdefault(j["day"], []).append(j)
     assert [d["day"] for d in index["days"]] == sorted(shown, reverse=True)
     for d in index["days"]:

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import yaml
 
+from job_radar.relevance import hidden_reason
 from job_radar.state import State, shard_text
 from tests.test_main import DAY1, cli, root  # noqa: F401  (root is a fixture)
 
@@ -45,7 +46,7 @@ def setup(root):  # noqa: F811
     git(root.parent, "clone", "-q", "--bare", str(root), str(origin))
     st = State.load(root / "data")
     day = max(d for d in {j["day"] for j in st.jobs.values()} if d != "backlog")
-    ids = sorted(j["id"] for j in st.jobs.values() if j["day"] == day)
+    ids = sorted(j["id"] for j in st.jobs.values() if j["day"] == day and not hidden_reason(j))
     return origin, day, ids
 
 
@@ -59,7 +60,7 @@ def regular_run(d, jid):
     """What a regular run leaves before its commit step: changed data plus re-rendered pages."""
     shard = next((d / "data" / "jobs").glob("*.json"))
     jobs = json.loads(shard.read_text())
-    next(j for j in jobs if j["id"] == jid)["title"] = "Renamed By Regular Run"
+    next(j for j in jobs if j["id"] == jid)["title"] = "Software Engineer Renamed By Regular Run"
     shard.write_text(shard_text(jobs))
     assert bash(d, "python -m job_radar render").returncode == 0
     (d / "run.log").write_text("RUN: test\n")
@@ -85,7 +86,7 @@ def test_w9_mark_and_regular_run_same_page(root):  # noqa: F811
     d, applied, dirty = final_state(origin)
     assert ids[1] in applied and dirty == ""   # pages match the data exactly
     page = (d / "jobs" / f"{day}.md").read_text()
-    assert "Renamed By Regular Run" in page and page.count("[✅](") == 1
+    assert "Software Engineer Renamed By Regular Run" in page and page.count("[✅](") == 1
 
 
 def test_w10_five_racing_marks(root):  # noqa: F811
@@ -101,4 +102,4 @@ def test_w10_five_racing_marks(root):  # noqa: F811
     d, applied, dirty = final_state(origin)
     assert set(ids[1:6]) <= set(applied) and dirty == ""
     page = (d / "jobs" / f"{day}.md").read_text()
-    assert page.count("[✅](") == 5 and "Renamed By Regular Run" in page
+    assert page.count("[✅](") == 5 and "Software Engineer Renamed By Regular Run" in page

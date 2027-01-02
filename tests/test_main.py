@@ -31,7 +31,7 @@ def cli(root, *args, fetcher=None, now=DAY2):
 def with_new_rows(n):
     data = json.loads((FIX / "simplify-intern" / "listings.json").read_text())
     for i in range(n):
-        data.append(dict(data[0], id=f"new-{i}", url=f"https://example.com/j/{i}", title=f"New Role {i} Intern"))
+        data.append(dict(data[0], id=f"new-{i}", url=f"https://example.com/j/{i}", title=f"New Software Role {i} Intern"))
     return fixture_fetcher({"simplify-intern": json.dumps(data).encode()})
 
 
@@ -65,7 +65,7 @@ def test_s13_three_new_rows_land_on_todays_page(root):
     cli(root, "run", "--seed", now=DAY1)
     assert cli(root, "run", fetcher=with_new_rows(3)) == 0
     page = (root / "jobs" / "2026-12-09.md").read_text()
-    assert all(f"New Role {i} Intern" in page for i in range(3))
+    assert all(f"New Software Role {i} Intern" in page for i in range(3))
     assert "9:17&nbsp;AM" in page
     assert "| [2026-12-09](jobs/2026-12-09.md) |" in (root / "README.md").read_text()
 

@@ -1,9 +1,12 @@
 """Render day pages, the backlog and the README index from state. Includes the H2 page check."""
+import csv
+import io
 import json
 import urllib.parse
 from datetime import date, datetime
 from pathlib import Path
 
+from .relevance import hidden_reason
 from .state import atomic_write
 
 MAX_ROWS = 1000
@@ -136,7 +139,8 @@ def index_md(days, applied=None, site_repo=None):
     applied = applied or {}
     lines = ["# Job Radar", "",
              "New internship and new-grad tech postings, collected every 15 minutes from 8 community "
-             "job-board repos. One page per day (US Eastern time); each job appears once, on the day it was first seen.",
+             "job-board repos. One page per day (US Eastern time); each job appears once, on the day it was first seen. "
+             "Only tech roles in the USA are shown; the rest are in [jobs/hidden.csv](jobs/hidden.csv).",
              ""]
     if site_repo:
         lines += [f"**Applied: {len(applied)}**", ""]
@@ -176,6 +180,16 @@ def site_index(by_day):
                      for d, js in sorted(by_day.items(), reverse=True) if d != "backlog"]}
 
 
+def hidden_csv(hidden):
+    """Log of every job kept off the pages, so a wrong filter decision can be found. hidden: [(job, reason)]"""
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(["Day", "Reason", "Company", "Title", "Location", "Link", "Id"])
+    for j, reason in sorted(hidden, key=lambda x: (x[0]["day"], x[0]["id"]), reverse=True):
+        w.writerow([j["day"], reason, j["company"], j["title"], "; ".join(j["locations"]), j["apply_url"], j["id"]])
+    return out.getvalue()
+
+
 def write_if_changed(path, text):
     path = Path(path)
     if path.exists() and path.read_text(encoding="utf-8") == text:
@@ -189,9 +203,14 @@ def render(state, root, days=None, site_repo=None):
     root = Path(root)
     ap = root / "data" / "applied.json"
     applied = json.loads(ap.read_text()) if ap.exists() else {}
-    by_day = {}
+    by_day, hidden = {}, []
     for j in state.jobs.values():
-        by_day.setdefault(j["day"], []).append(j)
+        day_jobs = by_day.setdefault(j["day"], [])
+        reason = "" if j["day"] == "backlog" or j["id"] in applied else hidden_reason(j)
+        if reason:
+            hidden.append((j, reason))
+        else:
+            day_jobs.append(j)
     shown = [d for d in by_day if d != "backlog"]   # pre-start-date listings: tracked, not rendered
     targets = sorted(shown) if days is None else sorted(d for d in days if d in shown)
     dated = sorted(d for d in by_day if d != "backlog")
@@ -211,6 +230,8 @@ def render(state, root, days=None, site_repo=None):
             if p.name not in names:
                 p.unlink()
                 written.append(p)
+    if write_if_changed(root / "jobs" / "hidden.csv", hidden_csv(hidden)):
+        written.append(root / "jobs" / "hidden.csv")
     if write_if_changed(root / "site-data" / "index.json", site_json(site_index(by_day))):
         written.append(root / "site-data" / "index.json")
     if write_if_changed(root / "README.md", index_md(by_day, applied, site_repo)):
