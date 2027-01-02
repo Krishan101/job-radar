@@ -13,7 +13,7 @@ New tech internships and new-grad jobs in the USA, collected every 15 minutes fr
 
 | Date | New | Internships | Full-time |
 |---|---|---|---|
-| [Sat, Jan 2](jobs/2027-01-02.md) | 3 | 2 | 1 |
+| [Sat, Jan 2](jobs/2027-01-02.md) | 4 | 3 | 1 |
 | [Fri, Jan 1](jobs/2027-01-01.md) | 117 | 40 | 77 |
 | [Thu, Dec 31](jobs/2026-12-31.md) | 169 | 64 | 105 |
 | [Wed, Dec 30](jobs/2026-12-30.md) | 186 | 87 | 99 |
