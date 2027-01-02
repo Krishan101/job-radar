@@ -55,9 +55,14 @@ Two public repos: `job-radar` collects and posts jobs, a second repo holds the w
 ### Step 7. Docs
 - [ ] PLAN, TESTS and README match the final setup (wrong file names, old website and token sections)
 
+### Step 8. Firebase (last, after the website is finished)
+- [ ] Firebase project on the free plan, no card (you)
+- [ ] Google sign-in, and rules that let only your account read or change statuses
+- [ ] Automatic sync; statuses moved over; GitHub issue sync and reminder removed
+- [ ] Attempts to read or change statuses without your login are refused
+
 ### Later
 - [ ] Closed jobs still listed
-- [ ] Private statuses (Firebase or Cloudflare)
 - [ ] Role categories (PLAN section 12)
 - [ ] Posted column
 - [ ] Daily digest
