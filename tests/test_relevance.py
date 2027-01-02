@@ -1,10 +1,10 @@
-"""Tech-only filter (v2 step 2). Every title is real, taken from the stored jobs on 2027-01-01."""
+"""Tech-only filter. Every title is real, taken from the stored jobs on 2027-01-01."""
 import json
 
 import pytest
 
-from job_radar import render as rd
 from job_radar.relevance import abroad, check, hidden_reason
+from job_radar.render import render
 from tests.test_render import job, state_with
 
 SHOWN = [
@@ -72,7 +72,7 @@ def test_job_open_in_both_countries_is_shown():
 def test_hidden_jobs_leave_pages_but_are_logged_and_kept(tmp_path):
     jobs = [job(1), job(2, title="Server Repair Technician 1"), job(3, locs=["London, UK"]), job(4, title="Job Developer")]
     st = state_with(jobs, tmp_path)
-    rd.render(st, tmp_path)
+    render(st, tmp_path)
     page = (tmp_path / "jobs" / "2026-12-09.md").read_text()
     assert "**1 new**" in page and "Job Developer" not in page
     assert "Repair" not in page and "London" not in page
@@ -83,5 +83,5 @@ def test_hidden_jobs_leave_pages_but_are_logged_and_kept(tmp_path):
 
 
 def test_day_with_only_hidden_jobs_keeps_an_empty_page(tmp_path):
-    rd.render(state_with([job(1, title="Cook")], tmp_path), tmp_path)
+    render(state_with([job(1, title="Cook")], tmp_path), tmp_path)
     assert "No new jobs yet today" in (tmp_path / "jobs" / "2026-12-09.md").read_text()

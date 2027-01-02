@@ -6,6 +6,21 @@ The bot's own commits (`RUN: ...`, `# Audit: ...`) are not listed. They only upd
 
 Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is the design, [TESTS](TESTS.md) is the test spec.
 
+## 2027-01-02: step 7 (review of the whole repo)
+
+- **Sources.** An independent reader compared all 8 sources with the stored jobs: 16,870 listings, 0 missing. About 430 Simplify jobs had looked late. 169 were checked against Simplify's own history: none was missed.
+- **Same data everywhere.** 19,313 stored jobs = 11,719 from before Dec 8 + 5,785 shown + 1,809 hidden. Pages, README and website files agree.
+- **Decided once.** Season, software or hardware, and which openings share a row are now decided here (`labels.py`) and sent to the website. Before, the website had its own rules, which gave 5 more rows than the pages.
+- **Fixed.** A US location now comes first. 20 jobs showed a foreign city although they also have a US one.
+- **Split.** `render.py` became `pages.py` (Markdown), `feed.py` (website files) and `render.py` (writes them).
+- **Removed.** Two settings nobody used, the old title exclusion, a second command line in `fetch.py`, three one-time scripts, the weekly heartbeat (the daily audit does its job) and empty placeholder files.
+- **Added.** `scripts/check_sources.py`, the independent source check. New README, PLAN and TESTS.
+- **How it was checked.** 296 tests green. All job rows identical except the 20 locations. 150 rounds of damaged job data. Live audit on a copy: 16,865 listings, 0 problems.
+
+## 2027-01-02: seasons
+
+- **Added.** The season (such as "Summer 2027") is read from Simplify and vanshb03 and sent to the website for its season filter. 7,526 stored jobs got theirs in a one-time update.
+
 ## 2027-01-01: v2 step 4 (two repos)
 
 - **Decided (Krishan).** Website repo name `job-tracker`. Statuses: Applied, Interviewing, Offer, Rejected.

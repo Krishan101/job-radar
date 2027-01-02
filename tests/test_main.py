@@ -1,4 +1,4 @@
-"""TESTS.md S10-S13, H3a, H3b and CLI behaviour. Uses fixture sources; no network."""
+"""Command line. Uses fixture sources; no network."""
 import json
 import shutil
 from datetime import date, datetime
@@ -44,24 +44,24 @@ def test_config_error_exit_2(root):
     assert cli(root, "run") == 2
 
 
-def test_s12_seed_then_identical_run_changes_nothing(root, capsys):
+def test_seed_then_identical_run_changes_nothing(root, capsys):
     assert cli(root, "run", "--seed", now=DAY1) == 0
     assert (root / "README.md").exists() and (root / "data" / "meta.json").exists()
     before = snapshot(root)
     assert cli(root, "run") == 0
-    assert snapshot(root) == before                                   # S10: nothing modified
+    assert snapshot(root) == before                                   # nothing modified
     out = capsys.readouterr().out
     assert "RUN: 0 new jobs, pages changed: none" in out
 
 
-def test_s11_summary_line_per_source(root, capsys):
+def test_summary_line_per_source(root, capsys):
     cli(root, "run", "--seed", now=DAY1)
     out = capsys.readouterr().out.splitlines()
     for sid in ["simplify-intern", "speedy-swe", "jobright-swe-newgrad"]:
         assert any(l.startswith(sid) and "rows=" in l and "new=" in l for l in out)
 
 
-def test_s13_three_new_rows_land_on_todays_page(root):
+def test_three_new_rows_land_on_todays_page(root):
     cli(root, "run", "--seed", now=DAY1)
     assert cli(root, "run", fetcher=with_new_rows(3)) == 0
     page = (root / "jobs" / "2026-12-09.md").read_text()
@@ -85,7 +85,7 @@ def test_all_sources_failing_exit_1(root):
     assert cli(root, "run", fetcher=dead) == 1
 
 
-def test_h3a_audit_clean(root):
+def test_audit_clean(root):
     cli(root, "run", "--seed", now=DAY1)
     assert cli(root, "audit") == 0
     audit = (root / "AUDIT.md").read_text()
@@ -93,7 +93,7 @@ def test_h3a_audit_clean(root):
     assert "Problems: **0**" in audit and "Late catches (added only now, source date older than 1 day): **0**" in audit
 
 
-def test_h3b_audit_catches_a_missed_job(root):
+def test_audit_catches_a_missed_job(root):
     cli(root, "run", "--seed", now=DAY1)
     # simulate a miss: delete one dated Simplify job from state
     shard = next((root / "data" / "jobs").glob("*.json"))

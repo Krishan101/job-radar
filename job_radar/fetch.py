@@ -1,14 +1,13 @@
 """Fetch source files from GitHub with ETag, retries and per-source error isolation."""
 import json
 import os
-import sys
 import time
-from datetime import datetime
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from datetime import datetime
 
-from .config import load_config, source_files
+from .config import source_files
 
 RAW_URL = "https://raw.githubusercontent.com/{repo}/HEAD/{path}"
 RETRY_STATUS = {429, 500, 502, 503, 504}
@@ -79,34 +78,3 @@ def last_commit_time(repo, path, opener=urllib.request.urlopen):
             return datetime.fromisoformat(json.loads(resp.read())[0]["commit"]["committer"]["date"])
     except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError, KeyError, IndexError, TypeError):
         return None
-
-
-def source_failed(results):
-    return any(r.status == "error" for r in results.values())
-
-
-def fetch_all(cfg, etags, **kw):
-    return {s["id"]: fetch_source(s, etags, **kw) for s in cfg["sources"]}
-
-
-def main(argv=None):
-    """Gate G1 check: fetch everything twice, second pass should be all 304. Writes nothing."""
-    cfg = load_config((argv or sys.argv[1:] or ["config.yaml"])[0])
-    etags = {}
-    for label in ("first", "second"):
-        print(f"--- {label} pass")
-        results = fetch_all(cfg, etags)
-        for s in cfg["sources"]:
-            for path, r in results[s["id"]].items():
-                size = f"{len(r.body):,} bytes" if r.body else ""
-                print(f"{s['id']:22} {path:32} {r.status:9} {size}{r.error or ''}")
-                if r.etag:
-                    etags[f"{s['repo']}/{path}"] = r.etag
-        if all(source_failed(r) for r in results.values()):
-            print("all sources failed")
-            return 1
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

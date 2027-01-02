@@ -1,17 +1,17 @@
-"""TESTS.md H-series: completeness checks."""
+"""Completeness checks."""
 import pytest
 
 from job_radar import pipeline
 from tests.test_state import CFG, fixture_fetcher, snapshot
 
 
-def test_h1b_normal_run_passes_and_counts_add_up(tmp_path):
+def test_normal_run_passes_and_counts_add_up(tmp_path):
     r = pipeline.run(CFG, tmp_path, fetcher=fixture_fetcher())
     for s in r.stats.values():
-        assert s.new + s.merged + s.skipped == s.rows > 0
+        assert s.new + s.merged == s.rows > 0
 
 
-def test_h1a_lost_row_aborts_without_writing(tmp_path, monkeypatch):
+def test_lost_row_aborts_without_writing(tmp_path, monkeypatch):
     pipeline.run(CFG, tmp_path, fetcher=fixture_fetcher())
     before = snapshot(tmp_path)
     real = pipeline.Ingestor.ingest
@@ -28,7 +28,7 @@ def test_h1a_lost_row_aborts_without_writing(tmp_path, monkeypatch):
     assert snapshot(tmp_path) == before
 
 
-def test_h1a_merge_that_drops_native_key_is_caught(tmp_path, monkeypatch):
+def test_merge_that_drops_native_key_is_caught(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline.State, "reindex", lambda self, job, n=(), c=(): None)
     monkeypatch.setattr(pipeline.Ingestor, "_merge", lambda self, job, row, urls, canon: None)
     # merged rows whose keys were never recorded must be flagged, even on the seed run

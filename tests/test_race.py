@@ -1,4 +1,4 @@
-"""TESTS.md W9: the workflow's own push script racing on a local git origin (no network)."""
+"""The workflow's own push script racing on a local git origin (no network)."""
 import json
 import os
 import shutil
@@ -72,7 +72,7 @@ def final_state(origin):
     return d, rerender.stdout
 
 
-def test_w9_rejected_push_rebases_and_pages_match(root):  # noqa: F811
+def test_rejected_push_rebases_and_pages_match(root):  # noqa: F811
     origin, day, ids = setup(root)
     a, b = clone(origin, "a"), clone(origin, "b")
     regular_run(a, ids[0], "Software Engineer Renamed By A")

@@ -13,10 +13,10 @@ from zoneinfo import ZoneInfo
 
 from .config import ConfigError, load_config
 from .fetch import fetch_source, last_commit_time
+from .pages import PageCheckError
 from .pipeline import RunAborted, posted, run
-from .render import PageCheckError, render
+from .render import render
 from .state import State, StateError, atomic_write
-from .adapters import Row
 
 
 def emit(lines):
@@ -47,9 +47,8 @@ def copy_root(root):
     return tmp
 
 
-def cmd_run(cfg, root, args, fetcher, commit_time, now):
-    result = run(cfg, root / "data", now=now, fetcher=fetcher, seed_ok=args.seed,
-                 commit_time=commit_time)
+def cmd_run(cfg, root, seed, fetcher, commit_time, now):
+    result = run(cfg, root / "data", now=now, fetcher=fetcher, seed_ok=seed, commit_time=commit_time)
     if result.all_failed:
         emit(summary_lines(result, [], root) + ["ERROR: every source failed, nothing written"])
         return 1
@@ -58,17 +57,17 @@ def cmd_run(cfg, root, args, fetcher, commit_time, now):
     return 0
 
 
-def cmd_audit(cfg, root, args, fetcher, now):
-    """H3: full re-read of every source (no 304 shortcuts) + check every page. Writes AUDIT.md."""
+def cmd_audit(cfg, root, fetcher, now):
+    """Re-read every source in full (no "not changed" shortcuts) and check every page. Writes AUDIT.md."""
     tz = ZoneInfo(cfg["timezone"])
     now = (now or datetime.now(tz)).astimezone(tz)
-    h1 = h2 = "not run"
+    listings = complete = "not run"
     problems, outages, late, result, pages = [], [], [], None, 0
     try:
         result = run(cfg, root / "data", now=now, fetcher=fetcher, seed_ok=False, ignore_etags=True)
-        h1 = "FAIL" if result.all_failed else "pass"
+        listings = "FAIL" if result.all_failed else "pass"
     except (RunAborted, StateError) as e:
-        h1 = "FAIL"
+        listings = "FAIL"
         problems.append(str(e))
     if result and not result.all_failed:
         for sid, s in result.stats.items():
@@ -77,14 +76,14 @@ def cmd_audit(cfg, root, args, fetcher, now):
         st = State.load(root / "data")
         for jid in result.new_ids:   # added only now although the source dated them >1 day ago
             j = st.jobs[jid]
-            d, _ = posted(Row("", "", "", "", [], "", extra=j["extra"]), now)
+            d, _ = posted(j["extra"], now)
             if d and d < now.date() - timedelta(days=1):
                 late.append(f"{j['company']} / {j['title']} (source date {d}, sources {', '.join(j['sources'])})")
         try:
-            render(st, root)   # every day page, H2 check on each
-            h2 = "pass"
+            render(st, root)   # checks every day page
+            complete = "pass"
         except PageCheckError as e:
-            h2 = "FAIL"
+            complete = "FAIL"
             problems.append(str(e))
         pages = len({j["day"] for j in st.jobs.values()} - {"backlog"})
     elif result:
@@ -92,8 +91,8 @@ def cmd_audit(cfg, root, args, fetcher, now):
     checked = sum(s.rows for s in result.stats.values()) if result else 0
     lines = [f"# Audit: {now.strftime('%Y-%m-%d %-I:%M %p')} ET", "",
              f"- Listings re-read from all sources: **{checked:,}**",
-             f"- Every listing tracked by Job Radar: **{h1}**",
-             f"- Every day page complete ({pages} pages): **{h2}**",
+             f"- Every listing tracked by Job Radar: **{listings}**",
+             f"- Every day page complete ({pages} pages): **{complete}**",
              f"- Problems: **{len(problems)}**",
              f"- Temporary source outages (retried next run): **{len(outages)}**",
              f"- Late catches (added only now, source date older than 1 day): **{len(late)}**", ""]
@@ -128,16 +127,12 @@ def main(argv=None, fetcher=fetch_source, commit_time=last_commit_time, now=None
         print(f"dry run in {work} (repo untouched)")
     try:
         if args.command == "run":
-            return cmd_run(cfg, work, args, fetcher, commit_time, now)
+            return cmd_run(cfg, work, args.seed, fetcher, commit_time, now)
         if args.command == "audit":
-            return cmd_audit(cfg, work, args, fetcher, now)
+            return cmd_audit(cfg, work, fetcher, now)
         written = render(State.load(work / "data"), work)
         print(f"rendered {len(written)} files")
         return 0
     except (RunAborted, StateError, PageCheckError) as e:
         emit([f"ABORTED: {e}"])
         return 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())

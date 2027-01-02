@@ -4,7 +4,7 @@ import json
 import pytest
 
 from job_radar.adapters.simplify_json import parse, seasons
-from job_radar.render import site_day
+from job_radar.feed import day_rows
 from job_radar.state import State
 from tests.test_job_id import ing, row
 from tests.test_render import job
@@ -44,5 +44,5 @@ def test_job_keeps_the_most_exact_season(tmp_path):
 
 def test_website_gets_the_season_only_when_known():
     a, b = job(1), {**job(2), "extra": {"terms": ["Summer 2027"]}}
-    got = {r["id"]: r.get("terms", "absent") for r in site_day([a, b])}
+    got = {r["id"]: r.get("terms", "absent") for r in day_rows([a, b])}
     assert got == {a["id"]: "absent", b["id"]: ["Summer 2027"]}

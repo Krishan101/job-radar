@@ -1,4 +1,4 @@
-"""Text cleaning and canonical URLs."""
+"""Text, place and link cleaning. Two spellings of the same thing must come out equal."""
 import re
 import unicodedata
 import urllib.parse as up
@@ -98,8 +98,3 @@ def canonical_url(url):
              if not k.lower().startswith("utm_") and k.lower() not in DROP_PARAMS]
     q = up.urlencode(sorted(query))
     return host + s.path.rstrip("/") + (f"?{q}" if q else "")
-
-
-def excluded(title, keywords):
-    t = clean_text(title).casefold()
-    return any(re.search(rf"\b{re.escape(k.casefold())}\b", t) for k in keywords)

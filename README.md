@@ -1,6 +1,10 @@
 # Job Radar
 
-New internship and new-grad tech postings, collected every 15 minutes from 8 community job-board repos. One page per day (US Eastern time); each job appears once, on the day it was first seen. Only tech roles in the USA are shown; the rest are in [jobs/hidden.csv](jobs/hidden.csv).
+New tech internships and new-grad jobs in the USA, collected every 15 minutes from 8 community job boards on GitHub. Each job appears once, on the day it was first seen.
+
+**[Newest jobs](jobs/2027-01-02.md)** | **[Website and application tracker](https://krishan101.github.io/job-tracker/)** | [How it works](docs/PLAN.md)
+
+## Jobs per day
 
 | Date | New | Internships | Full-time |
 |---|---|---|---|
@@ -31,12 +35,32 @@ New internship and new-grad tech postings, collected every 15 minutes from 8 com
 | [2026-12-09](jobs/2026-12-09.md) | 331 | 174 | 157 |
 | [2026-12-08](jobs/2026-12-08.md) | 272 | 138 | 134 |
 
-11,719 listings posted before the start date are tracked (so they never show up as new) but not listed.
+11,719 listings from before the first day are stored, so they never show up as new, but not listed.
 
-Pages before the first run's time were backfilled from each source's posted date; Added shows `-` where the source gives only a date.
+## Good to know
 
-Sources: SimplifyJobs (Summer2027-Internships, New-Grad-Positions), vanshb03 (Summer2027-Internships, New-Grad-2027), speedyapply (2027-SWE-College-Jobs, 2027-AI-College-Jobs), jobright-ai (2026-Software-Engineer-Internship, 2026-Software-Engineer-New-Grad).
+- Only tech roles in the USA are shown. Everything left out, with the reason, is in [jobs/hidden.csv](jobs/hidden.csv).
+- The apply link goes to the company whenever one is known, otherwise to Jobright.
+- Added is when Job Radar first saw the job. It shows `-` where the source gives only a date.
+- [AUDIT.md](AUDIT.md) is the daily check that no listing was missed.
 
-Track applications: [Job Tracker](https://krishan101.github.io/job-tracker/)
+## Sources
 
-Plan and checklist: [docs/](docs/PLAN.md)
+| Board | Repos |
+|---|---|
+| SimplifyJobs | [Summer2027-Internships](https://github.com/SimplifyJobs/Summer2027-Internships), [New-Grad-Positions](https://github.com/SimplifyJobs/New-Grad-Positions) |
+| vanshb03 | [Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships), [New-Grad-2027](https://github.com/vanshb03/New-Grad-2027) |
+| speedyapply | [2027-SWE-College-Jobs](https://github.com/speedyapply/2027-SWE-College-Jobs), [2027-AI-College-Jobs](https://github.com/speedyapply/2027-AI-College-Jobs) |
+| Jobright | [2026-Software-Engineer-Internship](https://github.com/jobright-ai/2026-Software-Engineer-Internship), [2026-Software-Engineer-New-Grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad) |
+
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `jobs/` | A page per day, and the hidden jobs |
+| `data/` | Every job ever seen. Everything else is made from it |
+| `site-data/` | The same jobs for the website |
+| `job_radar/` | The code |
+| `tests/`, `scripts/`, `docs/` | Tests, a manual check of the sources, and the plan, checklist, log and test list |
+
+_This page is written by the code (`job_radar/pages.py`). Changes made here by hand are overwritten._

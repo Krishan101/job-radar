@@ -1,4 +1,4 @@
-"""One run: fetch -> parse -> sanity check -> dedupe into state -> save. Rendering is separate (M4)."""
+"""One run: fetch -> parse -> sanity check -> dedupe into state -> save. Writing the pages is separate (render.py)."""
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
@@ -11,9 +11,9 @@ from .fetch import fetch_source
 from .resolve import resolve_short_link
 from .state import State
 
-MIN_RATIO = 0.2          # A10: a file dropping >80% vs last run is treated as broken
-KILL_SWITCH = 2000       # G4: max new jobs in one normal run
-MAX_RESOLVES = 200       # A12: short-link lookups per run
+MIN_RATIO = 0.2          # a file dropping >80% vs last run is treated as broken
+KILL_SWITCH = 2000       # max new jobs in one normal run
+MAX_RESOLVES = 200       # short-link lookups per run
 
 
 class RunAborted(Exception):
@@ -26,14 +26,13 @@ class SourceStats:
     rows: int = 0
     new: int = 0
     merged: int = 0
-    skipped: int = 0
     errors: list = field(default_factory=list)
     outages: list = field(default_factory=list)   # the subset of errors that are temporary
 
     def line(self, sid):
         st = ",".join(self.status)
         err = f" errors={'; '.join(self.errors)}" if self.errors else ""
-        return f"{sid:22} {st:20} rows={self.rows:<6} new={self.new:<5} merged={self.merged:<5} skipped={self.skipped}{err}"
+        return f"{sid:22} {st:20} rows={self.rows:<6} new={self.new:<5} merged={self.merged:<5}{err}"
 
 
 @dataclass
@@ -46,18 +45,17 @@ class RunResult:
     warnings: list
 
 
-def posted(row, now):
+def posted(extra, now):
     """The source's own posted date: (date, exact datetime or None), or (None, None) if unknown."""
-    x = row.extra
-    if x.get("posted_epoch"):
-        dt = datetime.fromtimestamp(x["posted_epoch"], now.tzinfo)
+    if extra.get("posted_epoch"):
+        dt = datetime.fromtimestamp(extra["posted_epoch"], now.tzinfo)
         return dt.date(), dt
-    m = re.fullmatch(r"(\d+)d", (x.get("age") or "").strip())
+    m = re.fullmatch(r"(\d+)d", (extra.get("age") or "").strip())
     if m:   # speedyapply: age is relative to when their file was generated, not to now
-        base = x.get("age_base")
+        base = extra.get("age_base")
         return (date.fromisoformat(base) - timedelta(days=int(m.group(1))), None) if base else (None, None)
     try:
-        d = datetime.strptime(f"{(x.get('posted_raw') or '').strip()} {now.year}", "%b %d %Y").date()
+        d = datetime.strptime(f"{(extra.get('posted_raw') or '').strip()} {now.year}", "%b %d %Y").date()
     except ValueError:
         return None, None
     return (d.replace(year=d.year - 1) if d > now.date() else d), None
@@ -69,7 +67,7 @@ def has_year(terms):
 
 class Ingestor:
     def __init__(self, state, cfg, now, seed, resolver):
-        self.st, self.cfg, self.now, self.seed, self.resolver = state, cfg, now, seed, resolver
+        self.st, self.now, self.seed, self.resolver = state, now, seed, resolver
         self.today = now.date().isoformat()
         self.start = cfg.get("start_date")
         self.resolves = 0
@@ -77,10 +75,8 @@ class Ingestor:
         self.new_ids, self.changed_days, self.warnings = [], set(), []
 
     def ingest(self, row):
-        """Returns ('skipped'|'new'|'merged', job_id)."""
+        """Returns ('new'|'merged', job_id)."""
         title = nz.clean_title(row.title)
-        if nz.excluded(title, self.cfg["exclude_title_keywords"]):
-            return "skipped", None
         company = nz.clean_text(row.company)
         locs = [nz.clean_text(l) for l in row.locations if nz.clean_text(l)]
         urls = [row.url]
@@ -109,7 +105,7 @@ class Ingestor:
         first_seen, day, precision = self.now, self.today, "time"
         if self.seed:
             day = "backlog"   # recorded so it is never "new" later, but not shown
-            pd, exact = posted(row, self.now)
+            pd, exact = posted(row.extra, self.now)
             if pd and self.start and pd >= self.start:
                 pd = min(pd, self.now.date())
                 day = pd.isoformat()
@@ -167,9 +163,9 @@ class Ingestor:
 
 
 def collection_check(st, stats, audit):
-    """H1: every parsed row is accounted for and findable in state. Raises RunAborted otherwise."""
-    problems = [f"{sid}: new+merged+skipped={s.new + s.merged + s.skipped} != rows={s.rows}"
-                for sid, s in stats.items() if s.new + s.merged + s.skipped != s.rows]
+    """Every parsed row is accounted for and findable in state. Raises RunAborted otherwise."""
+    problems = [f"{sid}: new+merged={s.new + s.merged} != rows={s.rows}"
+                for sid, s in stats.items() if s.new + s.merged != s.rows]
     for row, jid in audit:
         job = st.jobs.get(jid)
         found = job is not None and (row.native_key in job["native_keys"] if row.native_key
@@ -237,9 +233,6 @@ def run(cfg, data_dir, now=None, fetcher=fetch_source, resolver=resolve_short_li
             ids, ing.in_file = set(), {row.native_key for row in rows if row.native_key}
             for row in rows:
                 outcome, jid = ing.ingest(row)
-                if outcome == "skipped":
-                    s.skipped += 1
-                    continue
                 setattr(s, outcome, getattr(s, outcome) + 1)
                 ids.add(jid)
                 audit.append((row, jid))

@@ -1,6 +1,5 @@
 timezone: America/New_York
 start_date: 2026-12-08        # first run fills day pages from this date using sources' posted dates
-exclude_title_keywords: []   # optional, e.g. ["senior", "staff", "principal"]
 
 sources:
   - {id: simplify-intern,  repo: SimplifyJobs/Summer2027-Internships, adapter: simplify_json,
@@ -8,9 +7,9 @@ sources:
   - {id: simplify-newgrad, repo: SimplifyJobs/New-Grad-Positions, adapter: simplify_json,
      path: .github/scripts/listings.json, type: full_time}
   - {id: vansh-intern,  repo: vanshb03/Summer2027-Internships, adapter: simplify_json,
-     path: .github/scripts/listings.json, type: internship, resolve_short_links: true}
+     path: .github/scripts/listings.json, type: internship}
   - {id: vansh-newgrad, repo: vanshb03/New-Grad-2027, adapter: simplify_json,
-     path: .github/scripts/listings.json, type: full_time, resolve_short_links: true}
+     path: .github/scripts/listings.json, type: full_time}
   - {id: speedy-swe, repo: speedyapply/2027-SWE-College-Jobs, adapter: speedyapply_md,
      files: {README.md: internship, NEW_GRAD_USA.md: full_time}}
   - {id: speedy-ai, repo: speedyapply/2027-AI-College-Jobs, adapter: speedyapply_md,

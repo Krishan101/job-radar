@@ -1,4 +1,4 @@
-"""Dedupe (v2 step 3): is an incoming listing a job we already have?
+"""Dedupe: is an incoming listing a job we already have?
 
 1. Same id in the source repo: same job.
 2. Same company job id, read from the apply link. A link without an id may be a general careers page: link and title must match.
@@ -14,7 +14,7 @@ from .normalize import canonical_url, norm_company, norm_title, same_place, same
 WINDOW_DAYS = 30
 SHORT_LINKS = {"go.vansh.nyc"}                    # lead to the company page
 AGGREGATORS = {"jobright.ai", "simplify.jobs"}    # their own page, not the company's
-ID_PARAMS = ("gh_jid", "jobid", "job_id", "jobreqid", "career_job_req_id", "reqid", "requisitionid", "opportunityid", "showjob", "job", "token", "id")
+ID_PARAMS = ("gh_jid", "jobid", "job_id", "jobreqid", "career_job_req_id", "reqid", "requisitionid", "opportunityid", "showjob", "job", "token")
 # One host serves many companies and job numbers may repeat between them: trust the number only together with the company.
 SHARED_HOSTS = ("adp.com", "dayforcehcm.com", "paycomonline.net", "saashr.com", "brassring.com", "successfactors.com", "successfactors.eu", "governmentjobs.com")
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
@@ -53,7 +53,7 @@ def job_id(url):
         base = re.sub(r"-\d{1,2}$", "", m.group(1))           # "-1" marks a repost
         return base if len(re.findall(r"\d", base)) >= 3 else m.group(1)
     query = {k.lower(): v.strip().lower() for k, v in up.parse_qsl(s.query)}
-    for p in ID_PARAMS[:-1]:
+    for p in ID_PARAMS:
         if re.search(r"\d", query.get(p, "")):
             return query[p]
     uuids = UUID.findall(path)
@@ -68,7 +68,7 @@ def job_id(url):
             m = rule.fullmatch(part)
             if m:
                 return m.group(1)
-    return query.get("id") or None
+    return query.get("id") or None          # a bare "id" is the weakest sign, so it comes last
 
 
 def keys(url, company, title):

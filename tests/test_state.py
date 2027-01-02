@@ -1,4 +1,4 @@
-"""TESTS.md S1-S9: storage safety and full runs over the real fixtures."""
+"""Storage safety and full runs over the real fixtures."""
 import json
 from datetime import datetime
 from pathlib import Path
@@ -35,7 +35,7 @@ def snapshot(d):
     return {p: p.read_bytes() for p in Path(d).rglob("*") if p.is_file()}
 
 
-def test_s1_failed_write_keeps_old_file(tmp_path, monkeypatch):
+def test_failed_write_keeps_old_file(tmp_path, monkeypatch):
     p = tmp_path / "a.json"
     atomic_write(p, "old")
     monkeypatch.setattr(state_mod.os, "replace", lambda *a: (_ for _ in ()).throw(OSError("disk full")))
@@ -44,7 +44,7 @@ def test_s1_failed_write_keeps_old_file(tmp_path, monkeypatch):
     assert p.read_text() == "old" and not (tmp_path / "a.json.tmp").exists()
 
 
-def test_s2_corrupt_shard_aborts(tmp_path):
+def test_corrupt_shard_aborts(tmp_path):
     (tmp_path / "jobs").mkdir()
     (tmp_path / "jobs" / "2026-12.json").write_text("[{broken")
     (tmp_path / "meta.json").write_text("{}")
@@ -52,7 +52,7 @@ def test_s2_corrupt_shard_aborts(tmp_path):
         State.load(tmp_path)
 
 
-def test_s3_meta_without_shards_refuses_reseed(tmp_path):
+def test_meta_without_shards_refuses_reseed(tmp_path):
     (tmp_path / "meta.json").write_text('{"files": {}}')
     with pytest.raises(StateError, match="refusing to re-seed"):
         State.load(tmp_path)
@@ -60,7 +60,7 @@ def test_s3_meta_without_shards_refuses_reseed(tmp_path):
         pipeline.run(CFG, tmp_path, fetcher=fixture_fetcher())
 
 
-def test_s4_empty_dir_is_seed(tmp_path):
+def test_empty_dir_is_seed(tmp_path):
     assert State.load(tmp_path).is_new
 
 
@@ -77,7 +77,7 @@ def test_seed_then_rerun_is_stable(tmp_path):
     assert not r2.seed and r2.new_ids == [] and snapshot(tmp_path) == before
 
 
-def test_s5_s6_sanity_check_skips_broken_file(tmp_path):
+def test_sanity_check_skips_broken_file(tmp_path):
     pipeline.run(CFG, tmp_path, fetcher=fixture_fetcher())
     one_row = json.dumps(json.loads((FIX / "simplify-intern" / "listings.json").read_text())[:1]).encode()
     r = pipeline.run(CFG, tmp_path, fetcher=fixture_fetcher({"simplify-intern": one_row, "simplify-newgrad": b"[]"}))
@@ -87,7 +87,7 @@ def test_s5_s6_sanity_check_skips_broken_file(tmp_path):
     assert meta["files"]["SimplifyJobs/Summer2027-Internships/.github/scripts/listings.json"]["rows"] == 30
 
 
-def test_s7_kill_switch_writes_nothing(tmp_path, monkeypatch):
+def test_kill_switch_writes_nothing(tmp_path, monkeypatch):
     pipeline.run(CFG, tmp_path, fetcher=fixture_fetcher())
     before = snapshot(tmp_path)
     data = json.loads((FIX / "simplify-intern" / "listings.json").read_text())
@@ -120,10 +120,10 @@ def _new_row_body():
 
 
 @pytest.mark.parametrize("now,day", [
-    (datetime(2026, 12, 9, 23, 50, tzinfo=ET), "2026-12-09"),    # S8: UTC is already Dec 10
-    (datetime(2027, 3, 14, 3, 30, tzinfo=ET), "2027-03-14"),     # S9: day DST starts
+    (datetime(2026, 12, 9, 23, 50, tzinfo=ET), "2026-12-09"),    # UTC is already Dec 10
+    (datetime(2027, 3, 14, 3, 30, tzinfo=ET), "2027-03-14"),     # day DST starts
 ])
-def test_s8_s9_day_uses_eastern_time(tmp_path, now, day):
+def test_day_uses_eastern_time(tmp_path, now, day):
     pipeline.run(CFG, tmp_path, now=datetime(2026, 12, 1, 9, tzinfo=ET), fetcher=fixture_fetcher())
     r = pipeline.run(CFG, tmp_path, now=now, fetcher=fixture_fetcher({"simplify-intern": _new_row_body()}))
     job = State.load(tmp_path).jobs[r.new_ids[0]]

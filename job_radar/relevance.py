@@ -1,4 +1,4 @@
-"""Which jobs are shown (v2 step 2): tech roles in the USA. Hidden jobs stay in data/, so dedupe still knows them.
+"""Which jobs are shown: tech roles in the USA. Hidden jobs stay in data/, so dedupe still knows them.
 
 Title rules are checked in order and the first match wins:
   ALWAYS  core roles, whatever else the title says ("Software Engineer - Business Development Tools")
@@ -96,8 +96,6 @@ COUNTRIES = {"canada", "uk", "united kingdom", "england", "scotland", "wales", "
              "india", "pakistan", "bangladesh", "sri lanka", "china", "hong kong", "taiwan", "japan", "south korea", "korea", "singapore", "malaysia",
              "thailand", "vietnam", "philippines", "indonesia", "australia", "new zealand", "mexico", "brazil", "argentina", "chile", "colombia", "peru",
              "costa rica", "cayman islands", "london"}
-
-
 ABROAD = COUNTRIES | {"ontario", "british columbia", "quebec", "québec", "alberta", "manitoba", "saskatchewan", "nova scotia", "new brunswick",
                       "on", "bc", "qc", "ab", "mb", "sk", "ns", "nb", "nl", "pei", "toronto", "vancouver", "montreal", "montréal", "ottawa", "calgary",
                       "waterloo", "bengaluru", "bangalore", "hyderabad", "mumbai", "pune", "tel aviv", "mexico city", "paris", "berlin", "munich",

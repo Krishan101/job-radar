@@ -30,7 +30,6 @@ def load_config(path="config.yaml"):
         ZoneInfo(cfg["timezone"])
     except (ZoneInfoNotFoundError, ValueError):
         raise ConfigError(f"unknown timezone: {cfg['timezone']}")
-    cfg.setdefault("exclude_title_keywords", [])
     sd = cfg.get("start_date")
     if sd is not None and not isinstance(sd, date):
         raise ConfigError(f"start_date must be YYYY-MM-DD, got {sd!r}")
