@@ -152,6 +152,10 @@ python -m job_radar run --seed   # first run only, when data/ is empty
 - Jobs closed by the company are not marked as closed.
 - The git history grows by about 1.5 MB a day, because every stored job has the day it was last seen. GitHub advises staying under 1 GB, which is well over a year away.
 
-## Later
+## Left out (2027-01-02)
 
-Mark closed jobs, role categories, a daily digest.
+| Idea | Why not |
+|---|---|
+| Mark closed jobs | Only the last 48 hours are looked at, and about 6% of those have left the boards |
+| Posted date | Only about 8% of jobs from the last 48 hours were posted over a week before |
+| Role categories, daily digest | Dropped by Krishan |

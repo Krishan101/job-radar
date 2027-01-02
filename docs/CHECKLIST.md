@@ -53,8 +53,4 @@ In [job-tracker's checklist](https://github.com/Krishan101/job-tracker/blob/main
 - [x] README, PLAN and TESTS rewritten for the final setup
 
 ## Later
-- [ ] Closed jobs still listed
-- [ ] Role categories
-- [ ] Posted column
-- [ ] Daily digest
 - [ ] Renew the `job-radar-timer` token before 2027-12-10 (you)
