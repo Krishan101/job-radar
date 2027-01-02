@@ -9059,7 +9059,7 @@
    "rows": 100
   },
   "jobright-ai/2026-Software-Engineer-New-Grad/README.md": {
-   "etag": "\"f8b593f824ce24eb9a89b416926870b64f5dac0bf8d0ab44fa1da915b5437c35\"",
+   "etag": "\"cbcd2a0dab10b09e4b5c47f2ab42f13632b58e0c51db239d9f002f9329757842\"",
    "job_ids": [
     "j_0022f5c96e61",
     "j_01a19b6672b9",
@@ -9112,7 +9112,6 @@
     "j_28485499b0a6",
     "j_28ae734df0b2",
     "j_28fbccc83618",
-    "j_290d81242b4a",
     "j_294982a3f30a",
     "j_29c4c3854b19",
     "j_2a033da03459",
@@ -9246,7 +9245,6 @@
     "j_8974557ebd3f",
     "j_898d499c8e09",
     "j_89c086c64a1e",
-    "j_8a3912ea8c59",
     "j_8ac0ece87dae",
     "j_8b10c07ca603",
     "j_8b1b891fe490",
@@ -9419,9 +9417,10 @@
     "j_fc1b1c82ab7e",
     "j_fcc2a6b894ed",
     "j_fd19967a1511",
+    "j_ff046b7fbe79",
     "j_ff9fdb923b2b"
    ],
-   "rows": 382
+   "rows": 381
   },
   "speedyapply/2027-AI-College-Jobs/NEW_GRAD_USA.md": {
    "etag": "\"97e4de562062f852a3e963418161e6df3e50ce71c4aa995089bd3941a12a18ef\"",
