@@ -1,3 +1,4 @@
+<!-- Written by job_radar/pages.py. Changes made here by hand are overwritten. -->
 # Job Radar
 
 New tech internships and new-grad jobs in the USA, collected every 15 minutes from 8 job boards on GitHub. Every job is listed once.
@@ -47,8 +48,6 @@ New tech internships and new-grad jobs in the USA, collected every 15 minutes fr
 
 </details>
 
-11,719 listings from before the first day are stored, so they never show up as new, but not listed.
-
 ## Good to know
 
 - Only tech roles in the USA are shown. Everything left out, with the reason, is in [jobs/hidden.csv](jobs/hidden.csv).
@@ -62,5 +61,3 @@ New tech internships and new-grad jobs in the USA, collected every 15 minutes fr
 - **vanshb03:** [Internships](https://github.com/vanshb03/Summer2027-Internships) and [New grad](https://github.com/vanshb03/New-Grad-2027)
 - **speedyapply:** [Software engineering](https://github.com/speedyapply/2027-SWE-College-Jobs) and [AI and machine learning](https://github.com/speedyapply/2027-AI-College-Jobs)
 - **Jobright:** [Internships](https://github.com/jobright-ai/2026-Software-Engineer-Internship) and [New grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad)
-
-_This page is written by the code (`job_radar/pages.py`). Changes made here by hand are overwritten._

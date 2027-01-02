@@ -42,8 +42,8 @@ def test_odd_numbers_stay_readable():
 
 
 def test_readme_counts_and_folded_days():
-    text = readme(days([(1, 1)] * 2 + [(3, 2)] * 7 + [(50, 50)]), 0)
+    text = readme(days([(1, 1)] * 2 + [(3, 2)] * 7 + [(50, 50)]))
     assert "**Last 7 full days:** 35 new jobs, 21 internships and 14 full-time" in text
     shown, folded = text.split("<summary>Older days</summary>")
     assert shown.count("](jobs/2026-12-") == 7 + 1 and folded.count("](jobs/2026-12-") == 3      # 7 days and the link to the newest
-    assert "full days" not in readme(days([(1, 1)]), 0)
+    assert "full days" not in readme(days([(1, 1)]))

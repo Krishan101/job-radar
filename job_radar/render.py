@@ -19,11 +19,10 @@ def hidden_csv(hidden):
 
 
 def split(jobs):
-    """Every stored job is in exactly one place: ({day: shown jobs}, [(hidden job, reason)], number from before the start date)."""
-    by_day, hidden, older = {}, [], 0
+    """Every stored job is in exactly one place: {day: shown jobs}, [(hidden job, reason)], or not listed (from before the start date)."""
+    by_day, hidden = {}, []
     for j in jobs:
         if j["day"] == "backlog":
-            older += 1
             continue
         shown = by_day.setdefault(j["day"], [])       # a day with only hidden jobs still gets its page
         reason = hidden_reason(j)
@@ -31,13 +30,13 @@ def split(jobs):
             hidden.append((j, reason))
         else:
             shown.append(j)
-    return by_day, hidden, older
+    return by_day, hidden
 
 
 def render(state, root, days=None):
     """Write the given days (default: all) and the files about all days. Returns the paths that changed."""
     root, written = Path(root), []
-    by_day, hidden, older = split(state.jobs.values())
+    by_day, hidden = split(state.jobs.values())
 
     def write(path, text):
         path = root / path
@@ -60,5 +59,5 @@ def render(state, root, days=None):
     write("site-data/index.json", feed.compact(feed.index(by_day)))
     for theme in chart.THEMES:
         write(f"jobs/chart-{theme}.svg", chart.svg(by_day, theme))
-    write("README.md", pages.readme(by_day, older))
+    write("README.md", pages.readme(by_day))
     return written

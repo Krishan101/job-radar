@@ -80,10 +80,10 @@ def test_added_time_et_and_dst():
 def test_index():
     jobs = SIX[:2] + [job(7, day="2026-12-10", t="11:00"), job(8, "full_time", day="2026-12-10", t="12:00"),
                       job(9, day="backlog", t="09:00")]
-    text = pages.readme({d: [j for j in jobs if j["day"] == d] for d in ("2026-12-09", "2026-12-10")}, older=1)
+    text = pages.readme({d: [j for j in jobs if j["day"] == d] for d in ("2026-12-09", "2026-12-10")})
     rows = [l for l in text.splitlines() if l.startswith("| [")]
     assert rows == ["| [Thu, Dec 10](jobs/2026-12-10.md) | 2 | 1 | 1 |", "| [Wed, Dec 9](jobs/2026-12-09.md) | 2 | 2 | 0 |"]
-    assert "1 listings from before the first day" in text and "**[Newest jobs](jobs/2026-12-10.md)**" in text
+    assert "**[Newest jobs](jobs/2026-12-10.md)**" in text
 
 
 def test_split_and_stale_parts_removed(tmp_path, monkeypatch):

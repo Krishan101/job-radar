@@ -118,11 +118,11 @@ def day_table(days, by_day, year=False):
     return lines
 
 
-def readme(by_day, older):
-    """by_day: {day: shown jobs}; older: number of listings from before the start date."""
+def readme(by_day):
+    """by_day: {day: shown jobs}"""
     order = sorted(by_day, reverse=True)
     week = chart.per_day(by_day, 8)[:-1]              # without the newest day, which is still filling up
-    lines = ["# Job Radar", "", "New tech internships and new-grad jobs in the USA, collected every 15 minutes from 8 job boards on GitHub. Every job is listed once.", ""]
+    lines = ["<!-- Written by job_radar/pages.py. Changes made here by hand are overwritten. -->", "# Job Radar", "", "New tech internships and new-grad jobs in the USA, collected every 15 minutes from 8 job boards on GitHub. Every job is listed once.", ""]
     if week:
         n = {t: sum(j["type"] == t for _, jobs in week for j in jobs) for t, _ in SECTIONS}
         lines += [f"**Last {len(week)} full days:** {sum(n.values()):,} new jobs, {n['internship']:,} internships and {n['full_time']:,} full-time", ""]
@@ -132,7 +132,7 @@ def readme(by_day, older):
     lines += day_table(order[:7], by_day)
     if order[7:]:
         lines += ["", "<details>", "<summary>Older days</summary>", "", *day_table(order[7:], by_day, year=True), "", "</details>"]
-    lines += ["", f"{older:,} listings from before the first day are stored, so they never show up as new, but not listed.", "",
+    lines += ["",
               "## Good to know", "",
               "- Only tech roles in the USA are shown. Everything left out, with the reason, is in [jobs/hidden.csv](jobs/hidden.csv).",
               "- The apply link goes to the company whenever one is known, otherwise to Jobright.",
@@ -142,6 +142,5 @@ def readme(by_day, older):
               "- **Simplify:** [Internships](https://github.com/SimplifyJobs/Summer2027-Internships) and [New grad](https://github.com/SimplifyJobs/New-Grad-Positions)",
               "- **vanshb03:** [Internships](https://github.com/vanshb03/Summer2027-Internships) and [New grad](https://github.com/vanshb03/New-Grad-2027)",
               "- **speedyapply:** [Software engineering](https://github.com/speedyapply/2027-SWE-College-Jobs) and [AI and machine learning](https://github.com/speedyapply/2027-AI-College-Jobs)",
-              "- **Jobright:** [Internships](https://github.com/jobright-ai/2026-Software-Engineer-Internship) and [New grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad)", "",
-              "_This page is written by the code (`job_radar/pages.py`). Changes made here by hand are overwritten._", ""]
+              "- **Jobright:** [Internships](https://github.com/jobright-ai/2026-Software-Engineer-Internship) and [New grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad)", ""]
     return "\n".join(lines)
