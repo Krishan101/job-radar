@@ -6,6 +6,21 @@ The bot's own commits (`RUN: ...`, `# Audit: ...`) are not listed. They only upd
 
 Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is the design, [TESTS](TESTS.md) is the test spec.
 
+## 2027-01-01: v2 step 3 (new dedupe)
+
+| Time | Commit | Change |
+|---|---|---|
+| 20:12 | `5bbfb29` | New matching in `job_radar/dedupe.py`, based on the company's job id in the apply link (99% of company links have one). Old code removed: `merge.py`, the 5-system id rules, the 7-day title rule |
+| 20:24 | `64e065c` | Stored duplicates cleaned up with `scripts/rebuild_dedupe.py`, all pages rebuilt |
+
+- **Result.** 669 stored repeats merged (334 by job id, 335 by title). Pages went from 6,033 rows to about 5,650.
+- **Rules.** Company link first, then the vanshb03 short link, then Jobright. A Jobright job without a company link is matched by company, title, season and city within 30 days. Different job ids with the same title, city and day share one row, such as "(3 openings)".
+- **Old bug fixed.** 11 Oracle jobs had been stored as one, because the job number sits after the `#` in the link.
+- **Found by trying to break it, all fixed.** Summer and Fall versions merged; C++ and C# looked the same; same city name in two states; Jobright openings listed side by side merged; one malformed link stopped the whole run; jobs sharing one general careers page merged. The USA filter also missed "Toronto, ON" and "Remote - Canada".
+- **Held up.** All Jobright jobs reposted with new ids, two sources down, garbage pages, broken rows, an empty source.
+- **Known limits.** One job posted by two sister companies can appear twice until a link connects them (1 case in about 19,300). Jobright copies listed side by side can leave one extra row when the company link arrives later.
+- **How it was checked.** 297 tests green. Audit at 8:24 PM: 16,891 listings re-read, 0 problems.
+
 ## 2027-01-01: v2 step 2 (tech jobs in the USA only)
 
 | Time | Commit | Change |

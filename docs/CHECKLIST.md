@@ -24,12 +24,13 @@ Two public repos: `job-radar` collects and posts jobs, a second repo holds the w
 - [x] Applied to new and already listed jobs: 7,855 -> 6,032 shown, audit 0 problems
 
 ### Step 3. New dedupe
-- [ ] New matching rules designed and approved (you)
-- [ ] Built with tests: reposts merge, different openings with the same title stay separate
-- [ ] Old matching code removed
-- [ ] Dry run: before and after counts reviewed (you)
-- [ ] Applied, audit 0 problems
-- [ ] Empty-source drill: stored jobs are not wiped (A10, G1)
+- [x] New matching rules designed and approved (you): company job id first, company link preferred, one row per group of openings
+- [x] Built with tests: reposts merge, different openings with the same title stay separate
+- [x] Old matching code removed
+- [x] Dry run: before and after counts reviewed (you)
+- [x] Attempts to break it: 6 weaknesses found and fixed
+- [x] Applied, audit 0 problems
+- [x] Empty-source drill: stored jobs are not wiped (A10, G1)
 - [ ] 3 day pages spot-checked (you), closes G6
 
 ### Step 4. Two repos
