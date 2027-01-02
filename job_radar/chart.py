@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 
 DAYS = 30
-W, H, LEFT, RIGHT, TOP, BOTTOM = 880, 250, 40, 112, 18, 30
+W, H, LEFT, RIGHT, TOP, BOTTOM = 680, 250, 40, 118, 18, 30
 # Blue and green checked for colour blindness and contrast on GitHub's two backgrounds
 THEMES = {
     "light": {"ink": "#1f2328", "muted": "#59636e", "grid": "#e4e8ed", "internship": "#3f78c2", "full_time": "#1f9a7d", "ground": "#ffffff"},
@@ -50,7 +50,7 @@ def svg(days, theme):
     def text(px, py, words, color="muted", more=""):
         return f'<text x="{px}" y="{py}" fill="{c[color]}"{more}>{words}</text>'
 
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-size="12" '
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-size="13" '
            'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">', STYLE]
     for n in range(0, high + 1, step):
         out += [f'<path d="M{LEFT} {y(n)}H{W - RIGHT}" stroke="{c["grid"]}"/>', text(LEFT - 8, y(n) + 4, f"{n:,}", more=' text-anchor="end"')]
