@@ -1,5 +1,4 @@
 """Company job ids. Links are real, taken from the stored jobs on 2027-01-01."""
-import json
 
 import pytest
 

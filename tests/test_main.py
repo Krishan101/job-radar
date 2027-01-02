@@ -1,14 +1,12 @@
 """Command line. Uses fixture sources; no network."""
 import json
 import shutil
-from datetime import date, datetime
-from pathlib import Path
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import pytest
 
 from job_radar.main import main
-from job_radar.state import State
 from tests.test_state import FIX, fixture_fetcher, snapshot
 
 ET = ZoneInfo("America/New_York")

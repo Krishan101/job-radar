@@ -20,6 +20,12 @@ Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is 
 - **Added.** New README, PLAN and TESTS.
 - **How it was checked.** 317 tests green. All job rows identical except the 20 locations. 150 rounds of damaged job data. Live audit on a copy: 16,865 listings, 0 problems.
 
+## 2027-01-02: second code check with tools
+
+- **Checked.** Unused code (vulture, ruff), copied code (pylint, jscpd) and which lines the tests run (96%).
+- **Result.** No unused or copied function in the code. Removed: unused imports in tests. Added: a test for the short-link lookup, which had none.
+- **Done by Krishan.** Old website turned off, 3 day pages compared with the job boards.
+
 ## 2027-01-02: seasons
 
 - **Added.** The season (such as "Summer 2027") is read from Simplify and vanshb03 and sent to the website for its season filter. 7,526 stored jobs got theirs in a one-time update.

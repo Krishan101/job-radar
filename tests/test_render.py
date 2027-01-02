@@ -77,7 +77,7 @@ def test_added_time_et_and_dst():
     assert pages.fmt_time("2027-03-14T03:30:00-04:00") == "3:30 AM"
 
 
-def test_index(tmp_path):
+def test_index():
     jobs = SIX[:2] + [job(7, day="2026-12-10", t="11:00"), job(8, "full_time", day="2026-12-10", t="12:00"),
                       job(9, day="backlog", t="09:00")]
     text = pages.readme({d: [j for j in jobs if j["day"] == d] for d in ("2026-12-09", "2026-12-10")}, older=1)

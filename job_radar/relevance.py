@@ -79,7 +79,7 @@ i ii iii engineer engineers engineering technical technologist research research
 
 
 def is_vague(t):
-    words = [w for w in re.findall(r"[a-z]+", t.lower())]
+    words = re.findall(r"[a-z]+", t.lower())
     return bool(words) and all(w in VAGUE for w in words)
 
 

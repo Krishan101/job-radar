@@ -3,6 +3,7 @@ import io
 import urllib.error
 
 from job_radar import fetch as f
+from job_radar.resolve import resolve_short_link
 
 
 class Resp:
@@ -100,3 +101,16 @@ def test_last_commit_time():
     assert t.isoformat() == "2026-12-08T23:23:40+00:00"
     assert f.last_commit_time("o/r", "p", opener=Opener(http_error(403))) is None
     assert f.last_commit_time("o/r", "p", opener=Opener(Resp(b"[]"))) is None
+
+
+def test_short_link_gives_its_target_without_opening_it():
+    def answer(code, to=None):
+        class Opener:
+            def open(self, req, timeout):
+                assert req.get_method() == "HEAD"
+                if code == 200:
+                    return Resp()
+                raise urllib.error.HTTPError("u", code, "x", {"Location": to} if to else {}, io.BytesIO())
+        return resolve_short_link("https://go.vansh.nyc/1VF", opener=Opener())
+    assert answer(302, "https://jobs.lever.co/acme/1") == "https://jobs.lever.co/acme/1"
+    assert [answer(200), answer(404), answer(302), answer(302, "javascript:alert(1)")] == [None] * 4

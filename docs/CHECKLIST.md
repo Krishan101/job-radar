@@ -27,7 +27,7 @@ The first version (Dec 9 to 18) is finished. Its checklist is in the [file histo
 - [x] Attempts to break it: 6 weaknesses found and fixed
 - [x] Applied, audit 0 problems
 - [x] Empty-source drill: stored jobs are not wiped
-- [ ] 3 day pages spot-checked (you)
+- [x] 3 day pages spot-checked (you)
 
 ## Step 4. Two repos
 - [x] Website repo name (`job-tracker`) and statuses (Applied, Interviewing, Offer, Rejected) chosen (you)
@@ -37,7 +37,7 @@ The first version (Dec 9 to 18) is finished. Its checklist is in the [file histo
 - [x] 4 applied marks moved
 - [x] Website, Applied column, issue handling and `mark` removed from `job-radar`
 - [x] `job-radar` run and audit still pass
-- [ ] Old website turned off: Settings > Pages > Unpublish site (you)
+- [x] Old website turned off: Settings > Pages > Unpublish site (you)
 
 ## Steps 5, 6 and 8. Website, browser tests, Firebase
 In [job-tracker's checklist](https://github.com/Krishan101/job-tracker/blob/main/docs/CHECKLIST.md).
