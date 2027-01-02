@@ -18,7 +18,7 @@ Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is 
 - **Failed runs explained.** Dec 16: a queued run started from an old commit and its push was rejected (already fixed on Dec 17). Dec 25: a speedyapply file answered HTTP 503 during an audit (fixed today).
 - **Decisions.** Two public repos: this one collects and posts jobs, a second one holds the website and application tracker. GitHub only, free, no API key. Status updates through GitHub issues, owner only. Status saving stays in one file so Firebase or Cloudflare can replace it later.
 - **Checked after the push.** 168 tests green locally, including browser tests; the GitHub test run is green too but still skips the browser tests (step 6). Audit at 7:14 PM: 16,886 listings re-read, 0 problems. Next regular run green.
-- **Still open.** Deleting the merged branch `v1.1.1-ats-dedupe` was refused (HTTP 403) from Claude's workspace, so Krishan deletes it on GitHub.
+- **Step 1 finished.** Krishan deleted the merged branch `v1.1.1-ats-dedupe` and the unused tokens `job-radar-site` and `colab-access`. Only `main` is left. The website's Applied buttons cannot be used until the new tracker (step 4); the ☐ links on the daily pages still work.
 
 ## 2026-12-25: failed audit run
 
