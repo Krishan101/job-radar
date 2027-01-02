@@ -36,7 +36,7 @@ Two public repos: `job-radar` collects and posts jobs, a second repo holds the w
 ### Step 4. Two repos
 - [x] Website repo name (`job-tracker`) and statuses (Applied, Interviewing, Offer, Rejected) chosen (you)
 - [ ] Website repo created, GitHub Pages on
-- [ ] Status updates through GitHub issues, owner only, several jobs at once
+- [ ] Statuses saved in the browser at once; optional sync through GitHub issues, owner only, several jobs at once; reminder after 6 hours
 - [ ] Status reading and saving kept in one file, so Firebase or Cloudflare can replace it later
 - [ ] 4 applied marks moved
 - [ ] Website, Applied column, issue handling and `mark` removed from `job-radar`

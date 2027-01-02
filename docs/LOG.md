@@ -9,7 +9,8 @@ Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is 
 ## 2027-01-01: v2 step 4 (two repos), in progress
 
 - **Decided (Krishan).** Website repo name `job-tracker`. Statuses: Applied, Interviewing, Offer, Rejected.
-- **Built and tested, not live yet.** `job-tracker`: website, one file for status reading and saving (`site/store.js`), owner-only saving through issues with several jobs at once, the 4 applied marks. 30 tests green, browser tests included.
+- **Changed 2027-01-02 (Krishan).** A status is saved in the browser as soon as it is picked. Syncing to GitHub is optional, with a reminder on the site when a change has waited 6 hours. The newest pick wins between devices. Firebase and a browser token were considered for automatic sync and not chosen.
+- **Built and tested, not live yet.** `job-tracker`: website, one file for status reading and saving (`site/store.js`), owner-only saving through issues with several jobs at once, the 4 applied marks. 39 tests green, browser tests included.
 - **Prepared, not pushed.** Removal of the website, Applied column, issue handling and `mark` from `job-radar`. 270 tests green; on a copy, `site-data/` came out identical and a live audit had 0 problems (16,889 listings).
 - **Waiting for.** The `job-tracker` repo to be created. The removal goes in only after one status update works there.
 
