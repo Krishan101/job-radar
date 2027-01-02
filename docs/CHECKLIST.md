@@ -34,7 +34,7 @@ Two public repos: `job-radar` collects and posts jobs, a second repo holds the w
 - [ ] 3 day pages spot-checked (you), closes G6
 
 ### Step 4. Two repos
-- [ ] Website repo name and statuses chosen (you)
+- [x] Website repo name (`job-tracker`) and statuses (Applied, Interviewing, Offer, Rejected) chosen (you)
 - [ ] Website repo created, GitHub Pages on
 - [ ] Status updates through GitHub issues, owner only, several jobs at once
 - [ ] Status reading and saving kept in one file, so Firebase or Cloudflare can replace it later

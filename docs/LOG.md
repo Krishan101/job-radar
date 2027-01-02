@@ -6,6 +6,13 @@ The bot's own commits (`RUN: ...`, `# Audit: ...`) are not listed. They only upd
 
 Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is the design, [TESTS](TESTS.md) is the test spec.
 
+## 2027-01-01: v2 step 4 (two repos), in progress
+
+- **Decided (Krishan).** Website repo name `job-tracker`. Statuses: Applied, Interviewing, Offer, Rejected.
+- **Built and tested, not live yet.** `job-tracker`: website, one file for status reading and saving (`site/store.js`), owner-only saving through issues with several jobs at once, the 4 applied marks. 30 tests green, browser tests included.
+- **Prepared, not pushed.** Removal of the website, Applied column, issue handling and `mark` from `job-radar`. 270 tests green; on a copy, `site-data/` came out identical and a live audit had 0 problems (16,889 listings).
+- **Waiting for.** The `job-tracker` repo to be created. The removal goes in only after one status update works there.
+
 ## 2027-01-01: v2 step 3 (new dedupe)
 
 | Time | Commit | Change |
