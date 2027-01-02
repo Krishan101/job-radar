@@ -4,4 +4,3 @@ __pycache__/
 .venv/
 *.tmp
 run.log
-.applied_done.json

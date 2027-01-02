@@ -6,15 +6,14 @@ The bot's own commits (`RUN: ...`, `# Audit: ...`) are not listed. They only upd
 
 Other docs: [CHECKLIST](CHECKLIST.md) is what is left to do, [PLAN](PLAN.md) is the design, [TESTS](TESTS.md) is the test spec.
 
-## 2027-01-01: v2 step 4 (two repos), in progress
+## 2027-01-01: v2 step 4 (two repos)
 
 - **Decided (Krishan).** Website repo name `job-tracker`. Statuses: Applied, Interviewing, Offer, Rejected.
-- **Changed 2027-01-02 (Krishan).** A status is saved in the browser as soon as it is picked. Syncing to GitHub is optional, with a reminder on the site when a change has waited 6 hours. The newest pick wins between devices. Firebase and a browser token were considered for automatic sync and not chosen.
+- **Changed 2027-01-02 (Krishan).** A status is saved in the browser as soon as it is picked, with backup and restore. Saving through GitHub issues was built, then removed the same day.
 - **Planned (Krishan).** Firebase for automatic sync and private statuses is the last step, after the website works and its design is finished.
 - **Live 2027-01-02.** [job-tracker](https://github.com/Krishan101/job-tracker) pushed, site at https://krishan101.github.io/job-tracker/. It has its own docs; the website steps of the checklist moved there.
-- **Built and tested.** `job-tracker`: website, one file for status reading and saving (`site/store.js`), owner-only saving through issues with several jobs at once, the 4 applied marks. 39 tests green, browser tests included.
-- **Prepared, not pushed.** Removal of the website, Applied column, issue handling and `mark` from `job-radar`. 270 tests green; on a copy, `site-data/` came out identical and a live audit had 0 problems (16,889 listings).
-- **Waiting for.** One real sync by Krishan. The removal goes in only after one status update works there.
+- **Removed from `job-radar` 2027-01-02.** Website, Applied column, issue handling, `mark` workflow, `data/applied.json`, and the one-time script `rebuild_dedupe.py`. The README now links to the tracker.
+- **How it was checked.** 270 tests green, `site-data/` came out identical, live audit on a copy: 16,879 listings, 0 problems.
 
 ## 2027-01-01: v2 step 3 (new dedupe)
 

@@ -65,49 +65,6 @@ def test_ingest_merges_by_id_even_when_titles_differ(tmp_path):
     assert out == "merged" and len(st.jobs) == 1 and st.jobs[jid]["sources"] == ["simplify-intern", "speedy-swe"]
 
 
-def stored(n, day, url, title="Intern", first=None, **kw):
-    first = first or day
-    return {"id": f"j_{n:012d}", "company": "Oracle", "title": title, "locations": ["Austin, TX"], "type": "internship", "apply_url": url, "urls": [url],
-            "canonical_urls": ["old"], "native_keys": [f"n{n}"], "fuzzy_key": f"oracle|{title.lower()}", "sources": [f"s{n}"], "extra": {},
-            "first_seen": f"{first}T09:00:00-05:00", "added_precision": "time", "day": day, "last_seen_day": "2026-12-20", **kw}
-
-
-def test_cleanup_of_stored_jobs(tmp_path):
-    from scripts.rebuild_dedupe import rebuild
-    o = "https://careers.oracle.com/jobs/#en/sites/jobsearch/job/"
-    lumped = stored(1, "backlog", o + "111111", "Lumped", first="2026-12-09", urls=[o + "111111", o + "222222", o + "333333"])
-    jobs = [lumped, stored(2, "backlog", "https://x.com/jobs/4444", "A", first="2026-12-09"), stored(3, "2026-12-15", "https://x.com/en/jobs/4444/apply", "B"),
-            stored(4, "2026-12-10", "https://x.com/jobs/5555", "C"), stored(5, "2026-12-12", "https://jobright.ai/jobs/info/" + "a" * 24, "C"),
-            stored(6, "2026-12-12", "https://x.com/jobs/6666", "C"),
-            stored(7, "2026-12-10", "https://x.com/jobs/7777", "Cook"), stored(8, "2026-12-13", "https://x.com/en/jobs/7777", "Data Intern")]
-    (tmp_path / "jobs").mkdir()
-    (tmp_path / "jobs" / "2026-12.json").write_text(json.dumps(jobs))
-    (tmp_path / "meta.json").write_text(json.dumps({"files": {"f": {"job_ids": [j["id"] for j in jobs]}}}))
-    applied = {"j_000000000005": {"at": "x"}}
-    st, gone, why, freed = rebuild(tmp_path, applied)
-    assert gone == {"j_000000000003": "j_000000000002", "j_000000000005": "j_000000000004", "j_000000000008": "j_000000000007"}
-    assert st.jobs["j_000000000007"]["title"] == "Data Intern"                     # a shown job is not lost to a hidden copy
-    assert freed == 2 and st.jobs["j_000000000001"]["urls"] == [o + "111111"] and st.jobs["j_000000000001"]["native_keys"] == []
-    assert st.jobs["j_000000000002"]["day"] == "2026-12-15"                       # stays on the page where it was shown
-    assert list(applied) == ["j_000000000004"] and "j_000000000006" in st.jobs     # two company ids: two openings
-    assert st.meta["files"]["f"]["job_ids"] == ["j_000000000001", "j_000000000002", "j_000000000004", "j_000000000006", "j_000000000007"]
-    assert all("canonical_urls" not in j for j in st.jobs.values())
-    st.save()
-    assert rebuild(tmp_path, {})[1:] == ({}, {}, 0)                                # running it again changes nothing
-
-
-def test_cleanup_joins_two_kept_jobs_linked_by_a_later_one(tmp_path):
-    from scripts.rebuild_dedupe import rebuild
-    jobs = [stored(1, "2026-12-10", "https://lthc.wd1.myworkdayjobs.com/a/job/R/AI_JR104463", "A", company="Excellus"),
-            stored(2, "2026-12-11", "https://careers.univera.com/us/en/job/JR104463", "B", company="Univera"),
-            stored(3, "2026-12-12", "https://lthc.wd1.myworkdayjobs.com/u/job/R/AI_JR104463-1", "C", company="Univera")]
-    (tmp_path / "jobs").mkdir()
-    (tmp_path / "jobs" / "2026-12.json").write_text(json.dumps(jobs))
-    (tmp_path / "meta.json").write_text('{"files": {}}')
-    st, gone, _, _ = rebuild(tmp_path, {})
-    assert list(st.jobs) == ["j_000000000001"] and set(gone.values()) == {"j_000000000001"}
-
-
 def test_jobs_sharing_a_general_careers_page_stay_separate(tmp_path):
     i = ing(State(tmp_path))
     page = "https://acme.com/careers"

@@ -139,10 +139,10 @@ def test_collapsible_sections_well_formed():
 def test_openings_share_a_row():
     same = [dict(job(i, t=f"1{i}:00"), fuzzy_key="acme|swe") for i in (1, 2, 3)]
     other_city = dict(job(4, locs=["Boston, MA"]), fuzzy_key="acme|swe")
-    (_, text), = rd.day_pages("2026-12-09", same + [other_city], applied={"j_2": {}}, site_repo="o/r")
+    (_, text), = rd.day_pages("2026-12-09", same + [other_city])
     row = next(l for l in text.splitlines() if "(3 openings)" in l)
     assert "[Apply](https://jobs.lever.co/acme/3) [2](https://jobs.lever.co/acme/2) [3](https://jobs.lever.co/acme/1)" in row
-    assert row.count("[☐](") == 2 and row.count("[✅](") == 1 and "**4 new**" in text
+    assert "**4 new**" in text
     assert sum(l.startswith("| Acme") for l in text.splitlines()) == 2
     rd.page_check("2026-12-09", same + [other_city], [("x", text)])
     with pytest.raises(rd.PageCheckError, match="missing"):

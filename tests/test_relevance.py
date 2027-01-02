@@ -72,15 +72,13 @@ def test_job_open_in_both_countries_is_shown():
 def test_hidden_jobs_leave_pages_but_are_logged_and_kept(tmp_path):
     jobs = [job(1), job(2, title="Server Repair Technician 1"), job(3, locs=["London, UK"]), job(4, title="Job Developer")]
     st = state_with(jobs, tmp_path)
-    (tmp_path / "data").mkdir()
-    (tmp_path / "data" / "applied.json").write_text(json.dumps({"j_4": {"at": "x"}}))
     rd.render(st, tmp_path)
     page = (tmp_path / "jobs" / "2026-12-09.md").read_text()
-    assert "**2 new**" in page and "Job Developer" in page            # a job marked applied is never hidden
+    assert "**1 new**" in page and "Job Developer" not in page
     assert "Repair" not in page and "London" not in page
     log = (tmp_path / "jobs" / "hidden.csv").read_text()
-    assert log.count("\n") == 3 and "Unwanted role" in log and "Not in the USA" in log
-    assert json.loads((tmp_path / "site-data" / "index.json").read_text())["days"][0]["new"] == 2
+    assert log.count("\n") == 4 and "Unwanted role" in log and "Not in the USA" in log
+    assert json.loads((tmp_path / "site-data" / "index.json").read_text())["days"][0]["new"] == 1
     assert len(st.jobs) == 4
 
 

@@ -1,10 +1,9 @@
-"""TESTS.md W9, W10: the workflow's own push scripts racing on a local git origin (no network)."""
+"""TESTS.md W9: the workflow's own push script racing on a local git origin (no network)."""
 import json
 import os
 import shutil
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -56,11 +55,11 @@ def clone(origin, name):
     return d
 
 
-def regular_run(d, jid):
+def regular_run(d, jid, title):
     """What a regular run leaves before its commit step: changed data plus re-rendered pages."""
     shard = next((d / "data" / "jobs").glob("*.json"))
     jobs = json.loads(shard.read_text())
-    next(j for j in jobs if j["id"] == jid)["title"] = "Software Engineer Renamed By Regular Run"
+    next(j for j in jobs if j["id"] == jid)["title"] = title
     shard.write_text(shard_text(jobs))
     assert bash(d, "python -m job_radar render").returncode == 0
     (d / "run.log").write_text("RUN: test\n")
@@ -68,38 +67,20 @@ def regular_run(d, jid):
 
 def final_state(origin):
     d = clone(origin, "final")
-    applied = json.loads((d / "data" / "applied.json").read_text())
     rerender = bash(d, "python -m job_radar render > /dev/null && git status --porcelain jobs README.md site-data")
     assert rerender.returncode == 0, rerender.stderr
-    return d, applied, rerender.stdout
+    return d, rerender.stdout
 
 
-def test_w9_mark_and_regular_run_same_page(root):  # noqa: F811
+def test_w9_rejected_push_rebases_and_pages_match(root):  # noqa: F811
     origin, day, ids = setup(root)
-    reg = clone(origin, "regular")
-    regular_run(reg, ids[0])
-    mk = clone(origin, "mark")
-    r = bash(mk, step("mark", "Mark and push"), JOB_IDS=ids[1], MARK_ACTION="applied")
-    assert r.returncode == 0, r.stdout + r.stderr
-    r = bash(reg, step("radar", "Commit if anything changed"))   # its first push is rejected
+    a, b = clone(origin, "a"), clone(origin, "b")
+    regular_run(a, ids[0], "Software Engineer Renamed By A")
+    regular_run(b, ids[-1], "Software Engineer Renamed By B")
+    push = step("radar", "Commit if anything changed")
+    assert bash(a, push).returncode == 0
+    r = bash(b, push)                          # its first push is rejected
     assert r.returncode == 0 and "push rejected" in r.stdout, r.stdout + r.stderr
-    d, applied, dirty = final_state(origin)
-    assert ids[1] in applied and dirty == ""   # pages match the data exactly
+    d, dirty = final_state(origin)
     page = (d / "jobs" / f"{day}.md").read_text()
-    assert "Software Engineer Renamed By Regular Run" in page and page.count("[✅](") == 1
-
-
-def test_w10_five_racing_marks(root):  # noqa: F811
-    origin, day, ids = setup(root)
-    clones = [clone(origin, f"m{i}") for i in range(5)]
-    reg = clone(origin, "regular")
-    regular_run(reg, ids[0])
-    jobs = [(c, step("mark", "Mark and push"), {"JOB_IDS": ids[i + 1], "MARK_ACTION": "applied"})
-            for i, c in enumerate(clones)] + [(reg, step("radar", "Commit if anything changed"), {})]
-    with ThreadPoolExecutor(6) as ex:
-        results = list(ex.map(lambda a: bash(a[0], a[1], **a[2]), jobs))
-    assert all(r.returncode == 0 for r in results), [r.stdout + r.stderr for r in results if r.returncode]
-    d, applied, dirty = final_state(origin)
-    assert set(ids[1:6]) <= set(applied) and dirty == ""
-    page = (d / "jobs" / f"{day}.md").read_text()
-    assert page.count("[✅](") == 5 and "Software Engineer Renamed By Regular Run" in page
+    assert dirty == "" and "Renamed By A" in page and "Renamed By B" in page   # both kept, pages match the data
